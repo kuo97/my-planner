@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T10:13+09:00",
+ "updated": "2026-11-30T15:37+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -5933,16 +5933,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-30T12:33:38+09:00",
      "due": "2026-11-30T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-30T12:33:38+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-30T12:34:25+09:00",
      "due": "2026-11-30T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-30T12:34:25+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -6367,6 +6367,80 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-02_19w",
+   "date": "2026-12-02",
+   "time": "19:00",
+   "kind": "작품",
+   "work": "57번",
+   "title": "작품 칸 - 57번 칠순 아버지의 일흔 해(영어 나레이션, 한글 자막)",
+   "memo": "11-30 찬진 요청 작품(새로미님 칠순 가명판, 회사 해온식품). 영어 나레이션 Aaron + 한글 자막. 원고 7채널_원고.md, 캡션.txt. 클립 전용판 0_네이버클립용_칠순57.mp4",
+   "short": "57번 칠순 아버지의 일흔 해(영어 나레이션)",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/vDZSukevCjA",
+     "publishAt": "2026-12-02T19:00:00+09:00",
+     "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/9eTsqhf8-Bs",
+     "publishAt": "2026-12-02T19:00:00+09:00",
+     "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-02T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-02T21:00:00+09:00",
+     "ready": true
+    },
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-02T21:00:00+09:00",
+     "due": "2026-12-02T21:00:00+09:00",
+     "ready": false
+    },
+    "kakao": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-02T19:00:00+09:00",
+     "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-03_19w",
+   "date": "2026-12-03",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "57번",
+   "title": "블로그 - 57번 칠순 영상 나레이션 언어 정하는 기준",
+   "memo": "11-30 57번 발행 세트(12-02 작품 칸 하루 뒤, 12-02 블로그 칸은 54번)",
+   "short": "블로그 - 57번 칠순 영상 나레이션 언어 정하는 기준",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-03T19:00:00+09:00",
      "ready": false
     }
    }
