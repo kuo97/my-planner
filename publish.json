@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T15:38+09:00",
+ "updated": "2026-11-30T17:15+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6479,6 +6479,176 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-06T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-01_19b",
+   "date": "2026-12-01",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "44번",
+   "title": "블로그 - 환갑 영상 만들기 전에 많이 물어보시는 세 가지",
+   "memo": "11-30 오후 빈 칸 채우기 세션 / 재활용형",
+   "short": "블로그 - 환갑 영상 만들기 전에 많이 물어보시는 세 가지",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-01T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-04_19w",
+   "date": "2026-12-04",
+   "time": "19:00",
+   "kind": "작품",
+   "work": "41번",
+   "title": "작품 칸 - 41번 학교 졸업 「우리 반의 마지막 장면」",
+   "memo": "11-30 오후 빈 칸 채우기 세션",
+   "short": "41번 학교 졸업 우리 반의 마지막 장면",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-04T19:00:00+09:00",
+     "ready": false
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-04T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-04T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-04T21:00:00+09:00",
+     "ready": true
+    },
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-04T21:00:00+09:00",
+     "due": "2026-12-04T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-05_19b",
+   "date": "2026-12-05",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "18번",
+   "title": "블로그 - 프러포즈 영상 만드는법, 실제로 거친 네 단계",
+   "memo": "11-30 오후 빈 칸 채우기 세션 / 재활용형",
+   "short": "블로그 - 프러포즈 영상 만드는법, 실제로 거친 네 단계",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-05T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-06_19w",
+   "date": "2026-12-06",
+   "time": "19:00",
+   "kind": "작품",
+   "work": "48번",
+   "title": "작품 칸 - 48번 칠순 동물 캐릭터 「순자호」",
+   "memo": "11-30 오후 빈 칸 채우기 세션",
+   "short": "48번 칠순 동물 캐릭터 순자호",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-06T19:00:00+09:00",
+     "ready": false
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-06T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-06T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-06T21:00:00+09:00",
+     "ready": true
+    },
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-06T21:00:00+09:00",
+     "due": "2026-12-06T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-07_19b",
+   "date": "2026-12-07",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "41번",
+   "title": "블로그 - 41번 졸업 영상 제작, 졸업식 뒤 반 모임에서 틀 영상",
+   "memo": "11-30 오후 빈 칸 채우기 세션",
+   "short": "블로그 - 41번 졸업 영상 제작, 졸업식 뒤 반 모임에서 틀 영상",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-07T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-07_19w",
+   "date": "2026-12-07",
+   "time": "19:00",
+   "kind": "작품",
+   "work": "53번",
+   "title": "작품 칸 - 53번 시무식 새 시즌 예고편(유튜브만)",
+   "memo": "11-30 오후 빈 칸 채우기 세션",
+   "short": "53번 시무식 새 시즌 예고편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-07T19:00:00+09:00",
+     "ready": false
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-07T19:00:00+09:00",
      "ready": false
     }
    }
