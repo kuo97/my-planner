@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23T09:37+09:00",
+ "updated": "2026-11-30T10:13+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -5152,16 +5152,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-23T12:33:50+09:00",
      "due": "2026-11-23T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-23T12:33:50+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-23T12:34:38+09:00",
      "due": "2026-11-23T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-23T12:34:38+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5186,8 +5186,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-11-23T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-11-23T18:20:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224479668923",
      "due": "2026-11-23T19:00:00+09:00",
      "ready": false
     }
@@ -5215,16 +5216,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-23T21:02:06+09:00",
      "due": "2026-11-23T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-23T21:02:06+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-23T21:03:13+09:00",
      "due": "2026-11-23T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-23T21:03:13+09:00"
+     "ready": true
     }
    }
   },
@@ -5242,16 +5243,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-24T12:34:22+09:00",
      "due": "2026-11-24T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-24T12:34:22+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-24T12:35:14+09:00",
      "due": "2026-11-24T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-24T12:35:14+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5293,16 +5294,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-24T21:02:08+09:00",
      "due": "2026-11-24T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-24T21:02:08+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-24T21:03:00+09:00",
      "due": "2026-11-24T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-24T21:03:00+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -5326,8 +5327,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-11-24T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-11-24T18:20:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224487411001",
      "due": "2026-11-24T19:00:00+09:00",
      "ready": false
     }
@@ -5347,16 +5349,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-25T12:33:47+09:00",
      "due": "2026-11-25T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-25T12:33:47+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-25T12:34:35+09:00",
      "due": "2026-11-25T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-25T12:34:35+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5410,8 +5412,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-11-25T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-11-25T18:40:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224487432205",
      "due": "2026-11-25T19:00:00+09:00",
      "ready": false
     }
@@ -5431,16 +5434,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-25T21:01:27+09:00",
      "due": "2026-11-25T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-25T21:01:27+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-25T21:02:14+09:00",
      "due": "2026-11-25T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-25T21:02:14+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -5472,16 +5475,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-26T12:34:42+09:00",
      "due": "2026-11-26T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-26T12:34:42+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-26T12:35:31+09:00",
      "due": "2026-11-26T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-26T12:35:31+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5523,16 +5526,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-26T21:01:47+09:00",
      "due": "2026-11-26T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-26T21:01:47+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-26T21:02:39+09:00",
      "due": "2026-11-26T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-26T21:02:39+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -5556,8 +5559,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-11-26T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-11-26T11:40:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224487437727",
      "due": "2026-11-26T19:00:00+09:00",
      "ready": false
     }
@@ -5577,16 +5581,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-27T12:33:48+09:00",
      "due": "2026-11-27T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-27T12:33:48+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-27T12:34:34+09:00",
      "due": "2026-11-27T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-27T12:34:34+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5640,8 +5644,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-11-27T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-11-27T18:50:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224487443946",
      "due": "2026-11-27T19:00:00+09:00",
      "ready": false
     }
@@ -5661,16 +5666,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-27T21:01:49+09:00",
      "due": "2026-11-27T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-27T21:01:49+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-27T21:02:41+09:00",
      "due": "2026-11-27T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-27T21:02:41+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -5695,16 +5700,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-28T12:33:56+09:00",
      "due": "2026-11-28T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-28T12:33:56+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-28T12:34:46+09:00",
      "due": "2026-11-28T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-28T12:34:46+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5746,16 +5751,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-28T21:01:29+09:00",
      "due": "2026-11-28T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-28T21:01:29+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-28T21:02:18+09:00",
      "due": "2026-11-28T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-28T21:02:18+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -5779,8 +5784,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
+     "status": "published",
      "at": "2026-11-28T19:00:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224487454912",
      "due": "2026-11-28T19:00:00+09:00",
      "ready": false
     }
@@ -5800,16 +5806,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-29T12:33:59+09:00",
      "due": "2026-11-29T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-29T12:33:59+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-29T12:34:48+09:00",
      "due": "2026-11-29T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-11-29T12:34:48+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -5870,8 +5876,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-11-29T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-11-29T18:30:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224487459424",
      "due": "2026-11-29T19:00:00+09:00",
      "ready": false
     }
@@ -5899,16 +5906,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-29T21:01:52+09:00",
      "due": "2026-11-29T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-29T21:01:52+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-11-29T21:02:59+09:00",
      "due": "2026-11-29T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-11-29T21:02:59+09:00"
+     "ready": true
     }
    }
   },
@@ -6014,6 +6021,393 @@
    }
   },
   {
+   "id": "2026-12-01_1230",
+   "date": "2026-12-01",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 겨울 아침 아빠가 먼저 일어나 해 두던 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "겨울 아침 아빠가 먼저 일어나 해 두던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-01T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-01T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/ePqjHCe4LAo",
+     "publishAt": "2026-12-01T12:30:00+09:00",
+     "due": "2026-12-01T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-02_1230",
+   "date": "2026-12-02",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 첫 송년회를 앞두고 선배들이 알려 준 회사 생활 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "첫 송년회를 앞두고 선배들이 알려 준 회사 생활 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-02T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-02T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/dlm_4-zn17o",
+     "publishAt": "2026-12-02T12:30:00+09:00",
+     "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-03_1230",
+   "date": "2026-12-03",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/vwPuEM7EoPE",
+     "publishAt": "2026-12-03T12:30:00+09:00",
+     "due": "2026-12-03T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-04_1230",
+   "date": "2026-12-04",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 연말에 부모님 댁 가는 길 챙기게 되는 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "연말에 부모님 댁 가는 길 챙기게 되는 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-04T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-04T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/zFsQE344H3M",
+     "publishAt": "2026-12-04T12:30:00+09:00",
+     "due": "2026-12-04T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-05_1230",
+   "date": "2026-12-05",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 엄마가 해 주던 겨울 반찬 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "엄마가 해 주던 겨울 반찬 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/imNYRr9NDBc",
+     "publishAt": "2026-12-05T12:30:00+09:00",
+     "due": "2026-12-05T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-06_1230",
+   "date": "2026-12-06",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 한 해 동안 부모님이 나에게 보낸 카톡 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "한 해 동안 부모님이 나에게 보낸 카톡 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-06T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-06T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/VTCT35Wd9YI",
+     "publishAt": "2026-12-06T12:30:00+09:00",
+     "due": "2026-12-06T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-07_1230",
+   "date": "2026-12-07",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 12월 31일 밤 부모님이 하시던 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "12월 31일 밤 부모님이 하시던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-07T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-07T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/AwF-7rRrJzc",
+     "publishAt": "2026-12-07T12:30:00+09:00",
+     "due": "2026-12-07T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-01_21",
+   "date": "2026-12-01",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "7번",
+   "title": "상견례 장소, 이렇게 고르면 대화가 끊깁니다",
+   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
+   "short": "상견례 장소, 이렇게 고르면 대화가 끊깁니다",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/nTjd1aaWkNg",
+     "publishAt": "2026-12-01T19:00:00+09:00",
+     "due": "2026-12-01T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-01T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-01T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-03_21",
+   "date": "2026-12-03",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "55번",
+   "title": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
+   "short": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/k8GDE8IRbao",
+     "publishAt": "2026-12-03T19:00:00+09:00",
+     "due": "2026-12-03T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-05_21",
+   "date": "2026-12-05",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": null,
+   "title": "돌잔치 성장영상, 언제 틀어야 다들 볼까요 (설명판 쇼츠)",
+   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
+   "short": "돌잔치 성장영상, 언제 틀어야 다들 볼까요 (설명판 쇼츠)",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/GXkUrYEUmKY",
+     "publishAt": "2026-12-05T19:00:00+09:00",
+     "due": "2026-12-05T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-02_19b",
+   "date": "2026-12-02",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "54번",
+   "title": "블로그 - 54번 결혼식 에티켓 안내 영상 글",
+   "memo": "11-30 배치",
+   "short": "블로그 - 54번 결혼식 에티켓 안내 영상 글",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-04_19b",
+   "date": "2026-12-04",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "54번",
+   "title": "블로그 - 54번 돌잔치 에티켓 안내 영상 글",
+   "memo": "11-30 배치",
+   "short": "블로그 - 54번 돌잔치 에티켓 안내 영상 글",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-04T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-06_19b",
+   "date": "2026-12-06",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "54번",
+   "title": "블로그 - 54번 칠순잔치 에티켓 안내 영상 글",
+   "memo": "11-30 배치",
+   "short": "블로그 - 54번 칠순잔치 에티켓 안내 영상 글",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-06T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
    "id": "mk_JEhbrD45YpY",
    "date": "2026-11-17",
    "time": "19:00",
@@ -6030,111 +6424,6 @@
      "publishAt": null,
      "url": "https://youtu.be/JEhbrD45YpY",
      "due": "2026-11-17T19:00+09:00",
-     "ready": true
-    }
-   }
-  },
-  {
-   "id": "mk_MAkqUMbvWAw",
-   "date": "2026-11-12",
-   "time": "19:00",
-   "kind": "만약상자",
-   "work": "만약상자",
-   "title": "6편 쇼츠 · 조선에도 기관총이 있었다?",
-   "memo": "",
-   "short": "6편 쇼츠 · 조선에도 기관총이 있었다?",
-   "prep": [],
-   "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "published",
-     "publishAt": null,
-     "url": "https://youtu.be/MAkqUMbvWAw",
-     "due": "2026-11-12T19:00+09:00",
-     "ready": true
-    }
-   }
-  },
-  {
-   "id": "mk_WBF_gyMgsmA",
-   "date": "2026-11-11",
-   "time": "19:00",
-   "kind": "만약상자",
-   "work": "만약상자",
-   "title": "6편 쇼츠 · 임진왜란에 기관총 한 정이면 몇 분 버틸까?",
-   "memo": "",
-   "short": "6편 쇼츠 · 임진왜란에 기관총 한 정이면 몇 분 버틸까?",
-   "prep": [],
-   "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "published",
-     "publishAt": null,
-     "url": "https://youtu.be/WBF_gyMgsmA",
-     "due": "2026-11-11T19:00+09:00",
-     "ready": true
-    }
-   }
-  },
-  {
-   "id": "mk_BJkD57uT7XU",
-   "date": "2026-11-10",
-   "time": "19:00",
-   "kind": "만약상자",
-   "work": "만약상자",
-   "title": "5편 쇼츠 · 전쟁 나면 대피소는 철문 벙커일까?",
-   "memo": "",
-   "short": "5편 쇼츠 · 전쟁 나면 대피소는 철문 벙커일까?",
-   "prep": [],
-   "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "published",
-     "publishAt": null,
-     "url": "https://youtu.be/BJkD57uT7XU",
-     "due": "2026-11-10T19:00+09:00",
-     "ready": true
-    }
-   }
-  },
-  {
-   "id": "mk_36NTK4nEDH0",
-   "date": "2026-11-10",
-   "time": "19:00",
-   "kind": "만약상자",
-   "work": "만약상자",
-   "title": "8편 · 한국은 정말 몇 달이면 핵무기를 만들 수 있을까?",
-   "memo": "",
-   "short": "8편 · 한국은 정말 몇 달이면 핵무기를 만들 수 있을까?",
-   "prep": [],
-   "channels": {
-    "youtube": {
-     "who": "session",
-     "status": "published",
-     "publishAt": null,
-     "url": "https://youtu.be/36NTK4nEDH0",
-     "due": "2026-11-10T19:00+09:00",
-     "ready": true
-    }
-   }
-  },
-  {
-   "id": "mk_N1A_k76SuAM",
-   "date": "2026-11-09",
-   "time": "19:00",
-   "kind": "만약상자",
-   "work": "만약상자",
-   "title": "5편 쇼츠 · 전쟁 사이렌은 두 가지 소리가 있다",
-   "memo": "",
-   "short": "5편 쇼츠 · 전쟁 사이렌은 두 가지 소리가 있다",
-   "prep": [],
-   "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "published",
-     "publishAt": null,
-     "url": "https://youtu.be/N1A_k76SuAM",
-     "due": "2026-11-09T19:00+09:00",
      "ready": true
     }
    }
