@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T22:01+09:00",
+ "updated": "2026-12-01T23:13+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6061,199 +6061,22 @@
    }
   },
   {
-   "id": "2026-12-02_1230",
-   "date": "2026-12-02",
-   "time": "12:30",
-   "kind": "슬라이드릴스",
-   "work": null,
-   "title": "[슬라이드릴스] 첫 송년회를 앞두고 선배들이 알려 준 회사 생활 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "첫 송년회를 앞두고 선배들이 알려 준 회사 생활 12가지",
+   "id": "2026-12-01_19b",
+   "date": "2026-12-01",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "44번",
+   "title": "블로그 - 환갑 영상 만들기 전에 많이 물어보시는 세 가지",
+   "memo": "11-30 오후 빈 칸 채우기 세션 / 재활용형",
+   "short": "블로그 - 환갑 영상 만들기 전에 많이 물어보시는 세 가지",
    "prep": [],
    "channels": {
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-02T12:30:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-02T12:30:00+09:00",
-     "ready": true
-    },
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/dlm_4-zn17o",
-     "publishAt": "2026-12-02T03:30:00Z",
-     "due": "2026-12-02T19:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-03_1230",
-   "date": "2026-12-03",
-   "time": "12:30",
-   "kind": "슬라이드릴스",
-   "work": null,
-   "title": "[슬라이드릴스] 첫눈 오는 날 엄마가 꼭 하던 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "첫눈 오는 날 엄마가 꼭 하던 12가지",
-   "prep": [],
-   "channels": {
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-03T12:30:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-03T12:30:00+09:00",
-     "ready": true
-    },
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/vwPuEM7EoPE",
-     "publishAt": "2026-12-03T03:30:00Z",
-     "due": "2026-12-03T19:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-04_1230",
-   "date": "2026-12-04",
-   "time": "12:30",
-   "kind": "슬라이드릴스",
-   "work": null,
-   "title": "[슬라이드릴스] 연말에 부모님 댁 가는 길 챙기게 되는 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "연말에 부모님 댁 가는 길 챙기게 되는 12가지",
-   "prep": [],
-   "channels": {
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-04T12:30:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-04T12:30:00+09:00",
-     "ready": true
-    },
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/zFsQE344H3M",
-     "publishAt": "2026-12-04T03:30:00Z",
-     "due": "2026-12-04T19:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-05_1230",
-   "date": "2026-12-05",
-   "time": "12:30",
-   "kind": "슬라이드릴스",
-   "work": null,
-   "title": "[슬라이드릴스] 엄마가 해 주던 겨울 반찬 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "엄마가 해 주던 겨울 반찬 12가지",
-   "prep": [],
-   "channels": {
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-05T12:30:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-05T12:30:00+09:00",
-     "ready": true
-    },
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/imNYRr9NDBc",
-     "publishAt": "2026-12-05T03:30:00Z",
-     "due": "2026-12-05T19:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-06_1230",
-   "date": "2026-12-06",
-   "time": "12:30",
-   "kind": "슬라이드릴스",
-   "work": null,
-   "title": "[슬라이드릴스] 한 해 동안 부모님이 나에게 보낸 카톡 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "한 해 동안 부모님이 나에게 보낸 카톡 12가지",
-   "prep": [],
-   "channels": {
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-06T12:30:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-06T12:30:00+09:00",
-     "ready": true
-    },
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/VTCT35Wd9YI",
-     "publishAt": "2026-12-06T03:30:00Z",
-     "due": "2026-12-06T19:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-07_1230",
-   "date": "2026-12-07",
-   "time": "12:30",
-   "kind": "슬라이드릴스",
-   "work": null,
-   "title": "[슬라이드릴스] 12월 31일 밤 부모님이 하시던 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "12월 31일 밤 부모님이 하시던 12가지",
-   "prep": [],
-   "channels": {
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-07T12:30:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-07T12:30:00+09:00",
-     "ready": true
-    },
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/AwF-7rRrJzc",
-     "publishAt": "2026-12-07T03:30:00Z",
-     "due": "2026-12-07T19:00:00+09:00",
+    "blog": {
+     "who": "chanjin",
+     "status": "published",
+     "at": "2026-12-01T18:50:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224498672188",
+     "due": "2026-12-01T19:00:00+09:00",
      "ready": false
     }
    }
@@ -6294,68 +6117,35 @@
    }
   },
   {
-   "id": "2026-12-03_21",
-   "date": "2026-12-03",
-   "time": "21:00",
-   "kind": "정보형",
-   "work": "55번",
-   "title": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
-   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
-   "short": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
-   "prep": [],
-   "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/k8GDE8IRbao",
-     "publishAt": "2026-12-03T10:00:00Z",
-     "due": "2026-12-03T19:00:00+09:00",
-     "ready": false
-    },
-    "instagram": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-03T21:00:00+09:00",
-     "ready": true
-    },
-    "threads": {
-     "who": "session",
-     "status": "scheduled",
-     "due": "2026-12-03T21:00:00+09:00",
-     "ready": true
-    }
-   }
-  },
-  {
-   "id": "2026-12-05_21",
-   "date": "2026-12-05",
-   "time": "21:00",
-   "kind": "정보형",
+   "id": "2026-12-02_1230",
+   "date": "2026-12-02",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
    "work": null,
-   "title": "돌잔치 성장영상, 언제 틀어야 다들 볼까요 (설명판 쇼츠)",
-   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
-   "short": "돌잔치 성장영상, 언제 틀어야 다들 볼까요 (설명판 쇼츠)",
+   "title": "[슬라이드릴스] 첫 송년회를 앞두고 선배들이 알려 준 회사 생활 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "첫 송년회를 앞두고 선배들이 알려 준 회사 생활 12가지",
    "prep": [],
    "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/PU_Djx25qp4",
-     "publishAt": "2026-12-05T19:00:00+09:00",
-     "due": "2026-12-05T19:00:00+09:00",
-     "ready": false
-    },
     "instagram": {
      "who": "session",
      "status": "scheduled",
-     "due": "2026-12-05T21:00:00+09:00",
+     "due": "2026-12-02T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
      "status": "scheduled",
-     "due": "2026-12-05T21:00:00+09:00",
+     "due": "2026-12-02T12:30:00+09:00",
      "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/dlm_4-zn17o",
+     "publishAt": "2026-12-02T03:30:00Z",
+     "due": "2026-12-02T19:00:00+09:00",
+     "ready": false
     }
    }
   },
@@ -6435,6 +6225,39 @@
    }
   },
   {
+   "id": "2026-12-03_1230",
+   "date": "2026-12-03",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/vwPuEM7EoPE",
+     "publishAt": "2026-12-03T03:30:00Z",
+     "due": "2026-12-03T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
    "id": "2026-12-03_19w",
    "date": "2026-12-03",
    "time": "19:00",
@@ -6455,6 +6278,72 @@
    }
   },
   {
+   "id": "2026-12-03_21",
+   "date": "2026-12-03",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "55번",
+   "title": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
+   "short": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/k8GDE8IRbao",
+     "publishAt": "2026-12-03T10:00:00Z",
+     "due": "2026-12-03T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-03T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-04_1230",
+   "date": "2026-12-04",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 연말에 부모님 댁 가는 길 챙기게 되는 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "연말에 부모님 댁 가는 길 챙기게 되는 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-04T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-04T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/zFsQE344H3M",
+     "publishAt": "2026-12-04T03:30:00Z",
+     "due": "2026-12-04T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
    "id": "2026-12-04_19b",
    "date": "2026-12-04",
    "time": "19:00",
@@ -6470,47 +6359,6 @@
      "status": "scheduled",
      "at": "2026-12-04T19:00:00+09:00",
      "due": "2026-12-04T19:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-06_19b",
-   "date": "2026-12-06",
-   "time": "19:00",
-   "kind": "파생·블로그",
-   "work": "54번",
-   "title": "블로그 - 54번 칠순잔치 에티켓 안내 영상 글",
-   "memo": "11-30 배치",
-   "short": "블로그 - 54번 칠순잔치 에티켓 안내 영상 글",
-   "prep": [],
-   "channels": {
-    "blog": {
-     "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-06T12:00:00+09:00",
-     "due": "2026-12-06T12:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-01_19b",
-   "date": "2026-12-01",
-   "time": "19:00",
-   "kind": "파생·블로그",
-   "work": "44번",
-   "title": "블로그 - 환갑 영상 만들기 전에 많이 물어보시는 세 가지",
-   "memo": "11-30 오후 빈 칸 채우기 세션 / 재활용형",
-   "short": "블로그 - 환갑 영상 만들기 전에 많이 물어보시는 세 가지",
-   "prep": [],
-   "channels": {
-    "blog": {
-     "who": "chanjin",
-     "status": "published",
-     "at": "2026-12-01T18:50:00+09:00",
-     "url": "https://blog.naver.com/chanjakstudio/224498672188",
-     "due": "2026-12-01T19:00:00+09:00",
      "ready": false
     }
    }
@@ -6564,6 +6412,39 @@
    }
   },
   {
+   "id": "2026-12-05_1230",
+   "date": "2026-12-05",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 엄마가 해 주던 겨울 반찬 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "엄마가 해 주던 겨울 반찬 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/imNYRr9NDBc",
+     "publishAt": "2026-12-05T03:30:00Z",
+     "due": "2026-12-05T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
    "id": "2026-12-05_19b",
    "date": "2026-12-05",
    "time": "19:00",
@@ -6579,6 +6460,92 @@
      "status": "scheduled",
      "at": "2026-12-05T19:00:00+09:00",
      "due": "2026-12-05T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-05_21",
+   "date": "2026-12-05",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": null,
+   "title": "돌잔치 성장영상, 언제 틀어야 다들 볼까요 (설명판 쇼츠)",
+   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
+   "short": "돌잔치 성장영상, 언제 틀어야 다들 볼까요 (설명판 쇼츠)",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/PU_Djx25qp4",
+     "publishAt": "2026-12-05T19:00:00+09:00",
+     "due": "2026-12-05T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-05T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-06_1230",
+   "date": "2026-12-06",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 한 해 동안 부모님이 나에게 보낸 카톡 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "한 해 동안 부모님이 나에게 보낸 카톡 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-06T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-06T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/VTCT35Wd9YI",
+     "publishAt": "2026-12-06T03:30:00Z",
+     "due": "2026-12-06T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-06_19b",
+   "date": "2026-12-06",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "54번",
+   "title": "블로그 - 54번 칠순잔치 에티켓 안내 영상 글",
+   "memo": "11-30 배치",
+   "short": "블로그 - 54번 칠순잔치 에티켓 안내 영상 글",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "scheduled",
+     "at": "2026-12-06T12:00:00+09:00",
+     "due": "2026-12-06T12:00:00+09:00",
      "ready": false
     }
    }
@@ -6627,6 +6594,39 @@
      "status": "scheduled",
      "at": "2026-12-06T21:00:00+09:00",
      "due": "2026-12-06T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-07_1230",
+   "date": "2026-12-07",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 12월 31일 밤 부모님이 하시던 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
+   "short": "12월 31일 밤 부모님이 하시던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-07T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-07T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/AwF-7rRrJzc",
+     "publishAt": "2026-12-07T03:30:00Z",
+     "due": "2026-12-07T19:00:00+09:00",
      "ready": false
     }
    }
@@ -6710,6 +6710,58 @@
      "status": "scheduled",
      "due": "2026-12-07T21:00:00+09:00",
      "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-09_12b",
+   "date": "2026-12-09",
+   "time": "12:00",
+   "kind": "파생·블로그",
+   "work": "16번",
+   "title": "블로그 - 칠순 영상 제작, 잔치 열흘 전에 문의해도 늦지 않을까요",
+   "memo": "12-01 찬진 요청 걱정 해결형 1(자주묻는질문 1위 일정), 재활용형",
+   "short": "블로그 - 칠순 영상 제작, 잔치 열흘 전 문의",
+   "prep": [
+    {
+     "text": "네이버 블로그 예약(12-09 12:00, 환갑·칠순/부모님 영상)",
+     "done": false,
+     "ch": null
+    }
+   ],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-09T12:00:00+09:00",
+     "due": "2026-12-09T12:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-10_21b",
+   "date": "2026-12-10",
+   "time": "21:00",
+   "kind": "파생·블로그",
+   "work": "27번",
+   "title": "블로그 - 식전영상 제작, 좋아하는 영화 장면 그대로 될까요",
+   "memo": "12-01 찬진 요청 걱정 해결형 2(자주묻는질문 2위 유명 영화), 재활용형",
+   "short": "블로그 - 식전영상 제작, 영화 장면 그대로 될까요",
+   "prep": [
+    {
+     "text": "네이버 블로그 예약(12-10 21:00, 식전영상/기념일)",
+     "done": false,
+     "ch": null
+    }
+   ],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-10T21:00:00+09:00",
+     "due": "2026-12-10T21:00:00+09:00",
+     "ready": false
     }
    }
   },
