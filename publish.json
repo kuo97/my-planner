@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:07+09:00",
+ "updated": "2026-12-01T20:41+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6039,16 +6039,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-01T12:33:37+09:00",
      "due": "2026-12-01T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-01T12:33:37+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-01T12:34:24+09:00",
      "due": "2026-12-01T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-01T12:34:24+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -6465,7 +6465,8 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
+     "at": "2026-12-04T19:00:00+09:00",
      "due": "2026-12-04T19:00:00+09:00",
      "ready": false
     }
@@ -6503,8 +6504,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-01T19:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-01T18:50:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224498672188",
      "due": "2026-12-01T19:00:00+09:00",
      "ready": false
     }
@@ -6774,6 +6776,59 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-13T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-20_19w",
+   "date": "2026-12-20",
+   "time": "19:00",
+   "kind": "작품",
+   "work": "58번",
+   "title": "작품 칸 - 58번 실사 액션 신랑입장, 달리는 열차 지붕 위 추격",
+   "memo": "12-01 찬진 요청 작품(주 1편 한도 밖). 정환님 예식 12-19 뒤 공개라 12-20. 캡컷 「포트폴리오용 58」 완성, 찬진 내보내기 전. 발행 세트(원고, 썸네일, 유튜브 meta)는 아직 없음, 12-14 월요일 배치에서. 엔딩 카드 없음, 가명 강준호",
+   "short": "58번 신랑입장 열차 추격",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "publishAt": "2026-12-20T10:00:00Z",
+     "due": "2026-12-20T19:00:00+09:00",
+     "ready": false
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "publishAt": "2026-12-20T10:00:00Z",
+     "due": "2026-12-20T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-20T21:00:00+09:00",
+     "ready": false
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-20T21:00:00+09:00",
+     "ready": false
+    },
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-20T21:00:00+09:00",
+     "due": "2026-12-20T21:00:00+09:00",
+     "ready": false
+    },
+    "kakao": {
+     "who": "chanjin",
+     "status": "todo",
+     "at": "2026-12-20T19:00:00+09:00",
+     "due": "2026-12-20T19:00:00+09:00",
      "ready": false
     }
    }
