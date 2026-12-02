@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T06:12+09:00",
+ "updated": "2026-12-02T12:15+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6230,28 +6230,27 @@
    "time": "12:30",
    "kind": "슬라이드릴스",
    "work": null,
-   "title": "[슬라이드릴스] 첫눈 오는 날 엄마가 꼭 하던 12가지",
-   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07)",
-   "short": "첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "title": "[슬라이드릴스] 입사하고 첫 달, 선배가 말없이 챙겨 준 12가지",
+   "memo": "12-02 입사 환영 세션 / 기념일 입사·신입사원 환영 / 판매 다리 38번 환영 이름표",
+   "short": "입사하고 첫 달, 선배가 말없이 챙겨 준 12가지",
    "prep": [],
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "scheduled",
+     "status": "todo",
      "due": "2026-12-03T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "scheduled",
+     "status": "todo",
      "due": "2026-12-03T12:30:00+09:00",
      "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/vwPuEM7EoPE",
-     "publishAt": "2026-12-03T03:30:00Z",
+     "status": "todo",
+     "publishAt": "2026-12-03T12:30:00+09:00",
      "due": "2026-12-03T19:00:00+09:00",
      "ready": false
     }
@@ -6282,29 +6281,29 @@
    "date": "2026-12-03",
    "time": "21:00",
    "kind": "정보형",
-   "work": "55번",
-   "title": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
-   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로",
-   "short": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "work": null,
+   "title": "입사식 순서, 환영 영상은 언제 틀까요 (설명판 쇼츠)",
+   "memo": "12-02 입사 환영 세션 / 기념일 입사·신입사원 환영 / 설명판 쇼츠 4편",
+   "short": "입사식 순서, 환영 영상은 언제 틀까요 (설명판 쇼츠)",
    "prep": [],
    "channels": {
     "shorts": {
      "who": "session",
      "status": "scheduled",
-     "url": "https://youtu.be/k8GDE8IRbao",
-     "publishAt": "2026-12-03T10:00:00Z",
+     "url": "https://youtu.be/cPgZ6DJqzfA",
+     "publishAt": "2026-12-03T19:00:00+09:00",
      "due": "2026-12-03T19:00:00+09:00",
      "ready": false
     },
     "instagram": {
      "who": "session",
-     "status": "scheduled",
+     "status": "todo",
      "due": "2026-12-03T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "scheduled",
+     "status": "todo",
      "due": "2026-12-03T21:00:00+09:00",
      "ready": true
     }
@@ -6709,6 +6708,91 @@
      "who": "session",
      "status": "scheduled",
      "due": "2026-12-07T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-08_1230",
+   "date": "2026-12-08",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "memo": "11-30 배치 / 판매 다리 공개판(실험 판정 12-07) / 12-02 입사 환영 세션이 12-03 에서 옮김(그 자리에 입사 리스트)",
+   "short": "첫눈 오는 날 엄마가 꼭 하던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-08T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-08T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/vwPuEM7EoPE",
+     "publishAt": "2026-12-08T12:30:00+09:00",
+     "due": "2026-12-08T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-08_19b",
+   "date": "2026-12-08",
+   "time": "19:00",
+   "kind": "파생·블로그",
+   "work": "38번",
+   "title": "블로그 - 입사식 순서, 기사로 나온 입사식 열 곳에서 겹친 흐름과 환영 영상 트는 타이밍",
+   "memo": "12-02 입사 환영 세션 / 재활용형 / 기념일 입사·신입사원 환영",
+   "short": "블로그 - 입사식 순서와 환영 영상 트는 타이밍",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-08T10:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-08_21",
+   "date": "2026-12-08",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "55번",
+   "title": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "memo": "11-30 배치 / 11-23 판정: 인스타 작품 칸 약세라 정보형으로 / 12-02 입사 환영 세션이 12-03 에서 옮김(그 자리에 입사식 설명판 쇼츠). 다음 배치가 날짜를 다시 정해도 됨",
+   "short": "결혼식 영상, 트는 자리를 잘못 잡으면 하객이 안 봅니다",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/k8GDE8IRbao",
+     "publishAt": "2026-12-08T19:00:00+09:00",
+     "due": "2026-12-08T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-08T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-08T21:00:00+09:00",
      "ready": true
     }
    }
