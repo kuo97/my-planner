@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T12:16+09:00",
+ "updated": "2026-12-02T12:17+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6237,13 +6237,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-03T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-03T12:30:00+09:00",
      "ready": true
     },
@@ -6298,13 +6298,13 @@
     },
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-03T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-03T21:00:00+09:00",
      "ready": true
     }
@@ -6726,13 +6726,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-08T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-08T12:30:00+09:00",
      "ready": true
     },
@@ -6786,13 +6786,13 @@
     },
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-08T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-08T21:00:00+09:00",
      "ready": true
     }
@@ -6825,13 +6825,13 @@
     },
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-13T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-13T21:00:00+09:00",
      "ready": true
     },
