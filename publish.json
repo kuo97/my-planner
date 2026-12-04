@@ -6452,9 +6452,10 @@
     },
     "threads": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "due": "2026-12-04T21:00:00+09:00",
-     "ready": true
+     "ready": true,
+     "at": "2026-12-04T21:02:30+09:00"
     },
     "clip": {
      "who": "chanjin",
