@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:35+09:00",
+ "updated": "2026-12-07T17:36+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7578,7 +7578,7 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-15T10:00:00+09:00",
      "ready": false
     }
@@ -7657,7 +7657,7 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-16T21:00:00+09:00",
      "ready": false
     }
@@ -7723,7 +7723,7 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-18T21:00:00+09:00",
      "ready": false
     }
