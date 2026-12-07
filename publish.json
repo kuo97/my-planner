@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:30+09:00",
+ "updated": "2026-12-07T11:19+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6446,16 +6446,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-04T21:01:45+09:00",
      "due": "2026-12-04T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-04T21:01:45+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-04T21:02:30+09:00",
      "due": "2026-12-04T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-04T21:02:30+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -6500,16 +6500,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-05T12:33:50+09:00",
      "due": "2026-12-05T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-05T12:33:50+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-05T12:34:36+09:00",
      "due": "2026-12-05T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-05T12:34:36+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -6563,16 +6563,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-05T21:01:41+09:00",
      "due": "2026-12-05T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-05T21:01:41+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-05T21:02:50+09:00",
      "due": "2026-12-05T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-05T21:02:50+09:00"
+     "ready": true
     }
    }
   },
@@ -6590,16 +6590,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-06T12:34:18+09:00",
      "due": "2026-12-06T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-06T12:34:18+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-06T12:35:03+09:00",
      "due": "2026-12-06T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-06T12:35:03+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -6661,16 +6661,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-06T21:02:02+09:00",
      "due": "2026-12-06T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-06T21:02:02+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-06T21:02:50+09:00",
      "due": "2026-12-06T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-06T21:02:50+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -6747,8 +6747,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-07T10:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-07T10:40:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224500285909",
      "due": "2026-12-07T10:00:00+09:00",
      "ready": false
     }
@@ -7105,8 +7106,9 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "todo",
-     "publishAt": "2026-12-13T10:00:00Z",
+     "status": "scheduled",
+     "url": "https://youtu.be/5sJwRPgUk7Y",
+     "publishAt": "2026-12-13T19:00:00+09:00",
      "due": "2026-12-13T19:00:00+09:00",
      "ready": false
     },
