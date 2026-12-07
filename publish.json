@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:21+09:00",
+ "updated": "2026-12-07T11:56+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7214,6 +7214,39 @@
    }
   },
   {
+   "id": "2026-12-11_21",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "36번",
+   "title": "식전영상 제작, 결혼식 몇 주 전에 맡겨야 할까 거꾸로 세는 5단계",
+   "memo": "12-07 배치 / 걱정 해결형(자주 묻는 질문 집계 일정 8명) / 위로 한 줄 첫 적용 / 24fps, 프레임 점검 이상 없음",
+   "short": "정보형 - 식전영상 제작, 결혼식 몇 주 전",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/BOXErzZ_aSE",
+     "publishAt": "2026-12-11T19:00:00+09:00",
+     "due": "2026-12-11T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-11T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-11T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
    "id": "2026-12-12_10b",
    "date": "2026-12-12",
    "time": "10:00",
@@ -7295,6 +7328,39 @@
      "publishAt": "2026-12-12T18:00:00+09:00",
      "due": "2026-12-12T19:00:00+09:00",
      "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-12_21",
+   "date": "2026-12-12",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "41번",
+   "title": "졸업 영상 제작, 졸업식과 반 모임에 틀 영상 언제 맡길까 5단계",
+   "memo": "12-07 배치 / 기념일 졸업식 시즌 / 위로 한 줄 / 24fps, 프레임 점검 이상 없음",
+   "short": "정보형 - 졸업 영상 제작, 졸업식과 반 모",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/VMNSCD1TOLg",
+     "publishAt": "2026-12-12T19:00:00+09:00",
+     "due": "2026-12-12T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-12T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-12T21:00:00+09:00",
+     "ready": true
     }
    }
   },
@@ -7455,6 +7521,39 @@
      "status": "todo",
      "due": "2026-12-14T21:00:00+09:00",
      "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-14_21",
+   "date": "2026-12-14",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": "52번",
+   "title": "퇴임식 영상, 이임식 영상 12월 말 식이면 지금 맡겨야 하는 이유 5가지",
+   "memo": "12-07 배치 / 기념일 정년퇴임 시즌(일반직 12-31) + 이임식 / 위로 한 줄 / 24fps, 프레임 점검 이상 없음",
+   "short": "정보형 - 퇴임식 영상, 이임식 영상 12월",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/0ESzsH6-qFE",
+     "publishAt": "2026-12-14T19:00:00+09:00",
+     "due": "2026-12-14T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-14T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-14T21:00:00+09:00",
+     "ready": true
     }
    }
   },
