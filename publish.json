@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:19+09:00",
+ "updated": "2026-12-07T11:21+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6265,26 +6265,6 @@
    }
   },
   {
-   "id": "2026-12-03_15b",
-   "date": "2026-12-03",
-   "time": "23:20",
-   "kind": "파생·블로그",
-   "work": "60번",
-   "title": "블로그 - 60번 행사 영상 제작, 손님 입장 동안 LED 대기 화면",
-   "memo": "12-03 블로그 하루 2편 첫날(찬진 '오늘부터'), 같은 날 19:00 은 57번 칠순",
-   "short": "블로그 - 60번 송년회 LED 대기 화면",
-   "prep": [],
-   "channels": {
-    "blog": {
-     "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-03T23:20:00+09:00",
-     "due": "2026-12-03T23:20:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
    "id": "2026-12-03_19w",
    "date": "2026-12-03",
    "time": "19:00",
@@ -6337,6 +6317,26 @@
      "at": "2026-12-03T21:02:55+09:00",
      "due": "2026-12-03T21:00:00+09:00",
      "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-03_15b",
+   "date": "2026-12-03",
+   "time": "23:20",
+   "kind": "파생·블로그",
+   "work": "60번",
+   "title": "블로그 - 60번 행사 영상 제작, 손님 입장 동안 LED 대기 화면",
+   "memo": "12-03 블로그 하루 2편 첫날(찬진 '오늘부터'), 같은 날 19:00 은 57번 칠순",
+   "short": "블로그 - 60번 송년회 LED 대기 화면",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "scheduled",
+     "at": "2026-12-03T23:20:00+09:00",
+     "due": "2026-12-03T23:20:00+09:00",
+     "ready": false
     }
    }
   },
@@ -7028,6 +7028,72 @@
    }
   },
   {
+   "id": "2026-12-10_1230",
+   "date": "2026-12-10",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 1년에 부모님 만나는 날, 약 16일. 그 하루에 하고 싶은 12가지",
+   "memo": "12-07 배치 / 판매 다리 공개판(최종 판정 12-14) / 다리 57번 칠순 / 첫 장 환산 숫자(12-03 롤모델 행)",
+   "short": "1년에 부모님 만나는 날, 약 16일. 그 하루에 하고 싶은 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-10T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-10T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/XuB5YnYdw5U",
+     "publishAt": "2026-12-10T12:30:00+09:00",
+     "due": "2026-12-10T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-10_1800",
+   "date": "2026-12-10",
+   "time": "18:00",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[결혼준비툰] 태오와 다인 1화 상견례 전날 밤",
+   "memo": "12-04 찬진 결혼 준비 툰 18:00 새 칸(판정 12-21). 인스타 쓰레드는 cron-job.org 17:55 호출이 생기면 via 지우고 --stage",
+   "short": "태오와 다인 1화 상견례 전날 밤",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-10T18:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-10T18:00:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/mSo-yaoOYD0",
+     "publishAt": "2026-12-10T18:00:00+09:00",
+     "due": "2026-12-10T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
    "id": "2026-12-10_19w",
    "date": "2026-12-10",
    "time": "19:00",
@@ -7055,6 +7121,47 @@
    }
   },
   {
+   "id": "2026-12-10_21",
+   "date": "2026-12-10",
+   "time": "21:00",
+   "kind": "작품",
+   "work": "52번",
+   "title": "작품 칸 - 52번 정년퇴임 헌정 곽동식 교장 선생님",
+   "memo": "12-07 배치 / 기념일 정년퇴임 시즌(일반직 마감 안내 12-15) / 12-07 24fps 로 다시 뽑음(옛판 소스\\옛판_30fps) / 롱폼 제목 감정 한 줄 첫 적용 / 인스타 첫 줄 장면 문장 시험",
+   "short": "52번 정년퇴임 헌정 영상",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/-5dm_w-yfmc",
+     "publishAt": "2026-12-10T19:00:00+09:00",
+     "due": "2026-12-10T19:00:00+09:00",
+     "ready": false
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/Ngtf4QBGp6E",
+     "publishAt": "2026-12-10T19:00:00+09:00",
+     "due": "2026-12-10T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-10T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-10T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
    "id": "2026-12-11_19b",
    "date": "2026-12-11",
    "time": "12:00",
@@ -7069,6 +7176,157 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-11T12:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-11_1230",
+   "date": "2026-12-11",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 송년회 날, 팀장님 가방 속에 있던 12가지",
+   "memo": "12-07 배치 / 판매 다리 공개판(최종 판정 12-14) / 다리 49번 기업 송년회",
+   "short": "송년회 날, 팀장님 가방 속에 있던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-11T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-11T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/8dOVafqtT6o",
+     "publishAt": "2026-12-11T12:30:00+09:00",
+     "due": "2026-12-11T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-12_10b",
+   "date": "2026-12-12",
+   "time": "10:00",
+   "kind": "파생·블로그",
+   "work": "52번",
+   "title": "블로그 - 퇴임식 영상 제작, 내부 보고 전에 몇 분이 알맞은지부터",
+   "memo": "12-07 배치 / 기념일 정년퇴임 시즌 + 이임식 단락 / 원고 블로그.md 1절",
+   "short": "블로그 - 52번 퇴임식 영상 몇 분",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-12T10:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-12_1230",
+   "date": "2026-12-12",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 올해 가기 전에 우리 둘이 해 두면 좋을 12가지",
+   "memo": "12-07 배치 / 판매 다리 공개판(최종 판정 12-14) / 다리 22번 프로포즈",
+   "short": "올해 가기 전에 우리 둘이 해 두면 좋을 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-12T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-12T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/1DbkXha9TW4",
+     "publishAt": "2026-12-12T12:30:00+09:00",
+     "due": "2026-12-12T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-12_1800",
+   "date": "2026-12-12",
+   "time": "18:00",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[결혼준비툰] 태오와 다인 2화 스드메 견적",
+   "memo": "12-04 찬진 결혼 준비 툰 18:00 새 칸(판정 12-21). 인스타 쓰레드는 cron-job.org 17:55 호출이 생기면 via 지우고 --stage",
+   "short": "태오와 다인 2화 스드메 견적",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-12T18:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-12T18:00:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/LIg34IuaiX0",
+     "publishAt": "2026-12-12T18:00:00+09:00",
+     "due": "2026-12-12T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-13_1230",
+   "date": "2026-12-13",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 졸업식 날, 담임 선생님이 끝까지 남아 하시던 12가지",
+   "memo": "12-07 배치 / 판매 다리 공개판(최종 판정 12-14) / 다리 41번 졸업 / 기념일 졸업식 시즌",
+   "short": "졸업식 날, 담임 선생님이 끝까지 남아 하시던 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-13T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-13T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/E9QXYxzgROk",
+     "publishAt": "2026-12-13T12:30:00+09:00",
+     "due": "2026-12-13T19:00:00+09:00",
      "ready": false
     }
    }
@@ -7100,7 +7358,7 @@
    "kind": "작품",
    "work": "56번",
    "title": "작품 칸 - 56번 신랑입장 축구 승부차기(골키퍼는 신부 아버님)",
-   "memo": "11-30 찬진 OK(12-13). 신동국님 의뢰작 가명판(결혼식 12-12 이후 공개 조건). 원고 7채널_원고.md, 썸네일 A안, 유튜브_meta_*.json 작성 완료, 예약은 12-07 월요일 배치. 실명, 팀명 금지, 엔딩 카드 없음. 쇼츠 설명 LONGFORM_URL 은 롱폼 뒤 교체. X 는 한글 자막판이라 영어판 판단 필요",
+   "memo": "11-30 찬진 OK(12-13). 신동국님 의뢰작 가명판(결혼식 12-12 이후 공개 조건). 원고 7채널_원고.md, 썸네일 A안, 유튜브_meta_*.json 작성 완료, 예약은 12-07 월요일 배치. 실명, 팀명 금지, 엔딩 카드 없음. 쇼츠 설명 LONGFORM_URL 은 롱폼 뒤 교체. X 는 한글 자막판이라 영어판 판단 필요 / 12-07 24fps 로 다시 뽑음(엔딩포함, 세로, 클립판; 옛판 소스\\옛판_30fps). 클립은 찬진이 옛 30fps 판으로 예약해 둠",
    "short": "56번 신랑입장 축구 승부차기",
    "prep": [],
    "channels": {
@@ -7144,6 +7402,104 @@
      "status": "scheduled",
      "at": "2026-12-13T19:00:00+09:00",
      "due": "2026-12-13T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-14_1230",
+   "date": "2026-12-14",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 결혼 앞두고 맞는 마지막 연말 혼자 해 보고 싶은 12가지",
+   "memo": "12-07 배치 / 판매 다리 공개판(최종 판정 12-14) / 다리 36번 식전영상",
+   "short": "결혼 앞두고 맞는 마지막 연말 혼자 해 보고 싶은 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-14T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-14T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/z_L02yBD6xY",
+     "publishAt": "2026-12-14T12:30:00+09:00",
+     "due": "2026-12-14T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-14_21b",
+   "date": "2026-12-14",
+   "time": "21:00",
+   "kind": "파생·블로그",
+   "work": "6번",
+   "title": "블로그 - 식전영상 제작, 좋아하는 영화 장면 그대로 될까요",
+   "memo": "12-07 배치 / 걱정 해결형(자주 묻는 질문 집계 '유명 영화 그대로' 5명) / 영상은 6번 국제커플(27번 본편은 예전 글에 쓰임)",
+   "short": "블로그 - 식전영상 영화 장면 걱정 해결",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-14T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-15_10b",
+   "date": "2026-12-15",
+   "time": "10:00",
+   "kind": "파생·블로그",
+   "work": "62번",
+   "title": "블로그 - 행사영상, 마스코트 사용 지침을 지키면서 시상식 LED에 올리는 법",
+   "memo": "12-03 62번 기관 연말 시상식 LED 대기 루프(찬진 요청, 크몽 LED 대기 루프 샘플 3). 12-16은 63번 작품(12-17)과 이틀 연속이라 12-15로",
+   "short": "블로그 - 62번 마스코트 시상식 LED",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-15T10:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-15_12w",
+   "date": "2026-12-15",
+   "time": "12:00",
+   "kind": "작품·유튜브",
+   "work": "62번",
+   "title": "작품 칸 - 62번 기관 시상식 LED 대기 루프(유튜브 쇼츠와 클립만)",
+   "memo": "30초 안팎이라 롱폼 없음, 기관 작품이라 인스타 칸 안 씀. 같은 날 19:00 에 설명판 쇼츠가 예약돼 있어 쇼츠는 12:00(기관 담당자 점심). 클립 전용판 0_네이버클립용_*.mp4",
+   "short": "62번 기관 시상식 LED 대기 루프",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/PS-bV_HyAyo",
+     "publishAt": "2026-12-15T12:00:00+09:00",
+     "due": "2026-12-15T19:00:00+09:00",
+     "ready": false
+    },
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-15T21:00:00+09:00",
      "ready": false
     }
    }
@@ -7262,52 +7618,6 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-18T21:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-15_10b",
-   "date": "2026-12-15",
-   "time": "10:00",
-   "kind": "파생·블로그",
-   "work": "62번",
-   "title": "블로그 - 행사영상, 마스코트 사용 지침을 지키면서 시상식 LED에 올리는 법",
-   "memo": "12-03 62번 기관 연말 시상식 LED 대기 루프(찬진 요청, 크몽 LED 대기 루프 샘플 3). 12-16은 63번 작품(12-17)과 이틀 연속이라 12-15로",
-   "short": "블로그 - 62번 마스코트 시상식 LED",
-   "prep": [],
-   "channels": {
-    "blog": {
-     "who": "chanjin",
-     "status": "todo",
-     "due": "2026-12-15T10:00:00+09:00",
-     "ready": false
-    }
-   }
-  },
-  {
-   "id": "2026-12-15_12w",
-   "date": "2026-12-15",
-   "time": "12:00",
-   "kind": "작품·유튜브",
-   "work": "62번",
-   "title": "작품 칸 - 62번 기관 시상식 LED 대기 루프(유튜브 쇼츠와 클립만)",
-   "memo": "30초 안팎이라 롱폼 없음, 기관 작품이라 인스타 칸 안 씀. 같은 날 19:00 에 설명판 쇼츠가 예약돼 있어 쇼츠는 12:00(기관 담당자 점심). 클립 전용판 0_네이버클립용_*.mp4",
-   "short": "62번 기관 시상식 LED 대기 루프",
-   "prep": [],
-   "channels": {
-    "shorts": {
-     "who": "session",
-     "status": "scheduled",
-     "url": "https://youtu.be/PS-bV_HyAyo",
-     "publishAt": "2026-12-15T12:00:00+09:00",
-     "due": "2026-12-15T19:00:00+09:00",
-     "ready": false
-    },
-    "clip": {
-     "who": "chanjin",
-     "status": "todo",
-     "due": "2026-12-15T21:00:00+09:00",
      "ready": false
     }
    }
