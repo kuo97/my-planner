@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:10+09:00",
+ "updated": "2026-12-08T14:15+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -6808,16 +6808,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-07T21:01:57+09:00",
      "due": "2026-12-07T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-07T21:01:57+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-07T21:03:06+09:00",
      "due": "2026-12-07T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-07T21:03:06+09:00"
+     "ready": true
     }
    }
   },
@@ -6855,16 +6855,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-08T12:33:46+09:00",
      "due": "2026-12-08T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-08T12:33:46+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-08T12:34:34+09:00",
      "due": "2026-12-08T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-08T12:34:34+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -6889,8 +6889,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
+     "status": "published",
      "at": "2026-12-08T10:00:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224507244345",
      "due": "2026-12-08T10:00:00+09:00",
      "ready": false
     }
@@ -7348,15 +7349,15 @@
    "time": "21:00",
    "kind": "정보형",
    "work": "41번",
-   "title": "졸업 영상 제작, 졸업식과 반 모임에 틀 영상 언제 맡길까 5단계",
-   "memo": "12-07 배치 / 기념일 졸업식 시즌 / 위로 한 줄 / 24fps, 프레임 점검 이상 없음",
-   "short": "정보형 - 졸업 영상 제작, 졸업식과 반 모",
+   "title": "졸업 영상, 졸업식 일주일 전에 맡기면 될까? (퀴즈 반전형)",
+   "memo": "12-08 퀴즈 반전형으로 교체(몽구로운 지식 학습 첫 시험, 12-14 판정) / 기념일 졸업식 시즌 / 24fps",
+   "short": "정보형 - 졸업 영상 일주일 전 퀴즈",
    "prep": [],
    "channels": {
     "shorts": {
      "who": "session",
      "status": "scheduled",
-     "url": "https://youtu.be/VMNSCD1TOLg",
+     "url": "https://youtu.be/UlGXf6buV9k",
      "publishAt": "2026-12-12T19:00:00+09:00",
      "due": "2026-12-12T19:00:00+09:00",
      "ready": false
