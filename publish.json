@@ -7097,9 +7097,10 @@
     },
     "threads": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "due": "2026-12-10T18:00:00+09:00",
-     "ready": true
+     "ready": true,
+     "at": "2026-12-10T18:02:35+09:00"
     },
     "shorts": {
      "who": "session",
