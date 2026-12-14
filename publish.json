@@ -8213,7 +8213,9 @@
     },
     "shorts": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
+     "url": "https://youtu.be/ffxo2sZqh7M",
+     "publishAt": "2026-12-19T12:30:00+09:00",
      "due": "2026-12-19T19:00:00+09:00",
      "ready": false
     }
