@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:23+09:00",
+ "updated": "2026-12-14T10:26+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7969,6 +7969,14 @@
      "status": "scheduled",
      "due": "2026-12-17T12:30:00+09:00",
      "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/smoYV6qMqiI",
+     "publishAt": "2026-12-17T12:30:00+09:00",
+     "due": "2026-12-17T19:00:00+09:00",
+     "ready": false
     }
    }
   },
@@ -7994,6 +8002,14 @@
      "status": "scheduled",
      "due": "2026-12-18T12:30:00+09:00",
      "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/IkhmRpNEWfk",
+     "publishAt": "2026-12-18T12:30:00+09:00",
+     "due": "2026-12-18T19:00:00+09:00",
+     "ready": false
     }
    }
   },
@@ -8019,6 +8035,14 @@
      "status": "scheduled",
      "due": "2026-12-20T12:30:00+09:00",
      "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/WZKS6BfhKaU",
+     "publishAt": "2026-12-20T12:30:00+09:00",
+     "due": "2026-12-20T19:00:00+09:00",
+     "ready": false
     }
    }
   },
@@ -8044,6 +8068,14 @@
      "status": "scheduled",
      "due": "2026-12-21T12:30:00+09:00",
      "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/lGFDmGlWgu8",
+     "publishAt": "2026-12-21T12:30:00+09:00",
+     "due": "2026-12-21T19:00:00+09:00",
+     "ready": false
     }
    }
   },
@@ -8119,6 +8151,70 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-21T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-16_1230",
+   "date": "2026-12-16",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 송년회 담당자가 되고 나서야 알게 된 것들",
+   "memo": "12-14 배치 재정의 카드(12-13 찬진 OK) / 송년회 담당자 / 판정 12-28",
+   "short": "송년회 담당자가 되고 나서야 알게 된 것들",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-16T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-16T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/bB0aDsF9F7c",
+     "publishAt": "2026-12-16T12:30:00+09:00",
+     "due": "2026-12-16T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-19_1230",
+   "date": "2026-12-19",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 결혼 준비하고 나서야 알게 된 것들",
+   "memo": "12-14 배치 재정의 카드(12-13 찬진 OK) / 결혼 준비 / 다리 36번 식전영상 / 판정 12-28",
+   "short": "결혼 준비하고 나서야 알게 된 것들",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-19T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-19T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-19T19:00:00+09:00",
      "ready": false
     }
    }
