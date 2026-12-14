@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:34+09:00",
+ "updated": "2026-12-14T10:35+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8234,7 +8234,9 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
+     "url": "https://youtu.be/t80gumNpk8c",
+     "publishAt": "2026-12-19T19:00:00+09:00",
      "due": "2026-12-19T19:00:00+09:00",
      "ready": false
     },
@@ -8273,13 +8275,13 @@
      "who": "session",
      "status": "todo",
      "due": "2026-12-21T21:00:00+09:00",
-     "ready": false
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "todo",
      "due": "2026-12-21T21:00:00+09:00",
-     "ready": false
+     "ready": true
     }
    }
   }
