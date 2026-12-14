@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:31+09:00",
+ "updated": "2026-12-14T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7529,20 +7529,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-14T12:33:37+09:00",
      "due": "2026-12-14T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-14T12:33:37+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-14T12:34:28+09:00",
      "due": "2026-12-14T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-14T12:34:28+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/z_L02yBD6xY",
      "publishAt": "2026-12-14T03:30:00Z",
      "due": "2026-12-14T19:00:00+09:00",
@@ -7563,8 +7563,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-14T21:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-14T21:30:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224507285717",
      "due": "2026-12-14T21:00:00+09:00",
      "ready": false
     }
@@ -7583,7 +7584,7 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/0ESzsH6-qFE",
      "publishAt": "2026-12-14T10:00:00Z",
      "due": "2026-12-14T19:00:00+09:00",
@@ -7592,16 +7593,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-14T21:01:57+09:00",
      "due": "2026-12-14T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-14T21:01:57+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-14T21:03:06+09:00",
      "due": "2026-12-14T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-14T21:03:06+09:00"
+     "ready": true
     }
    }
   },
@@ -8249,7 +8250,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/t80gumNpk8c",
-     "publishAt": "2026-12-19T19:00:00+09:00",
+     "publishAt": "2026-12-19T10:00:00Z",
      "due": "2026-12-19T19:00:00+09:00",
      "ready": false
     },
@@ -8282,7 +8283,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/a8GjhcJuyu0",
-     "publishAt": "2026-12-21T19:00:00+09:00",
+     "publishAt": "2026-12-21T10:00:00Z",
      "due": "2026-12-21T19:00:00+09:00",
      "ready": false
     },
@@ -8297,6 +8298,132 @@
      "status": "scheduled",
      "due": "2026-12-21T21:00:00+09:00",
      "ready": true
+    }
+   }
+  },
+  {
+   "id": "2026-12-15_19m",
+   "date": "2026-12-15",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "모음",
+   "title": "[모음 롱폼] 기업 송년회 영상 모음 3편",
+   "memo": "12-14 롱폼 매일 1편(찬진). 유튜브 검색 상위 롱폼 학습으로 구성(롤모델영상학습\\롱폼_구성_학습_2026-12-14.md). 판정 12-21 배치.",
+   "short": "기업 송년회 영상 모음 3편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/qUtzrmERtI0",
+     "publishAt": "2026-12-15T10:00:00Z",
+     "due": "2026-12-15T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-16_19m",
+   "date": "2026-12-16",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "모음",
+   "title": "[모음 롱폼] 결혼식 식전영상 영상 모음 3편",
+   "memo": "12-14 롱폼 매일 1편(찬진). 유튜브 검색 상위 롱폼 학습으로 구성(롤모델영상학습\\롱폼_구성_학습_2026-12-14.md). 판정 12-21 배치.",
+   "short": "결혼식 식전영상 영상 모음 3편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/Shfhc9U6lBY",
+     "publishAt": "2026-12-16T10:00:00Z",
+     "due": "2026-12-16T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-18_19m",
+   "date": "2026-12-18",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "모음",
+   "title": "[모음 롱폼] 프로포즈 영상 모음 5편",
+   "memo": "12-14 롱폼 매일 1편(찬진). 유튜브 검색 상위 롱폼 학습으로 구성(롤모델영상학습\\롱폼_구성_학습_2026-12-14.md). 판정 12-21 배치.",
+   "short": "프로포즈 영상 모음 5편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/Q3HA2PPy4eI",
+     "publishAt": "2026-12-18T10:00:00Z",
+     "due": "2026-12-18T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-19_19m",
+   "date": "2026-12-19",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "모음",
+   "title": "[모음 롱폼] 기관 행사 영상 모음 4편",
+   "memo": "12-14 롱폼 매일 1편(찬진). 유튜브 검색 상위 롱폼 학습으로 구성(롤모델영상학습\\롱폼_구성_학습_2026-12-14.md). 판정 12-21 배치.",
+   "short": "기관 행사 영상 모음 4편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/xpW4dY9CLpg",
+     "publishAt": "2026-12-19T10:00:00Z",
+     "due": "2026-12-19T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-20_19m",
+   "date": "2026-12-20",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "모음",
+   "title": "[모음 롱폼] 동물 캐릭터 영상 모음 3편",
+   "memo": "12-14 롱폼 매일 1편(찬진). 유튜브 검색 상위 롱폼 학습으로 구성(롤모델영상학습\\롱폼_구성_학습_2026-12-14.md). 판정 12-21 배치.",
+   "short": "동물 캐릭터 영상 모음 3편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/6-OC61olF_0",
+     "publishAt": "2026-12-20T10:00:00Z",
+     "due": "2026-12-20T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-21_19m",
+   "date": "2026-12-21",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "모음",
+   "title": "[모음 롱폼] 칠순 환갑 영상 모음 4편",
+   "memo": "12-14 롱폼 매일 1편(찬진). 유튜브 검색 상위 롱폼 학습으로 구성(롤모델영상학습\\롱폼_구성_학습_2026-12-14.md). 판정 12-21 배치.",
+   "short": "칠순 환갑 영상 모음 4편",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/7kyrzimryDY",
+     "publishAt": "2026-12-21T10:00:00Z",
+     "due": "2026-12-21T19:00:00+09:00",
+     "ready": false
     }
    }
   }
