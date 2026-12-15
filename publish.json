@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T00:28+09:00",
+ "updated": "2026-12-15T10:19+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7619,8 +7619,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-15T10:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-15T09:40:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224515371266",
      "due": "2026-12-15T10:00:00+09:00",
      "ready": false
     }
@@ -8441,7 +8442,7 @@
     "youtube": {
      "who": "session",
      "status": "scheduled",
-     "url": "https://youtu.be/n7ydaH4b4DA",
+     "url": "https://youtu.be/3n9x2_JhD78",
      "publishAt": "2026-12-22T10:00:00Z",
      "due": "2026-12-22T19:00:00+09:00",
      "ready": false
