@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:05+09:00",
+ "updated": "2026-12-15T14:15+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8916,6 +8916,37 @@
      "status": "scheduled",
      "log": "kuo97/saebyeok-bar-media",
      "name": "04_생일 알림_아리스토텔레스",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_2e29b37b",
+   "date": "2026-12-17",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "5편 엘리베이터 거울 (마르쿠스 아우렐리우스)",
+   "short": "5편 엘리베이터 거울 (마르쿠스 아우렐리우스)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-17T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-17T21:00:00+09:00",
+     "url": "https://youtu.be/U3xP1HiivYs"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-17T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "05_엘리베이터 거울_마르쿠스 아우렐리우스",
      "logch": "인스타"
     }
    }
