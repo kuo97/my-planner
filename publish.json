@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:29+09:00",
+ "updated": "2026-12-15T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7712,16 +7712,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-15T21:01:45+09:00",
      "due": "2026-12-15T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-15T21:01:45+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-15T21:02:44+09:00",
      "due": "2026-12-15T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-15T21:02:44+09:00"
+     "ready": true
     }
    }
   },
@@ -8575,7 +8575,7 @@
      "who": "session",
      "due": "2026-12-15T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-15T21:00:00+09:00",
      "url": "https://youtu.be/VD_5h6XpcgI"
     },
@@ -8583,10 +8583,11 @@
      "who": "session",
      "due": "2026-12-15T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "03_퀸을 먹지 마",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-15T21:00:49+09:00"
     }
    }
   },
@@ -8949,7 +8950,7 @@
      "who": "session",
      "due": "2026-12-15T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-15T21:00:00+09:00",
      "url": "https://youtu.be/rnVqdyzKMwk"
     },
@@ -8957,10 +8958,11 @@
      "who": "session",
      "due": "2026-12-15T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/saebyeok-bar-media",
      "name": "04_생일 알림_아리스토텔레스",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-15T21:00:47+09:00"
     }
    }
   },
