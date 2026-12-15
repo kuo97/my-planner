@@ -492,7 +492,7 @@
 
 
   /* ---------- 발행 탭 v5 (2026-11-04 찬진: "보기 불편해서 안 보게 돼 — 사업별 탭으로 나눠서")
-     맨 위 사업 탭(전체·찬작스튜디오·찬작필름·만약상자 …) → 내가 할 것 → 날짜별 작품 카드.
+     맨 위 사업 탭(전체·찬작스튜디오·새벽철학바·체스 …) → 내가 할 것 → 날짜별 작품 카드.
      채널은 '점 색 + 이름'만, 내가 눌러야 하는 것만 버튼. 점선·범례 줄·큰 주황 띠 없앰. */
   .pb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 16px; }
   .pb-tab { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
@@ -546,6 +546,7 @@
   .pb-line .tm { flex: none; width: 40px; font-size: 12.5px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
   .pb-chs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .pb-ch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .pb-head .kd .lf { display: inline-block; background: #D63B2F; color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1; padding: 4px 8px; border-radius: 6px; margin-right: 6px; }
   .pb-ch i { width: 8px; height: 8px; border-radius: 50%; background: #D9CFBC; flex: none; }
   .pb-ch.s-published i { background: var(--sage); }
   .pb-ch.s-scheduled i { background: var(--gcal); }
@@ -4903,7 +4904,7 @@ taskCtxMenu.addEventListener("click", async (e) => {
    그 상태는 Supabase publish_status 에 저장된다(세션이 anon 키로 읽어 발행_일정.md 에 반영).
    자동 발행 채널(유튜브·인스타·쓰레드)은 점선 칩 — publish.json 값만 보여준다. 영상·캡션이 다 있으면 준비됨. */
 const PUBLISH_URL = "./publish.json";
-const PUB_CH = { youtube: "유튜브", shorts: "쇼츠", instagram: "인스타", threads: "쓰레드", blog: "블로그", clip: "클립", kakao: "카카오" };
+const PUB_CH = { youtube: "유튜브 롱폼", shorts: "쇼츠", instagram: "인스타", threads: "쓰레드", blog: "블로그", clip: "클립", kakao: "카카오" };
 const PUB_ST = { todo: "대기", scheduled: "예약됨", published: "발행됨", skip: "안 올림" };
 const PUB_CYCLE = ["todo", "scheduled", "published"];
 let publishData = null, publishStatus = {}, publishShowPast = false, publishShowFar = false;
@@ -4913,11 +4914,28 @@ async function loadPublish() {
     const r = await fetch(PUBLISH_URL + "?t=" + Date.now(), { cache: "no-store" });
     publishData = r.ok ? await r.json() : null;
   } catch { publishData = null; }
+  await pubNewAccounts();
   publishStatus = {};
   try {
     const { data, error } = await sb.from("publish_status").select("slot_id,channel,status,at,note");
     if (!error && data) data.forEach(x => { publishStatus[x.slot_id + "|" + x.channel] = x; });
   } catch {}
+}
+
+/* 새 계정(새벽철학바·체스 …)은 열 때마다 진짜 상태로 맞춘다 — 유튜브는 공개 시각이 지났으면, 인스타는 그 계정 저장소 log.json 에 올라간 기록이 있으면 '올라감' (12-15) */
+async function pubNewAccounts() {
+  const rows = [];
+  ((publishData || {}).slots || []).forEach(s => { if (s.id.startsWith("new_")) rows.push(...Object.values(s.channels)); });
+  const now = new Date(), due = rows.filter(c => c.status === "scheduled" && new Date(c.due) <= now);
+  due.forEach(c => { if (c.publishAt) c.status = "published"; });
+  for (const repo of new Set(due.map(c => c.log).filter(Boolean))) {
+    try {
+      const j = await (await fetch(`https://raw.githubusercontent.com/${repo}/main/log.json`, { cache: "no-store" })).json();
+      (j.entries || []).forEach(e => due.forEach(c => {
+        if (c.log === repo && c.name === e.name && c.logch === e.channel && e.status === "published") c.status = "published";
+      }));
+    } catch {}
+  }
 }
 
 function pubFmtAt(iso) {
@@ -4962,10 +4980,12 @@ function pubHM(iso, slot, ch) {
    ⛔ prep 안내 문구는 띄우지 않는다 — 찬진이 이미 아는 절차라 화면만 어지럽다. */
 const PUB_BRANDS = [
   { key: "찬작스튜디오", color: "#FF6B4A" },
-  { key: "찬작필름", color: "#3E6FD1" },
+  { key: "새벽철학바", color: "#3E6FD1" },
+  { key: "체스", color: "#2E9C8F" },
   { key: "만약상자", color: "#8B62C9" },
 ];
-const PUB_EXTRA_COLORS = ["#2E9C8F", "#D69A1E", "#C2557A", "#5A7D3A"];
+const PUB_CLOSED = ["찬작필름"];   // 접은 사업 — 탭도 카드도 안 띄운다(기록은 publish.json 에 그대로). 12-15 찬진
+const PUB_EXTRA_COLORS = ["#D69A1E", "#C2557A", "#5A7D3A"];
 let publishBrand = (function () { try { return localStorage.getItem("pubBrand") || "전체"; } catch (e) { return "전체"; } })();
 function pubBrandOf(x) {
   if (x.brand) return x.brand;
@@ -4981,7 +5001,14 @@ function pubBrandList() {
     const b = pubBrandOf(x);
     if (!seen.has(b)) { seen.add(b); list.push({ key: b, color: PUB_EXTRA_COLORS[(list.length - PUB_BRANDS.length) % PUB_EXTRA_COLORS.length] }); }
   });
-  return list;
+  // 최근 2주에도, 앞으로도 아무것도 없는 사업은 탭을 숨긴다. 다시 올리면 저절로 돌아온다 (12-15)
+  const from = cwAdd(todayStr(), -14);
+  return list.filter(function (b) {
+    if (PUB_CLOSED.indexOf(b.key) >= 0) return false;
+    return b.key === "찬작스튜디오"
+      || (publishData.slots || []).some(function (x) { return x.date >= from && pubBrandOf(x) === b.key; })
+      || (publishData.deadlines || []).some(function (x) { return x.status !== "done" && pubBrandOf(x) === b.key; });
+  });
 }
 
 function renderPublish() {
@@ -4996,8 +5023,9 @@ function renderPublish() {
   const dayDiff2 = function (ds) { return Math.round((new Date(ds + "T00:00:00") - new Date(today + "T00:00:00")) / 86400000); };
   const md = function (ds) { const d = new Date(ds + "T00:00:00"); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DAY_NAMES[d.getDay()]; };
   const mdShort = function (ds) { const d = new Date(ds + "T00:00:00"); return (d.getMonth() + 1) + "/" + d.getDate(); };
-  const allSlots = (publishData.slots || []).slice().sort(function (x, y) { return (x.date + x.time).localeCompare(y.date + y.time); });
-  const allDls = (publishData.deadlines || []).filter(function (x) { return x.status !== "done"; }).sort(function (x, y) { return x.due.localeCompare(y.due); });
+  const alive = function (x) { return PUB_CLOSED.indexOf(pubBrandOf(x)) < 0; };
+  const allSlots = (publishData.slots || []).filter(alive).sort(function (x, y) { return (x.date + x.time).localeCompare(y.date + y.time); });
+  const allDls = (publishData.deadlines || []).filter(function (x) { return x.status !== "done" && alive(x); }).sort(function (x, y) { return x.due.localeCompare(y.due); });
 
   /* 내가 할 것 = 납기(안 끝난 것) + 내 몫 채널 중 '대기'(최근 7일 밀린 것 ~ 앞으로 3일) */
   const allOpen = [];
@@ -5096,7 +5124,9 @@ function renderPublish() {
       const prog = !chans.length ? "" : allDone ? '<span class="pb-prog all">✓ 다 올라감</span>'
         : nSet === chans.length ? '<span class="pb-prog all">예약 끝</span>'
         : '<span class="pb-prog">' + nSet + "/" + chans.length + "</span>";
-      card.innerHTML = '<div class="pb-head"><div class="nm">' + (kind ? '<span class="kd">' + esc(kind) + "</span>" : "") + esc(pubShort(slot)) + "</div>" + prog + "</div>";
+      const isLong = chans.some(function (c) { return c.ch === "youtube"; });   // 롱폼은 한눈에 보이게 (12-15 찬진)
+      const kd = (isLong ? '<b class="lf">롱폼</b>' : "") + (kind ? esc(kind.replace(/\s*롱폼$/, "")) : "");
+      card.innerHTML = '<div class="pb-head"><div class="nm">' + (kd ? '<span class="kd">' + kd + "</span>" : "") + esc(pubShort(slot)) + "</div>" + prog + "</div>";
       const byHM = {};
       chans.forEach(function (c) { const hm = pubHM(c.conf.due, slot, c.ch); (byHM[hm] = byHM[hm] || []).push(c); });
       const lines = document.createElement("div"); lines.className = "pb-lines";

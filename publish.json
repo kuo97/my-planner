@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:19+09:00",
+ "updated": "2026-12-15T14:00+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7669,16 +7669,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-15T12:33:52+09:00",
      "due": "2026-12-15T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-15T12:33:52+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-15T12:34:41+09:00",
      "due": "2026-12-15T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-15T12:34:41+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -8448,6 +8448,506 @@
      "publishAt": "2026-12-22T10:00:00Z",
      "due": "2026-12-22T19:00:00+09:00",
      "ready": false
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_c4560b60",
+   "date": "2026-12-14",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "1편 4수메이트 막기",
+   "short": "1편 4수메이트 막기",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-14T21:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "publishAt": "2026-12-14T21:00:00+09:00",
+     "url": "https://youtu.be/_ONh3TfHTa8"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-14T21:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "log": "kuo97/oofchess-media",
+     "name": "01_4수메이트 막기",
+     "logch": "인스타",
+     "at": "2026-12-14T23:54:13+09:00"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_70d9f370",
+   "date": "2026-12-15",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "2편 스테일메이트 피하기",
+   "short": "2편 스테일메이트 피하기",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-15T09:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "publishAt": "2026-12-15T09:00:00+09:00",
+     "url": "https://youtu.be/QmdpEF4BWaw"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-15T09:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "log": "kuo97/oofchess-media",
+     "name": "02_스테일메이트 피하기",
+     "logch": "인스타",
+     "at": "2026-12-15T09:00:53+09:00"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_5b3a974d",
+   "date": "2026-12-15",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "3편 퀸을 먹지 마",
+   "short": "3편 퀸을 먹지 마",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-15T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-15T21:00:00+09:00",
+     "url": "https://youtu.be/VD_5h6XpcgI"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-15T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "03_퀸을 먹지 마",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_f67ba110",
+   "date": "2026-12-16",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "4편 2수 만에 지는 법",
+   "short": "4편 2수 만에 지는 법",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-16T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-16T09:00:00+09:00",
+     "url": "https://youtu.be/5IRRJVXcJBE"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-16T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "04_2수 만에 지는 법",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_17783fdd",
+   "date": "2026-12-16",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "5편 백랭크 조심",
+   "short": "5편 백랭크 조심",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-16T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-16T21:00:00+09:00",
+     "url": "https://youtu.be/7C8hHT2O6nY"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-16T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "05_백랭크 조심",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_c86cc20a",
+   "date": "2026-12-17",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "6편 e5 폰 먹지 마",
+   "short": "6편 e5 폰 먹지 마",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-17T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-17T09:00:00+09:00",
+     "url": "https://youtu.be/uQNSHAHDb7k"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-17T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "06_e5 폰 먹지 마",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_8f94db2b",
+   "date": "2026-12-17",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "7편 잉글룬드 함정",
+   "short": "7편 잉글룬드 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-17T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-17T21:00:00+09:00",
+     "url": "https://youtu.be/XEE_yBFI3O4"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-17T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "07_잉글룬드 함정",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_e5eeffd8",
+   "date": "2026-12-18",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "8편 6수 질식 메이트",
+   "short": "8편 6수 질식 메이트",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-18T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-18T09:00:00+09:00",
+     "url": "https://youtu.be/5LDQXj6xjU8"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-18T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "08_6수 질식 메이트",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_81b09ad8",
+   "date": "2026-12-18",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "9편 비숍 가두기",
+   "short": "9편 비숍 가두기",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-18T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-18T21:00:00+09:00",
+     "url": "https://youtu.be/PccXyMgKh2s"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-18T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "09_비숍 가두기",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_26ca72e9",
+   "date": "2026-12-19",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "10편 부다페스트 함정",
+   "short": "10편 부다페스트 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-19T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-19T09:00:00+09:00",
+     "url": "https://youtu.be/vmeXXxIaSmY"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-19T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "10_부다페스트 함정",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_0b0f2cb3",
+   "date": "2026-12-19",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "11편 오페라 게임",
+   "short": "11편 오페라 게임",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-19T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-19T21:00:00+09:00",
+     "url": "https://youtu.be/eJ_qdZJgEBU"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-19T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "11_오페라 게임",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_9c883074",
+   "date": "2026-12-20",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "12편 알빈 함정",
+   "short": "12편 알빈 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-20T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-20T09:00:00+09:00",
+     "url": "https://youtu.be/XAbSBBTdf_E"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-20T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "12_알빈 함정",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_294057bc",
+   "date": "2026-12-12",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "2편 축의금 (파스칼)",
+   "short": "2편 축의금 (파스칼)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-12T21:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "publishAt": "2026-12-12T21:00:00+09:00",
+     "url": "https://youtu.be/wlDcbTEDG4M"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-12T21:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "02_축의금_파스칼",
+     "logch": "인스타",
+     "at": "2026-12-12T21:00:44+09:00"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_a0091036",
+   "date": "2026-12-13",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "3편 취한 사람과 동료 (에픽테토스)",
+   "short": "3편 취한 사람과 동료 (에픽테토스)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-13T21:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "publishAt": "2026-12-13T21:00:00+09:00",
+     "url": "https://youtu.be/P7VD2Rq9LpA"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-13T21:00:00+09:00",
+     "ready": true,
+     "status": "published",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "03_취한 사람과 동료_에픽테토스",
+     "logch": "인스타",
+     "at": "2026-12-13T21:00:42+09:00"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_b836e58f",
+   "date": "2026-12-15",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "4편 생일 알림 (아리스토텔레스)",
+   "short": "4편 생일 알림 (아리스토텔레스)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-15T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-15T21:00:00+09:00",
+     "url": "https://youtu.be/rnVqdyzKMwk"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-15T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "04_생일 알림_아리스토텔레스",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_2e29b37b",
+   "date": "2026-12-15",
+   "time": "21:30",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "5편 엘리베이터 거울 (마르쿠스 아우렐리우스)",
+   "short": "5편 엘리베이터 거울 (마르쿠스 아우렐리우스)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-15T21:30:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-15T21:30:00+09:00",
+     "url": "https://youtu.be/HFXTnSe-yGo"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-15T21:30:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "05_엘리베이터 거울_마르쿠스 아우렐리우스",
+     "logch": "인스타"
     }
    }
   }
