@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:44+09:00",
+ "updated": "2026-12-16T21:56+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7738,8 +7738,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
+     "status": "published",
      "at": "2026-12-16T21:00:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224515374871",
      "due": "2026-12-16T21:00:00+09:00",
      "ready": false
     }
@@ -7827,16 +7828,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-16T21:02:06+09:00",
      "due": "2026-12-16T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-16T21:02:06+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-16T21:02:51+09:00",
      "due": "2026-12-16T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-16T21:02:51+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -8190,16 +8191,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-16T12:34:41+09:00",
      "due": "2026-12-16T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-16T12:34:41+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-16T12:35:25+09:00",
      "due": "2026-12-16T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-16T12:35:25+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -8500,6 +8501,25 @@
    }
   },
   {
+   "id": "2026-12-26_b",
+   "date": "2026-12-26",
+   "time": "21:00",
+   "kind": "파생·블로그",
+   "work": null,
+   "title": "블로그 - 스몰웨딩 식순 화면이 없다면 영상 자리",
+   "memo": "12-16 스몰웨딩 수요 시험, 판정 01-11",
+   "short": "블로그 - 스몰웨딩 식순 영상 자리",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-26T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
    "id": "new_oof_chess_c4560b60",
    "date": "2026-12-14",
    "time": "21:00",
@@ -8643,7 +8663,7 @@
      "who": "session",
      "due": "2026-12-16T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-16T21:00:00+09:00",
      "url": "https://youtu.be/7C8hHT2O6nY"
     },
@@ -8651,10 +8671,11 @@
      "who": "session",
      "due": "2026-12-16T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "05_백랭크 조심",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-16T21:00:32+09:00"
     }
    }
   },
