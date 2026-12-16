@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:43+09:00",
+ "updated": "2026-12-16T22:56+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8539,6 +8539,31 @@
    }
   },
   {
+   "id": "2026-12-22_21",
+   "date": "2026-12-22",
+   "time": "21:00",
+   "kind": "정보형",
+   "work": null,
+   "title": "전환용 - 프로포즈 초대장 만들기",
+   "memo": "12-16 찬진 「네, 예약해」. 홈페이지 무료 초대장 릴스(추억룸 학습), 키워드 초대장, 판정 12-30",
+   "short": "전환용 - 프로포즈 초대장 만들기",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-22T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-22T21:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
    "id": "new_oof_chess_c4560b60",
    "date": "2026-12-14",
    "time": "21:00",
@@ -9061,6 +9086,29 @@
      "status": "scheduled",
      "log": "kuo97/saebyeok-bar-media",
      "name": "카드 1_이불킥",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_9e4bc370",
+   "date": "2026-12-21",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "카드 2 친구가 떠나고 25년",
+   "short": "카드 2 친구가 떠나고 25년",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-21T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "카드 2_친구가 떠나고 25년",
      "logch": "인스타"
     }
    }
