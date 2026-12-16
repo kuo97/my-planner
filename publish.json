@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T22:30+09:00",
+ "updated": "2026-12-16T11:42+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8607,7 +8607,7 @@
      "who": "session",
      "due": "2026-12-16T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-16T09:00:00+09:00",
      "url": "https://youtu.be/5IRRJVXcJBE"
     },
@@ -8615,10 +8615,11 @@
      "who": "session",
      "due": "2026-12-16T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "04_2수 만에 지는 법",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-16T09:00:39+09:00"
     }
    }
   },
@@ -8993,6 +8994,29 @@
      "status": "scheduled",
      "log": "kuo97/saebyeok-bar-media",
      "name": "05_엘리베이터 거울_마르쿠스 아우렐리우스",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_33c70540",
+   "date": "2026-12-19",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "1편 이불킥",
+   "short": "1편 이불킥",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-19T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "1_이불킥",
      "logch": "인스타"
     }
    }
