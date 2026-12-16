@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:42+09:00",
+ "updated": "2026-12-16T11:44+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9005,8 +9005,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "1편 이불킥",
-   "short": "1편 이불킥",
+   "title": "카드 1 이불킥",
+   "short": "카드 1 이불킥",
    "memo": "",
    "prep": [],
    "channels": {
@@ -9016,7 +9016,7 @@
      "ready": true,
      "status": "scheduled",
      "log": "kuo97/saebyeok-bar-media",
-     "name": "1_이불킥",
+     "name": "카드 1_이불킥",
      "logch": "인스타"
     }
    }
