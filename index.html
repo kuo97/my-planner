@@ -360,6 +360,18 @@
   .fl-head small, .sp-head b small { color: var(--muted); font-weight: 400; font-size: 11.5px; }
   .fl-goal { font-size: 13px; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 10px; }
   .fl-goal small { color: var(--muted); }
+  .yg { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; background: var(--paper-card); font-size: 13px; line-height: 1.6; }
+  .yg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
+  .yg-top b { font-size: 18px; }
+  .yg-bar { position: relative; height: 12px; border-radius: 999px; background: var(--line); margin: 8px 0; overflow: hidden; }
+  .yg-bar i { position: absolute; top: 0; bottom: 0; }
+  .yg-bar .yg-band { background: var(--sage-soft); }
+  .yg-bar .yg-over { background: var(--danger-soft); }
+  .yg-bar .yg-fill { background: var(--coral); }
+  .yg-bar .yg-aim { width: 3px; margin-left: -1.5px; background: var(--ink); }
+  .yg-range { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+  .yg-range em { width: 10px; height: 10px; border-radius: 3px; background: var(--sage-soft); border: 1px solid var(--sage); }
+  .yg-range.over { color: var(--danger); }
   .fl-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .fl-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
   .fl-net.plus { color: var(--sage); font-weight: 600; }
@@ -1862,7 +1874,12 @@ async function renderDiary() {
 
   const primary = cities[0];
 
-  if (editDate === todayStr()) { try { list.appendChild(todayTasksEl()); } catch (e) { console.warn("오늘 할 일", e); } }
+  if (editDate === todayStr()) {
+    const slot = document.createElement("div"); list.appendChild(slot);
+    const paintGoal = () => { try { const el = yearGoalEl(); if (el) slot.replaceChildren(el); } catch (e) { console.warn("매출 목표", e); } };
+    if (lifeLoaded) paintGoal(); else loadLifeLog().then(paintGoal).catch(() => {});
+    try { list.appendChild(todayTasksEl()); } catch (e) { console.warn("오늘 할 일", e); }
+  }
 
   /* 오늘/어제 일기 카드 */
   const isToday = editDate === todayStr(), isYest = editDate === yesterdayStr();
@@ -3664,8 +3681,33 @@ function taskFold(items, key) {
   if (done.length) { const d = document.createElement("details"); d.className = "tf-done"; d.innerHTML = `<summary>끝낸 일 ${done.length}</summary>`; done.forEach(x => d.appendChild(x.el)); fold.appendChild(d); }
   return fold;
 }
+/* 연 매출 목표 카드(일기 탭 맨 위). 저장소가 공개라 금액은 코드에 적지 않고 life_log 에서 읽는다:
+   kind 'season', label '매출 목표', on_date = 그해 1월 1일, amount = 목표, meta {month, lo, hi, range_name, range_note}.
+   실적 = 그해 kind 'income' 합계. 지난 해 목표는 안 보인다. */
+const GOAL_LABEL = "매출 목표";
+const eok = v => { const t = Math.round(v / 10000), e = Math.floor(t / 10000), r = t % 10000; return e ? `${e}억${r ? ` ${r.toLocaleString()}만` : ""}` : `${r.toLocaleString()}만`; };
+function yearGoalEl() {
+  const today = todayStr(), year = today.slice(0, 4);
+  const g = (lifeLog || []).filter(r => r.kind === "season" && r.label === GOAL_LABEL && r.on_date.slice(0, 4) >= year)
+    .sort((a, b) => a.on_date.localeCompare(b.on_date))[0];
+  if (!g) return null;
+  const m = g.meta || {}, gy = g.on_date.slice(0, 4), started = gy === year;
+  const rows = lifeLog.filter(r => r.kind === "income" && r.on_date.startsWith(gy));
+  const total = list => list.reduce((a, r) => a + (r.amount || 0), 0);
+  const sum = total(rows), month = total(rows.filter(r => r.on_date.startsWith(today.slice(0, 7))));
+  const max = Math.max((m.hi || g.amount) * 1.08, sum);
+  const pos = v => (v / max * 100).toFixed(2) + "%";
+  const over = m.hi && sum > m.hi;
+  const el = document.createElement("div"); el.className = "yg";
+  el.innerHTML = `<div class="yg-top"><b>${gy}년 매출 목표 ${eok(g.amount)} 원</b><span>한 달 평균 ${eok(m.month || g.amount / 12)} 원</span></div>
+    <div class="yg-bar">${m.lo && m.hi ? `<i class="yg-band" style="left:${pos(m.lo)};width:${pos(m.hi - m.lo)}"></i><i class="yg-over" style="left:${pos(m.hi)};right:0"></i>` : ""}<i class="yg-fill" style="left:0;width:${pos(sum)}"></i><i class="yg-aim" style="left:${pos(g.amount)}"></i></div>
+    <div>${started ? `지금까지 <b>${eok(sum)} 원</b> (${Math.round(sum / g.amount * 100)}%), 이번 달 <b>${eok(month)} 원</b>` : `${gy}년 1월 1일부터 매출이 채워져요`}</div>
+    ${m.lo && m.hi ? `<div class="yg-range${over ? " over" : ""}"><em></em>${escapeHtml(m.range_name || "지킬 범위")} <b>${eok(m.lo)} ~ ${eok(m.hi)} 원</b><span>월 ${eok(m.lo / 12)} ~ ${eok(m.hi / 12)}</span>${over ? "<b>상한을 넘었어요</b>" : m.range_note ? `<span>${escapeHtml(m.range_note)}</span>` : ""}</div>` : ""}`;
+  return el;
+}
+
 function todayTasksEl() {
-  const today = todayStr(), dow = new Date(today + "T00:00:00").getDay();
+  const today = todayStr(), dow =new Date(today + "T00:00:00").getDay();
   const isDaily = t => t.repeat_days && t.repeat_days.length === 7 && !(t.sub_total > 0);
   const box = document.createElement("div");
   box.id = "todayTasks"; box.className = "today-tasks";
