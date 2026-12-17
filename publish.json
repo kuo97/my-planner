@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:06+09:00",
+ "updated": "2026-12-17T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7759,7 +7759,7 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/xSbi3sAUVkI",
      "publishAt": "2026-12-17T10:00:00Z",
      "due": "2026-12-17T19:00:00+09:00",
@@ -7767,7 +7767,7 @@
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/00CxlR_fLeY",
      "publishAt": "2026-12-17T10:00:00Z",
      "due": "2026-12-17T19:00:00+09:00",
@@ -7776,16 +7776,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-17T21:01:28+09:00",
      "due": "2026-12-17T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-17T21:01:28+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-17T21:02:16+09:00",
      "due": "2026-12-17T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-17T21:02:16+09:00"
+     "ready": true
     },
     "clip": {
      "who": "chanjin",
@@ -7931,16 +7931,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-17T18:01:28+09:00",
      "due": "2026-12-17T18:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-17T18:01:28+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-17T18:02:16+09:00",
      "due": "2026-12-17T18:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-17T18:02:16+09:00"
+     "ready": true
     }
    }
   },
@@ -7983,20 +7983,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-17T12:33:49+09:00",
      "due": "2026-12-17T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-17T12:33:49+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-17T12:34:39+09:00",
      "due": "2026-12-17T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-17T12:34:39+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/smoYV6qMqiI",
      "publishAt": "2026-12-17T03:30:00Z",
      "due": "2026-12-17T19:00:00+09:00",
@@ -8116,8 +8116,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-17T10:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-17T10:10:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224515378353",
      "due": "2026-12-17T10:00:00+09:00",
      "ready": false
     }
@@ -8764,7 +8765,7 @@
      "who": "session",
      "due": "2026-12-17T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-17T09:00:00+09:00",
      "url": "https://youtu.be/uQNSHAHDb7k"
     },
@@ -8772,10 +8773,11 @@
      "who": "session",
      "due": "2026-12-17T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "06_e5 폰 먹지 마",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-17T09:00:43+09:00"
     }
    }
   },
@@ -8795,7 +8797,7 @@
      "who": "session",
      "due": "2026-12-17T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-17T21:00:00+09:00",
      "url": "https://youtu.be/XEE_yBFI3O4"
     },
@@ -8803,10 +8805,11 @@
      "who": "session",
      "due": "2026-12-17T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "07_잉글룬드 함정",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-17T21:01:31+09:00"
     }
    }
   },
@@ -9077,7 +9080,7 @@
      "who": "session",
      "due": "2026-12-17T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-17T21:00:00+09:00",
      "url": "https://youtu.be/U3xP1HiivYs"
     },
@@ -9085,10 +9088,11 @@
      "who": "session",
      "due": "2026-12-17T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/saebyeok-bar-media",
      "name": "05_엘리베이터 거울_마르쿠스 아우렐리우스",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-17T21:01:28+09:00"
     }
    }
   },
