@@ -3707,7 +3707,7 @@ function yearGoalEl() {
 }
 
 function todayTasksEl() {
-  const today = todayStr(), dow =new Date(today + "T00:00:00").getDay();
+  const today = todayStr(), dow = new Date(today + "T00:00:00").getDay();
   const isDaily = t => t.repeat_days && t.repeat_days.length === 7 && !(t.sub_total > 0);
   const box = document.createElement("div");
   box.id = "todayTasks"; box.className = "today-tasks";
