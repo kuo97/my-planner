@@ -371,6 +371,7 @@
   .yg-bar .yg-aim { width: 3px; margin-left: -1.5px; background: var(--ink); }
   .yg-range { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
   .yg-range em { width: 10px; height: 10px; border-radius: 3px; background: var(--sage-soft); border: 1px solid var(--sage); }
+  .yg-range span { color: var(--muted); }
   .yg-range.over { color: var(--danger); }
   .fl-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .fl-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
@@ -3702,7 +3703,7 @@ function yearGoalEl() {
   el.innerHTML = `<div class="yg-top"><b>${gy}년 매출 목표 ${eok(g.amount)} 원</b><span>한 달 평균 ${eok(m.month || g.amount / 12)} 원</span></div>
     <div class="yg-bar">${m.lo && m.hi ? `<i class="yg-band" style="left:${pos(m.lo)};width:${pos(m.hi - m.lo)}"></i><i class="yg-over" style="left:${pos(m.hi)};right:0"></i>` : ""}<i class="yg-fill" style="left:0;width:${pos(sum)}"></i><i class="yg-aim" style="left:${pos(g.amount)}"></i></div>
     <div>${started ? `지금까지 <b>${eok(sum)} 원</b> (${Math.round(sum / g.amount * 100)}%), 이번 달 <b>${eok(month)} 원</b>` : `${gy}년 1월 1일부터 매출이 채워져요`}</div>
-    ${m.lo && m.hi ? `<div class="yg-range${over ? " over" : ""}"><em></em>${escapeHtml(m.range_name || "지킬 범위")} <b>${eok(m.lo)} ~ ${eok(m.hi)} 원</b><span>월 ${eok(m.lo / 12)} ~ ${eok(m.hi / 12)}</span>${over ? "<b>상한을 넘었어요</b>" : m.range_note ? `<span>${escapeHtml(m.range_note)}</span>` : ""}</div>` : ""}`;
+    ${m.lo && m.hi ? `<div class="yg-range${over ? " over" : ""}"><em></em>${escapeHtml(m.range_name || "지킬 범위")} <b>${eok(m.lo)} ~ ${eok(m.hi)} 원</b><span>(월 ${eok(m.lo / 12)} ~ ${eok(m.hi / 12)})</span>${over ? "<b>상한을 넘었어요</b>" : m.range_note ? `<span>${escapeHtml(m.range_note)}</span>` : ""}</div>` : ""}`;
   return el;
 }
 
