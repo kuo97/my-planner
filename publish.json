@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:30+09:00",
+ "updated": "2026-12-20T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7901,20 +7901,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-20T21:02:57+09:00",
      "due": "2026-12-20T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-20T21:02:57+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-20T21:04:04+09:00",
      "due": "2026-12-20T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-20T21:04:04+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/oruhmQyA8YQ",
      "publishAt": "2026-12-20T10:00:00Z",
      "due": "2026-12-20T19:00:00+09:00",
@@ -8060,20 +8060,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-20T12:34:06+09:00",
      "due": "2026-12-20T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-20T12:34:06+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-20T12:34:56+09:00",
      "due": "2026-12-20T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-20T12:34:56+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/WZKS6BfhKaU",
      "publishAt": "2026-12-20T03:30:00Z",
      "due": "2026-12-20T19:00:00+09:00",
@@ -8169,8 +8169,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-20T12:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-20T12:30:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224515438549",
      "due": "2026-12-20T12:00:00+09:00",
      "ready": false
     }
@@ -8450,7 +8451,7 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/6-OC61olF_0",
      "publishAt": "2026-12-20T10:00:00Z",
      "due": "2026-12-20T19:00:00+09:00",
@@ -8973,7 +8974,7 @@
      "who": "session",
      "due": "2026-12-20T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-20T09:00:00+09:00",
      "url": "https://youtu.be/XAbSBBTdf_E"
     },
@@ -8981,10 +8982,11 @@
      "who": "session",
      "due": "2026-12-20T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "12_알빈 함정",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-20T09:00:39+09:00"
     }
    }
   },
