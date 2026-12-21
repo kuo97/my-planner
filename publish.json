@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:30+09:00",
+ "updated": "2026-12-21T22:33+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8826,13 +8826,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-23T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-23T12:30:00+09:00",
      "ready": true
     },
@@ -8859,13 +8859,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-23T21:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-23T21:30:00+09:00",
      "ready": true
     },
@@ -8892,13 +8892,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-25T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-25T21:00:00+09:00",
      "ready": true
     },
@@ -8925,13 +8925,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-27T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-27T12:30:00+09:00",
      "ready": true
     },
@@ -8958,13 +8958,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-27T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-27T21:00:00+09:00",
      "ready": true
     },
@@ -8991,13 +8991,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-24T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-24T21:00:00+09:00",
      "ready": true
     },
@@ -9022,13 +9022,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-25T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-25T12:30:00+09:00",
      "ready": true
     },
@@ -9053,13 +9053,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-26T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-26T21:00:00+09:00",
      "ready": true
     },
@@ -9084,13 +9084,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-28T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-28T12:30:00+09:00",
      "ready": true
     },
@@ -9108,24 +9108,100 @@
    "time": "21:00",
    "kind": "작품",
    "work": "28번",
-   "title": "부모님 칠순 영상 손주를 돌보던 할아버지가 운 이유",
+   "title": "부모님 영상 손주를 돌보던 할아버지가 운 이유",
    "memo": "12-21 쇄신안 첫 주. 원본 이어진 한 구간 + 브랜드 엔딩",
-   "short": "작품 - 부모님 칠순 영상 손주를 돌보던 할아버지가 운 이유",
+   "short": "작품 - 부모님 영상 손주를 돌보던 할아버지가 운 이유",
    "prep": [],
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-28T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-28T21:00:00+09:00",
      "ready": true
     },
     "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-25_19e",
+   "date": "2026-12-25",
+   "time": "19:00",
+   "kind": "단일 롱폼",
+   "work": "29번",
+   "title": "프로포즈 영상 | 처음 만난 날부터 눈을 뗄 수 없었다는 남자친구의 고백",
+   "memo": "12-21 쇄신안 첫 주 롱폼",
+   "short": "프로포즈 영상 29번",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-25T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-26_19e",
+   "date": "2026-12-26",
+   "time": "19:00",
+   "kind": "모음",
+   "work": "60 61 62번",
+   "title": "시무식 영상 모음 | 직원들이 앉는 동안 트는 무대 화면과 식순 화면 3편 (LED 상영용)",
+   "memo": "12-21 쇄신안 첫 주 롱폼",
+   "short": "시무식 영상 모음 60 61 62번",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-27_19e",
+   "date": "2026-12-27",
+   "time": "19:00",
+   "kind": "단일 롱폼",
+   "work": "28번",
+   "title": "부모님 영상 선물 | 손주를 돌보다 아내의 세월을 알게 된 아버지",
+   "memo": "12-21 쇄신안 첫 주 롱폼",
+   "short": "부모님 영상 선물 28번",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-27T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-28_19e",
+   "date": "2026-12-28",
+   "time": "19:00",
+   "kind": "단일 롱폼",
+   "work": "46번",
+   "title": "돌잔치 영상 | 엄마는 연필 아빠는 마이크 돌잡이 내기의 증거는 새벽 3시 홈캠",
+   "memo": "12-21 쇄신안 첫 주 롱폼",
+   "short": "돌잔치 영상 46번",
+   "prep": [],
+   "channels": {
+    "youtube": {
      "who": "session",
      "status": "todo",
      "due": "2026-12-28T19:00:00+09:00",
