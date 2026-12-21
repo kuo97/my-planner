@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:33+09:00",
+ "updated": "2026-12-21T21:34+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8632,13 +8632,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-22T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-22T12:30:00+09:00",
      "ready": true
     },
@@ -8665,13 +8665,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-24T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-24T12:30:00+09:00",
      "ready": true
     },
@@ -8698,13 +8698,13 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-26T12:30:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2026-12-26T12:30:00+09:00",
      "ready": true
     },
