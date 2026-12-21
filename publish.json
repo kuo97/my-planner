@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:30+09:00",
+ "updated": "2026-12-21T21:32+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8095,16 +8095,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-21T12:34:51+09:00",
      "due": "2026-12-21T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-21T12:34:51+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-21T12:35:39+09:00",
      "due": "2026-12-21T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-21T12:35:39+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -8192,8 +8192,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-21T21:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-21T20:50:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224515441406",
      "due": "2026-12-21T21:00:00+09:00",
      "ready": false
     }
@@ -8326,16 +8327,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-21T21:01:59+09:00",
      "due": "2026-12-21T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-21T21:01:59+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-21T21:02:56+09:00",
      "due": "2026-12-21T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-21T21:02:56+09:00"
+     "ready": true
     }
    }
   },
@@ -8607,6 +8608,109 @@
      "status": "scheduled",
      "due": "2026-12-22T21:00:00+09:00",
      "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/rs4sMxJW6A4",
+     "publishAt": "2026-12-22T10:00:00Z",
+     "due": "2026-12-22T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-22_1230",
+   "date": "2026-12-22",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 부모님 사진첩을 넘겨 보다 알게 된 12가지",
+   "memo": "12-21 쇄신안 첫 주 감성 리스트",
+   "short": "부모님 사진첩을 넘겨 보다 알게 된 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-22T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-22T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/FLuF4ZnNYdA",
+     "publishAt": "2026-12-22T12:30:00+09:00",
+     "due": "2026-12-22T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-24_1230",
+   "date": "2026-12-24",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 크리스마스 이브 프로포즈 받고 나서야 알게 된 12가지",
+   "memo": "12-21 쇄신안 첫 주 감성 리스트",
+   "short": "크리스마스 이브 프로포즈 받고 나서야 알게 된 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-24T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-24T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-24T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-26_1230",
+   "date": "2026-12-26",
+   "time": "12:30",
+   "kind": "슬라이드릴스",
+   "work": null,
+   "title": "[슬라이드릴스] 설날에 온 가족이 모였을 때 꼭 해 둘 12가지",
+   "memo": "12-21 쇄신안 첫 주 감성 리스트",
+   "short": "설날에 온 가족이 모였을 때 꼭 해 둘 12가지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T19:00:00+09:00",
+     "ready": false
     }
    }
   },
@@ -9162,10 +9266,11 @@
      "who": "session",
      "due": "2026-12-21T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/saebyeok-bar-media",
      "name": "카드 2_친구가 떠나고 25년",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-21T21:01:46+09:00"
     }
    }
   }
