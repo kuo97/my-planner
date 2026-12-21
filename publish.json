@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:13+09:00",
+ "updated": "2026-12-21T22:21+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8871,7 +8871,9 @@
     },
     "shorts": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
+     "url": "https://youtu.be/Nh3lSUnSzFs",
+     "publishAt": "2026-12-23T17:00:00+09:00",
      "due": "2026-12-23T19:00:00+09:00",
      "ready": false
     }
@@ -8970,6 +8972,161 @@
      "url": "https://youtu.be/Pza0-CydlAs",
      "publishAt": "2026-12-27T19:00:00+09:00",
      "due": "2026-12-27T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-24_21",
+   "date": "2026-12-24",
+   "time": "21:00",
+   "kind": "작품",
+   "work": "29번",
+   "title": "프로포즈 영상 처음 만난 날부터 고백까지",
+   "memo": "12-21 쇄신안 첫 주. 원본 이어진 한 구간 + 브랜드 엔딩",
+   "short": "작품 - 프로포즈 영상 처음 만난 날부터 고백까지",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-24T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-24T21:00:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-24T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-25_1230",
+   "date": "2026-12-25",
+   "time": "12:30",
+   "kind": "작품",
+   "work": "22번",
+   "title": "프로포즈 멘트 거울 앞에서 마흔 번 연습한 사람",
+   "memo": "12-21 쇄신안 첫 주. 원본 이어진 한 구간 + 브랜드 엔딩",
+   "short": "작품 - 프로포즈 멘트 거울 앞에서 마흔 번 연습한 사람",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-25T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-25T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-25T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-26_21",
+   "date": "2026-12-26",
+   "time": "21:00",
+   "kind": "작품",
+   "work": "19번",
+   "title": "부모님 환갑 영상 첫째가 엄마한테 투덜댄 말",
+   "memo": "12-21 쇄신안 첫 주. 원본 이어진 한 구간 + 브랜드 엔딩",
+   "short": "작품 - 부모님 환갑 영상 첫째가 엄마한테 투덜댄 말",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T21:00:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-26T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-28_1230",
+   "date": "2026-12-28",
+   "time": "12:30",
+   "kind": "작품",
+   "work": "18번",
+   "title": "영화관 프로포즈 영화 보러 간 줄 알았는데",
+   "memo": "12-21 쇄신안 첫 주. 원본 이어진 한 구간 + 브랜드 엔딩",
+   "short": "작품 - 영화관 프로포즈 영화 보러 간 줄 알았는데",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T12:30:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-28_21",
+   "date": "2026-12-28",
+   "time": "21:00",
+   "kind": "작품",
+   "work": "28번",
+   "title": "부모님 칠순 영상 손주를 돌보던 할아버지가 운 이유",
+   "memo": "12-21 쇄신안 첫 주. 원본 이어진 한 구간 + 브랜드 엔딩",
+   "short": "작품 - 부모님 칠순 영상 손주를 돌보던 할아버지가 운 이유",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T21:00:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "todo",
+     "due": "2026-12-28T19:00:00+09:00",
      "ready": false
     }
    }
