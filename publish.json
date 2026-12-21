@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:28+09:00",
+ "updated": "2026-12-21T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8108,7 +8108,7 @@
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/lGFDmGlWgu8",
      "publishAt": "2026-12-21T03:30:00Z",
      "due": "2026-12-21T19:00:00+09:00",
@@ -8318,7 +8318,7 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/a8GjhcJuyu0",
      "publishAt": "2026-12-21T10:00:00Z",
      "due": "2026-12-21T19:00:00+09:00",
@@ -8477,7 +8477,7 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/7kyrzimryDY",
      "publishAt": "2026-12-21T10:00:00Z",
      "due": "2026-12-21T19:00:00+09:00",
@@ -8646,7 +8646,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/FLuF4ZnNYdA",
-     "publishAt": "2026-12-22T12:30:00+09:00",
+     "publishAt": "2026-12-22T03:30:00Z",
      "due": "2026-12-22T19:00:00+09:00",
      "ready": false
     }
@@ -8679,7 +8679,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/Ezan1h5veV8",
-     "publishAt": "2026-12-24T12:30:00+09:00",
+     "publishAt": "2026-12-24T03:30:00Z",
      "due": "2026-12-24T19:00:00+09:00",
      "ready": false
     }
@@ -8712,7 +8712,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/0kv-l17gAuQ",
-     "publishAt": "2026-12-26T12:30:00+09:00",
+     "publishAt": "2026-12-26T03:30:00Z",
      "due": "2026-12-26T19:00:00+09:00",
      "ready": false
     }
@@ -8840,7 +8840,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/ByLJjZPHVX8",
-     "publishAt": "2026-12-23T12:30:00+09:00",
+     "publishAt": "2026-12-23T03:30:00Z",
      "due": "2026-12-23T19:00:00+09:00",
      "ready": false
     }
@@ -8873,7 +8873,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/Nh3lSUnSzFs",
-     "publishAt": "2026-12-23T17:00:00+09:00",
+     "publishAt": "2026-12-23T08:00:00Z",
      "due": "2026-12-23T19:00:00+09:00",
      "ready": false
     }
@@ -8906,7 +8906,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/P8ueqRx7w4Q",
-     "publishAt": "2026-12-25T19:00:00+09:00",
+     "publishAt": "2026-12-25T10:00:00Z",
      "due": "2026-12-25T19:00:00+09:00",
      "ready": false
     }
@@ -8939,7 +8939,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/wvNzJF-MSfY",
-     "publishAt": "2026-12-27T12:30:00+09:00",
+     "publishAt": "2026-12-27T03:30:00Z",
      "due": "2026-12-27T19:00:00+09:00",
      "ready": false
     }
@@ -8972,7 +8972,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/Pza0-CydlAs",
-     "publishAt": "2026-12-27T19:00:00+09:00",
+     "publishAt": "2026-12-27T10:00:00Z",
      "due": "2026-12-27T19:00:00+09:00",
      "ready": false
     }
