@@ -9012,7 +9012,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/t-v5RIv70jo",
-     "publishAt": "2026-12-24T17:00:00+09:00",
+     "publishAt": "2026-12-24T08:00:00Z",
      "due": "2026-12-24T19:00:00+09:00",
      "ready": false
     }
@@ -9045,7 +9045,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/GzlJXB4NyLc",
-     "publishAt": "2026-12-25T12:30:00+09:00",
+     "publishAt": "2026-12-25T03:30:00Z",
      "due": "2026-12-25T19:00:00+09:00",
      "ready": false
     }
@@ -9078,7 +9078,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/3SsIioDCMWE",
-     "publishAt": "2026-12-26T17:00:00+09:00",
+     "publishAt": "2026-12-26T08:00:00Z",
      "due": "2026-12-26T19:00:00+09:00",
      "ready": false
     }
@@ -9111,7 +9111,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/rtkPbtHSEqI",
-     "publishAt": "2026-12-28T12:30:00+09:00",
+     "publishAt": "2026-12-28T03:30:00Z",
      "due": "2026-12-28T19:00:00+09:00",
      "ready": false
     }
@@ -9144,7 +9144,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/suVf_aO79BY",
-     "publishAt": "2026-12-28T17:00:00+09:00",
+     "publishAt": "2026-12-28T08:00:00Z",
      "due": "2026-12-28T19:00:00+09:00",
      "ready": false
     }
@@ -9191,7 +9191,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/MXkBaSFAj7Y",
-     "publishAt": "2026-12-26T19:00:00+09:00",
+     "publishAt": "2026-12-26T10:00:00Z",
      "due": "2026-12-26T19:00:00+09:00",
      "ready": false
     }
@@ -9212,7 +9212,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/Wu5oiECspiI",
-     "publishAt": "2026-12-27T19:00:00+09:00",
+     "publishAt": "2026-12-27T10:00:00Z",
      "due": "2026-12-27T19:00:00+09:00",
      "ready": false
     },
@@ -9240,7 +9240,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/K6yygH2ixyE",
-     "publishAt": "2026-12-28T19:00:00+09:00",
+     "publishAt": "2026-12-28T10:00:00Z",
      "due": "2026-12-28T19:00:00+09:00",
      "ready": false
     },
@@ -9299,7 +9299,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/7mtuZPDx29g",
-     "publishAt": "2026-12-30T19:00:00+09:00",
+     "publishAt": "2026-12-30T10:00:00Z",
      "due": "2026-12-30T19:00:00+09:00",
      "ready": false
     }
