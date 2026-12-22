@@ -1,13 +1,6 @@
 {
  "entries": [
   {
-   "slot_id": "2026-10-01_19",
-   "channel": "instagram",
-   "status": "missed",
-   "at": "2026-10-02T02:31:19+09:00",
-   "error": "발행일이 지나 자동 발행 안 함"
-  },
-  {
    "slot_id": "2026-10-02_19",
    "channel": "threads",
    "status": "missed",
@@ -2239,6 +2232,14 @@
    "status": "published",
    "at": "2026-12-22T21:01:29+09:00",
    "media_id": "18147966418611954"
+  },
+  {
+   "slot_id": "2026-12-22_21",
+   "channel": "threads",
+   "status": "published",
+   "at": "2026-12-22T21:02:19+09:00",
+   "media_id": "17973215307216158",
+   "reply_id": "18522570727100551"
   }
  ]
 }
