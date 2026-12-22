@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T01:02+09:00",
+ "updated": "2026-12-22T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8498,7 +8498,7 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/3n9x2_JhD78",
      "publishAt": "2026-12-22T10:00:00Z",
      "due": "2026-12-22T19:00:00+09:00",
@@ -8581,8 +8581,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-22T10:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-22T10:20:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224525741062",
      "due": "2026-12-22T10:00:00+09:00",
      "ready": false
     }
@@ -8602,20 +8603,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-22T21:01:29+09:00",
      "due": "2026-12-22T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-22T21:01:29+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-22T21:02:19+09:00",
      "due": "2026-12-22T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-22T21:02:19+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/rs4sMxJW6A4",
      "publishAt": "2026-12-22T10:00:00Z",
      "due": "2026-12-22T19:00:00+09:00",
@@ -8637,20 +8638,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-22T12:34:06+09:00",
      "due": "2026-12-22T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-22T12:34:06+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-22T12:34:53+09:00",
      "due": "2026-12-22T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-22T12:34:53+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/FLuF4ZnNYdA",
      "publishAt": "2026-12-22T03:30:00Z",
      "due": "2026-12-22T19:00:00+09:00",
