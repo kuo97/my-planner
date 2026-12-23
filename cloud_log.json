@@ -2,13 +2,6 @@
  "entries": [
   {
    "slot_id": "2026-09-26_19",
-   "channel": "instagram",
-   "status": "published",
-   "at": "2026-10-04T21:02:05+09:00",
-   "media_id": "17907032361331660"
-  },
-  {
-   "slot_id": "2026-09-26_19",
    "channel": "threads",
    "status": "published",
    "at": "2026-10-04T21:03:33+09:00",
@@ -2240,6 +2233,13 @@
    "status": "published",
    "at": "2026-12-23T21:01:59+09:00",
    "media_id": "17931650751442800"
+  },
+  {
+   "slot_id": "2026-12-23_21b",
+   "channel": "instagram",
+   "status": "published",
+   "at": "2026-12-23T21:32:32+09:00",
+   "media_id": "18134326855649439"
   }
  ]
 }

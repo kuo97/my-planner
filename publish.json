@@ -8874,9 +8874,10 @@
    "channels": {
     "instagram": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "due": "2026-12-23T21:30:00+09:00",
-     "ready": true
+     "ready": true,
+     "at": "2026-12-23T21:32:32+09:00"
     },
     "threads": {
      "who": "session",
