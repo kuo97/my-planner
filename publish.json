@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:23+09:00",
+ "updated": "2026-12-24T19:41+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9764,6 +9764,37 @@
      "name": "12_알빈 함정",
      "logch": "인스타",
      "at": "2026-12-20T09:00:39+09:00"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_52f5a1b4",
+   "date": "2026-12-25",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "13편 블랙번 실링 함정",
+   "short": "13편 블랙번 실링 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-25T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-25T09:00:00+09:00",
+     "url": "https://youtu.be/kn7IyCBrEIE"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-25T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "13_블랙번 실링 함정",
+     "logch": "인스타"
     }
    }
   },
