@@ -9799,6 +9799,37 @@
    }
   },
   {
+   "id": "new_oof_chess_9f181792",
+   "date": "2026-12-26",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "14편 스태퍼드 함정",
+   "short": "14편 스태퍼드 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-26T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-26T09:00:00+09:00",
+     "url": "https://youtu.be/UQMGCtVnDI4"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-26T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "14_스태퍼드 함정",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
    "id": "new_saebyeok_bar_294057bc",
    "date": "2026-12-12",
    "time": "21:00",
