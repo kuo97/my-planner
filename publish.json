@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:30+09:00",
+ "updated": "2026-12-24T18:10+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8375,9 +8375,9 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-23T21:01:59+09:00",
      "due": "2026-12-23T21:00:00+09:00",
-     "ready": false,
-     "at": "2026-12-23T21:01:59+09:00"
+     "ready": false
     }
    }
   },
@@ -8674,16 +8674,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-24T12:34:44+09:00",
      "due": "2026-12-24T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-24T12:34:44+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-24T12:35:31+09:00",
      "due": "2026-12-24T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-24T12:35:31+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -8741,8 +8741,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-23T21:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-23T20:40:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224525743640",
      "due": "2026-12-23T21:00:00+09:00",
      "ready": false
     }
@@ -8761,8 +8762,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-24T12:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-24T12:30:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224525746532",
      "due": "2026-12-24T12:00:00+09:00",
      "ready": false
     }
@@ -8842,16 +8844,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-23T12:34:38+09:00",
      "due": "2026-12-23T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-23T12:34:38+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-23T12:35:22+09:00",
      "due": "2026-12-23T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-23T12:35:22+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -8877,16 +8879,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-23T21:32:32+09:00",
      "due": "2026-12-23T21:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-23T21:32:32+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-23T21:33:21+09:00",
      "due": "2026-12-23T21:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-23T21:33:21+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -9874,6 +9876,37 @@
      "name": "카드 2_친구가 떠나고 25년",
      "logch": "인스타",
      "at": "2026-12-21T21:01:46+09:00"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_b826dafa",
+   "date": "2026-12-25",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "9편 지하철에서 넘어짐 (마르쿠스 아우렐리우스)",
+   "short": "9편 지하철에서 넘어짐 (마르쿠스 아우렐리우스)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-25T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-25T21:00:00+09:00",
+     "url": "https://youtu.be/SyLQPbPPJz4"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-25T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "09_지하철에서 넘어짐_마르쿠스 아우렐리우스",
+     "logch": "인스타"
     }
    }
   }
