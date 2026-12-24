@@ -9909,6 +9909,37 @@
      "logch": "인스타"
     }
    }
+  },
+  {
+   "id": "new_saebyeok_bar_e5394c66",
+   "date": "2026-12-27",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "10편 취소된 약속 (쇼펜하우어)",
+   "short": "10편 취소된 약속 (쇼펜하우어)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-27T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-27T21:00:00+09:00",
+     "url": "https://youtu.be/sANj3JSbvCs"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-27T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "10_취소된 약속_쇼펜하우어",
+     "logch": "인스타"
+    }
+   }
   }
  ],
  "deadlines": [
