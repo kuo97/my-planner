@@ -10298,6 +10298,37 @@
      "logch": "인스타"
     }
    }
+  },
+  {
+   "id": "new_saebyeok_bar_cf8fb9ec",
+   "date": "2026-12-31",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "14편 엄마의 두 번째 질문 (세네카)",
+   "short": "14편 엄마의 두 번째 질문 (세네카)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-31T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-31T21:00:00+09:00",
+     "url": "https://youtu.be/Iq9CWi8wvLQ"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-31T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "14_엄마의 두 번째 질문_세네카",
+     "logch": "인스타"
+    }
+   }
   }
  ],
  "deadlines": [
