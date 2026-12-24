@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:42+09:00",
+ "updated": "2026-12-24T19:43+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9949,6 +9949,37 @@
      "status": "scheduled",
      "log": "kuo97/oofchess-media",
      "name": "18_테니슨 갬빗",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_oof_chess_f9d93749",
+   "date": "2026-12-31",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "19편 페트로프 함정",
+   "short": "19편 페트로프 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-31T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-31T09:00:00+09:00",
+     "url": "https://youtu.be/9_PgFcPAZ3E"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-31T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "19_페트로프 함정",
      "logch": "인스타"
     }
    }
