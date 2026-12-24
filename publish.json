@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:00+09:00",
+ "updated": "2026-12-24T20:12+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9349,18 +9349,6 @@
      "status": "scheduled",
      "due": "2026-12-26T17:00:00+09:00",
      "ready": true
-    },
-    "clip": {
-     "who": "chanjin",
-     "status": "todo",
-     "due": "2026-12-26T17:00:00+09:00",
-     "ready": false
-    },
-    "kakao": {
-     "who": "chanjin",
-     "status": "todo",
-     "due": "2026-12-26T17:00:00+09:00",
-     "ready": false
     }
    }
   },
@@ -9379,6 +9367,31 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2026-12-30T12:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2026-12-30_17",
+   "date": "2026-12-30",
+   "time": "17:00",
+   "kind": "작품",
+   "work": "68번",
+   "title": "68번 칠순 뉴스 - 클립과 카카오 소식",
+   "memo": "12-24 찬진: 클립, 카카오, 블로그는 주 1회 예약. 12-28(월) 묶음에서 예약",
+   "short": "68번 칠순 뉴스",
+   "prep": [],
+   "channels": {
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-30T17:00:00+09:00",
+     "ready": false
+    },
+    "kakao": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2026-12-30T17:00:00+09:00",
      "ready": false
     }
    }
