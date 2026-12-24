@@ -9335,18 +9335,18 @@
      "status": "scheduled",
      "url": "https://youtu.be/KXNIxRfWuLA",
      "publishAt": "2027-01-09T17:00:00+09:00",
-     "due": "2027-01-09T19:00:00+09:00",
+     "due": "2027-01-09T17:00:00+09:00",
      "ready": false
     },
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2027-01-09T21:00:00+09:00",
      "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2027-01-09T21:00:00+09:00",
      "ready": true
     },
