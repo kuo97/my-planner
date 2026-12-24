@@ -9985,6 +9985,37 @@
    }
   },
   {
+   "id": "new_oof_chess_c4624b62",
+   "date": "2027-01-01",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "20편 프롬 갬빗",
+   "short": "20편 프롬 갬빗",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2027-01-01T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2027-01-01T09:00:00+09:00",
+     "url": "https://youtu.be/u_xm05a-obE"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2027-01-01T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "20_프롬 갬빗",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
    "id": "new_saebyeok_bar_294057bc",
    "date": "2026-12-12",
    "time": "21:00",
