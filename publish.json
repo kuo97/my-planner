@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:11+09:00",
+ "updated": "2026-12-24T18:25+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9315,6 +9315,70 @@
      "url": "https://youtu.be/7mtuZPDx29g",
      "publishAt": "2026-12-30T10:00:00Z",
      "due": "2026-12-30T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2027-01-09_21",
+   "date": "2027-01-09",
+   "time": "21:00",
+   "kind": "작품",
+   "work": "68번",
+   "title": "작품 칸 - 68번 칠순 뉴스 (부모님이 앵커, 잔치 거부 선언)",
+   "memo": "뉴스 형식 상품 견본. 화면 속 잔칫날이 01-09 라 그 전 공개 금지. 쇼츠와 클립 = 세로_유튜브, 클립용.mp4 / 인스타와 쓰레드 = 세로_인스타, 쓰레드용.mp4. 유튜브 고정 댓글은 공개 뒤(메타 pinnedComment)",
+   "short": "68번 칠순 뉴스",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/KXNIxRfWuLA",
+     "publishAt": "2027-01-09T17:00:00+09:00",
+     "due": "2027-01-09T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2027-01-09T21:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2027-01-09T21:00:00+09:00",
+     "ready": true
+    },
+    "clip": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2027-01-09T21:00:00+09:00",
+     "ready": false
+    },
+    "kakao": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2027-01-09T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2027-01-10_b",
+   "date": "2027-01-10",
+   "time": "12:00",
+   "kind": "파생·블로그",
+   "work": "68번",
+   "title": "블로그 - 칠순잔치 이벤트로 가족 뉴스 만들 때 단톡방에서 쓸 만한 말 세 가지",
+   "memo": "올릴 영상 68번 칠순 뉴스.mp4, 카테고리 환갑·칠순/부모님 영상. 원고 7채널_원고.md 1번",
+   "short": "블로그 - 칠순잔치 이벤트 가족 뉴스 단톡방 말 세 가지",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2027-01-10T12:00:00+09:00",
      "ready": false
     }
    }
