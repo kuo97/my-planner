@@ -9923,6 +9923,37 @@
    }
   },
   {
+   "id": "new_oof_chess_9fe86299",
+   "date": "2026-12-30",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "18편 테니슨 갬빗",
+   "short": "18편 테니슨 갬빗",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-30T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-30T09:00:00+09:00",
+     "url": "https://youtu.be/kn-5FMIDerc"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-30T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "18_테니슨 갬빗",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
    "id": "new_saebyeok_bar_294057bc",
    "date": "2026-12-12",
    "time": "21:00",
