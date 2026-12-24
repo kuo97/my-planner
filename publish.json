@@ -9892,6 +9892,37 @@
    }
   },
   {
+   "id": "new_oof_chess_a85a57a9",
+   "date": "2026-12-29",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "17편 시베리안 함정",
+   "short": "17편 시베리안 함정",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-29T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-29T09:00:00+09:00",
+     "url": "https://youtu.be/G7F6LvQmzhk"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-29T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "17_시베리안 함정",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
    "id": "new_saebyeok_bar_294057bc",
    "date": "2026-12-12",
    "time": "21:00",
