@@ -9861,6 +9861,37 @@
    }
   },
   {
+   "id": "new_oof_chess_f95a1250",
+   "date": "2026-12-28",
+   "time": "09:00",
+   "kind": "쇼츠, 릴스",
+   "work": "체스",
+   "brand": "체스",
+   "title": "16편 트랙슬러 역습",
+   "short": "16편 트랙슬러 역습",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-28T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-28T09:00:00+09:00",
+     "url": "https://youtu.be/TGonmiheXIo"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2026-12-28T09:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/oofchess-media",
+     "name": "16_트랙슬러 역습",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
    "id": "new_saebyeok_bar_294057bc",
    "date": "2026-12-12",
    "time": "21:00",
