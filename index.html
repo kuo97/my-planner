@@ -2880,6 +2880,25 @@ async function toggleHaircut(date) {
   toast(next ? "✂️ 이발한 날로 기록했어요" : "이발 기록을 지웠어요");
 }
 
+/* ---------- 쓰레기 버린 날 (2026-12-25 찬진: "10리터 봉투 며칠에 한 번 버리는지, 며칠에 한 번 버려야 할지 계산") ----------
+   life_log kind "season" + label "쓰레기 버림" (표 변경 없음, 파마와 같은 방식). 달력 날짜 상세의 🗑️ 칩을 누르면 기록/취소. */
+const TRASH_LABEL = "쓰레기 버림";
+const trashDates = () => [...new Set((lifeLog || []).filter(r => r.kind === "season" && r.label === TRASH_LABEL && r.on_date <= todayStr()).map(r => r.on_date))].sort();
+function trashStatsHtml() {
+  const ds = trashDates(); if (!ds.length) return "";
+  const n = daysSince(ds[ds.length - 1]);
+  const gaps = ds.slice(1).map((d, i) => Math.round((new Date(d + "T00:00:00") - new Date(ds[i] + "T00:00:00")) / 86400000));
+  const avg = gaps.length ? gaps.reduce((a, b) => a + b, 0) / gaps.length : 0;
+  const tail = gaps.length >= 2 ? ` · 평균 <b>${avg.toFixed(1).replace(/\.0$/, "")}</b>일에 한 번` : " · 기록 쌓는 중";
+  return `<div class="ex-stats cal-ex"><span class="ex-icon">🗑️</span><span>${n === 0 ? "오늘 버림" : `쓰레기 버린 지 <b>${n}</b>일`}${tail}</span></div>`;
+}
+/* 수원 부모님 방문 = 구글 캘린더에서 제목에 '수원'이 든 일정이 있는 날(하루 한 번으로 셈) */
+function suwonStatsHtml(viewYm) {
+  if (!gcalIsConnected() || !gcalLoadedMonths.has(viewYm)) return "";
+  const days = new Set(gcalEvents.filter(e => e.title.includes("수원") && e.date.startsWith(viewYm) && e.date <= todayStr()).map(e => e.date));
+  return `<div class="ex-stats cal-ex"><span class="ex-icon">🏠</span><span>${Number(viewYm.slice(5))}월 수원 <b>${days.size}</b>번</span></div>`;
+}
+
 /* ---------- 파마 기록 (2026-11-14 찬진: "이발처럼 추적하되 상시 떠 있지 않고 눌렀을 때만") ----------
    life_log kind "season" + label "파마" 로 저장(표 변경 없음, 배달·외식과 같은 방식). 달력 날짜 상세의 💇 칩을 눌러야만 펼쳐지고,
    화면 위쪽에는 "파마한 지 N일" 같은 줄을 띄우지 않는다. 메모(어디서·어떤 파마·얼마)는 meta.note. */
@@ -3024,7 +3043,7 @@ async function toggleSeason(date, label) {
 /* ---------- 날씨 기점 (2026-10-28 찬진: "버튼 누르고 그날 날씨가 바뀐 기점을 적어 두고, 매년 비교해서 올해는 언제쯤 바뀌겠구나 예측") ----------
    저장: life_log kind "season" + meta {w:1}, label = 적은 말. 예전 칩 기록(에어컨 켬·난방 켬 등)도 같은 기점으로 본다.
    예측: 올해 아직 없는 기점은 지난해 같은 날짜를 올해로 옮겨 "약 N일 뒤"로, 올해 이미 적은 기점은 작년보다 며칠 빠른지/늦은지. */
-const WX_PRESETS = [...SEASON_KINDS.map(s => s.k), "첫눈", "패딩 꺼냄", "반팔 시작"];
+const WX_PRESETS = [...SEASON_KINDS.map(s => s.k), "첫눈", "패딩 꺼냄", "반팔 시작", "한파"];
 const isWx = r => r.kind === "season" && ((r.meta && r.meta.w) || SEASON_KINDS.some(s => s.k === r.label));
 const wxIco = label => (SEASON_KINDS.find(s => s.k === label) || {}).ico || "🌡️";
 let wxFormOpen = false, wxOpen = false;   // 10-28 찬진: 생활 기록처럼 접고 열게 — 처음엔 접힘, 연 상태는 기억
@@ -3063,8 +3082,8 @@ function wxCard() {
     const thisYear = g.find(r => r.on_date.slice(0, 4) === Y), past = g.find(r => r.on_date.slice(0, 4) < Y);
     if (thisYear) {
       if (past) { const shift = dayDiff(Y + past.on_date.slice(4), thisYear.on_date);
-        mine.push({ label, d: thisYear.on_date, note: `${past.on_date.slice(0, 4)}년 ${md(past.on_date)}보다 ${shift === 0 ? "같은 날" : Math.abs(shift) + "일 " + (shift < 0 ? "빠름" : "늦음")}` }); }
-      else mine.push({ label, d: thisYear.on_date, note: "첫 기록 — 내년부터 비교" });
+        mine.push({ label, d: thisYear.on_date, note2: (thisYear.meta && thisYear.meta.note) || "", note: `${past.on_date.slice(0, 4)}년 ${md(past.on_date)}보다 ${shift === 0 ? "같은 날" : Math.abs(shift) + "일 " + (shift < 0 ? "빠름" : "늦음")}` }); }
+      else mine.push({ label, d: thisYear.on_date, note2: (thisYear.meta && thisYear.meta.note) || "", note: "첫 기록 — 내년부터 비교" });
     } else if (past) {
       const guess = Y + past.on_date.slice(4), left = dayDiff(today, guess);
       if (left >= -21 && left <= 60) soon.push({ label, guess, left, from: past.on_date });
@@ -3080,10 +3099,10 @@ function wxCard() {
   const lastWx = recs.slice().sort((a, c) => c.on_date.localeCompare(a.on_date))[0];
   const sumTxt = soon.length ? `곧 ${soon[0].label} · ${soon[0].left > 0 ? `약 ${soon[0].left}일 뒤` : "이맘때"}` : lastWx ? `${lastWx.label} ${md(lastWx.on_date)}` : "";
   const soonHtml = soon.length ? soon.map(s => `<div class="wx-line"><span>${wxIco(s.label)} <b>${escapeHtml(s.label)}</b></span><small>${s.from.slice(0, 4)}년엔 ${md(s.from)} · ${s.left > 0 ? `약 ${s.left}일 뒤` : s.left === 0 ? "오늘쯤" : `${-s.left}일 지남 — 아직 안 왔어요`}</small></div>`).join("") : "";
-  const mineHtml = mine.slice(0, 3).map(m => `<div class="wx-line"><span>${wxIco(m.label)} ${escapeHtml(m.label)} <small>${md(m.d)}</small></span><small>${escapeHtml(m.note)}</small></div>`).join("");
+  const mineHtml = mine.slice(0, 3).map(m => `<div class="wx-line"><span>${wxIco(m.label)} ${escapeHtml(m.label)} <small>${md(m.d)}${m.note2 ? " " + escapeHtml(m.note2) : ""}</small></span><small>${escapeHtml(m.note)}</small></div>`).join("");
   /* 해마다 보기: 기점마다 한 줄, 해별 날짜. 줄 순서 = 가장 최근 기록의 월·일 순 */
   const rows = Object.entries(groups).sort((a, c) => a[1][0].on_date.slice(5).localeCompare(c[1][0].on_date.slice(5)));
-  const histHtml = rows.map(([label, g]) => `<div class="wx-row"><span class="wx-lab">${wxIco(label)} ${escapeHtml(label)}</span><span class="wx-dates">${g.map(r => `<span class="wx-d">${r.on_date.slice(2, 4)}년 ${md(r.on_date)}<button type="button" class="x" data-wxdel="${r.id}" title="지우기">×</button></span>`).join("")}</span></div>`).join("");
+  const histHtml = rows.map(([label, g]) => `<div class="wx-row"><span class="wx-lab">${wxIco(label)} ${escapeHtml(label)}</span><span class="wx-dates">${g.map(r => `<span class="wx-d">${r.on_date.slice(2, 4)}년 ${md(r.on_date)}${r.meta && r.meta.note ? " " + escapeHtml(r.meta.note) : ""}<button type="button" class="x" data-wxdel="${r.id}" title="지우기">×</button></span>`).join("")}</span></div>`).join("");
   card.innerHTML = `<summary class="life-sum">날씨 기점${sumTxt ? ` <small>· ${escapeHtml(sumTxt)}</small>` : ""}</summary>
     <div class="wx-head"><button type="button" class="wx-add">${wxFormOpen ? "닫기" : "+ 기점 적기"}</button></div>
     ${wxFormOpen ? `<div class="wx-form">
@@ -3508,6 +3527,8 @@ function renderCalendarView() {
       ${(() => { if (!SHOW_FOOD || !lifeLog) return ""; const n = lifeLog.filter(r => r.kind === "season" && r.label === FOOD_LABEL && r.on_date.startsWith(viewYm)).length; return `<div class="ex-stats cal-ex"><span class="ex-icon">🛵</span><span>${calM + 1}월 배달·외식 <b>${n}</b>일</span></div>`; })()}
       ${(() => { const h = lastHaircutDate(); if (!h) return ""; const n = daysSince(h);
                  return `<div class="ex-stats cal-ex hair-stats"><span class="ex-icon">✂️</span><span>${n === 0 ? "오늘 이발" : `이발한 지 <b>${n}</b>일`}</span></div>`; })()}
+      ${trashStatsHtml()}
+      ${suwonStatsHtml(viewYm)}
     </div>
     <div class="cal-weekdays">${DAY_NAMES.map(d => `<div>${d}</div>`).join("")}</div>
     <div class="cal-grid" id="calGrid"></div>
@@ -3533,8 +3554,8 @@ function renderCalendarView() {
       const dueN = tasks.filter(t => !t.done_at && !(t.repeat_days && t.repeat_days.length) && t.due === c.dateStr).length;
       const marks = (dueN ? `<span class="day-mark" title="할 일 ${dueN}개">📌</span>` : "") + (entry && entry.exercised ? '<span class="day-mark ex" title="운동한 날">🏃</span>' : "")
                   + (entry && entry.haircut ? '<span class="day-mark hair" title="이발한 날">✂️</span>' : "")
-                  + seasonOn(c.dateStr).filter(r => SHOW_DIET || (SHOW_FOOD && r.label === FOOD_LABEL) || isWx(r)).map(r => { const s = [...SEASON_KINDS, ...DIET_KINDS].find(x => x.k === r.label);
-                      const fi = r.label === FOOD_LABEL ? foodLabels(r) : []; return `<span class="day-mark" title="${escapeHtml(s ? dietName(s) : r.label)}${fi.length ? " — " + fi.join(", ") : ""}">${s ? s.ico : isWx(r) ? "🌡️" : "•"}</span>`; }).join("");
+                  + seasonOn(c.dateStr).filter(r => SHOW_DIET || (SHOW_FOOD && r.label === FOOD_LABEL) || r.label === TRASH_LABEL || isWx(r)).map(r => { const s = [...SEASON_KINDS, ...DIET_KINDS].find(x => x.k === r.label);
+                      const fi = r.label === FOOD_LABEL ? foodLabels(r) : []; return `<span class="day-mark" title="${escapeHtml(s ? dietName(s) : r.label)}${fi.length ? " — " + fi.join(", ") : ""}">${s ? s.ico : r.label === TRASH_LABEL ? "🗑️" : isWx(r) ? "🌡️" : "•"}</span>`; }).join("");
       cell.innerHTML = `${thumb ? `<img class="cal-thumb" src="${thumb.url}" alt="">` : ""}<span class="daynum">${c.d}</span>${hasText && !thumb ? '<span class="dot"></span>' : ""}${marks ? `<span class="day-marks">${marks}</span>` : ""}`;
       cell.addEventListener("click", () => {
         calSel = c.dateStr;
@@ -3635,6 +3656,8 @@ function renderCalendarView() {
     if (lifeLog) {
       const sumHtml = () => foodSummary(calSel) ? `<div class="food-sum">${foodSummary(calSel)}</div>` : "";
       const permHere = !!permRec(calSel);
+      const trashHere = seasonOn(calSel).some(r => r.label === TRASH_LABEL);
+      mk(trashHere ? "🗑️ 버림" : "🗑️ 쓰레기", trashHere, trashHere ? "누르면 쓰레기 기록을 지워요" : "이 날 쓰레기를 버렸어요", () => toggleSeason(calSel, TRASH_LABEL));
       mk(permHere ? "💇 파마함" : "💇 파마", permHere, "눌러야 파마 기록이 펼쳐져요", () => {   // 11-14: 상시 표시 없이 칩을 눌렀을 때만
         if (sub.dataset.open === "perm") { sub.dataset.open = ""; sub.innerHTML = sumHtml(); return; }
         sub.dataset.open = "perm"; sub.innerHTML = ""; sub.appendChild(permPanelEl(calSel, () => { calSeasonOpen = false; renderCalendarView(); }));
