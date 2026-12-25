@@ -2892,10 +2892,10 @@ function trashStatsHtml() {
   const tail = gaps.length >= 2 ? ` · 평균 <b>${avg.toFixed(1).replace(/\.0$/, "")}</b>일에 한 번` : " · 기록 쌓는 중";
   return `<div class="ex-stats cal-ex"><span class="ex-icon">🗑️</span><span>${n === 0 ? "오늘 버림" : `쓰레기 버린 지 <b>${n}</b>일`}${tail}</span></div>`;
 }
-/* 수원 부모님 방문 = 구글 캘린더에서 제목에 '수원'이 든 일정이 있는 날(하루 한 번으로 셈) */
+/* 수원 부모님 방문 = 구글 캘린더에서 제목에 '수원'이 든 일정이 있는 날(하루 한 번으로 셈, 수원 축구 경기는 제외) */
 function suwonStatsHtml(viewYm) {
   if (!gcalIsConnected() || !gcalLoadedMonths.has(viewYm)) return "";
-  const days = new Set(gcalEvents.filter(e => e.title.includes("수원") && e.date.startsWith(viewYm) && e.date <= todayStr()).map(e => e.date));
+  const days = new Set(gcalEvents.filter(e => e.title.includes("수원") && !e.title.includes("축구") && e.date.startsWith(viewYm) && e.date <= todayStr()).map(e => e.date));
   return `<div class="ex-stats cal-ex"><span class="ex-icon">🏠</span><span>${Number(viewYm.slice(5))}월 수원 <b>${days.size}</b>번</span></div>`;
 }
 
