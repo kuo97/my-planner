@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:01+09:00",
+ "updated": "2026-12-25T14:05+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9048,16 +9048,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-25T12:34:43+09:00",
      "due": "2026-12-25T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-25T12:34:43+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-25T12:35:33+09:00",
      "due": "2026-12-25T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-25T12:35:33+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
