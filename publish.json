@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:31+09:00",
+ "updated": "2026-12-25T12:01+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9355,6 +9355,39 @@
    }
   },
   {
+   "id": "2026-12-27_17",
+   "date": "2026-12-27",
+   "time": "17:00",
+   "kind": "작품",
+   "work": "생일 견본",
+   "title": "새 상품 칸 - 생일 축하 영상 견본 (싸운 날도 넣은 남편 생일)",
+   "memo": "스토어 상품 13974631721 견본. 12-25 찬진 승인. 쇼츠 = 세로_유튜브, 클립용.mp4 / 인스타와 쓰레드 = 세로_인스타, 쓰레드용.mp4. 유튜브 고정 댓글은 공개 뒤(메타 pinnedComment). 판정 2027-01-25 문의나 결제 1건",
+   "short": "생일 축하 영상 견본",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/p-ZLIEWD1AA",
+     "publishAt": "2026-12-27T08:00:00Z",
+     "due": "2026-12-27T17:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-27T17:00:00+09:00",
+     "ready": true
+    },
+    "threads": {
+     "who": "session",
+     "status": "scheduled",
+     "due": "2026-12-27T17:00:00+09:00",
+     "ready": true
+    }
+   }
+  },
+  {
    "id": "2026-12-30_b",
    "date": "2026-12-30",
    "time": "12:00",
@@ -9798,7 +9831,7 @@
      "who": "session",
      "due": "2026-12-25T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-25T09:00:00+09:00",
      "url": "https://youtu.be/kn7IyCBrEIE"
     },
@@ -9806,10 +9839,11 @@
      "who": "session",
      "due": "2026-12-25T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "13_블랙번 실링 함정",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-25T09:00:43+09:00"
     }
    }
   },
