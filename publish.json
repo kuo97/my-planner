@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:58+09:00",
+ "updated": "2026-12-26T12:12+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9868,7 +9868,7 @@
      "who": "session",
      "due": "2026-12-26T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-26T09:00:00+09:00",
      "url": "https://youtu.be/UQMGCtVnDI4"
     },
@@ -9876,10 +9876,11 @@
      "who": "session",
      "due": "2026-12-26T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "14_스태퍼드 함정",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-26T09:00:43+09:00"
     }
    }
   },
@@ -10366,6 +10367,37 @@
      "status": "scheduled",
      "log": "kuo97/saebyeok-bar-media",
      "name": "14_엄마의 두 번째 질문_세네카",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_895c8d53",
+   "date": "2027-01-02",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "16편 삼 년째 새해 계획 (아우구스티누스)",
+   "short": "16편 삼 년째 새해 계획 (아우구스티누스)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2027-01-02T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2027-01-02T21:00:00+09:00",
+     "url": "https://youtu.be/jv62N8m2aMA"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2027-01-02T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "16_삼 년째 새해 계획_아우구스티누스",
      "logch": "인스타"
     }
    }
