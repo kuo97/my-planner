@@ -5073,12 +5073,13 @@ function pubHM(iso, slot, ch) {
    ⛔ prep 안내 문구는 띄우지 않는다 — 찬진이 이미 아는 절차라 화면만 어지럽다. */
 const PUB_BRANDS = [
   { key: "찬작스튜디오", color: "#FF6B4A" },
+  { key: "흥부업", color: "#D69A1E" },
   { key: "새벽철학바", color: "#3E6FD1" },
   { key: "체스", color: "#2E9C8F" },
   { key: "만약상자", color: "#8B62C9" },
 ];
 const PUB_CLOSED = ["찬작필름"];   // 접은 사업 — 탭도 카드도 안 띄운다(기록은 publish.json 에 그대로). 12-15 찬진
-const PUB_EXTRA_COLORS = ["#D69A1E", "#C2557A", "#5A7D3A"];
+const PUB_EXTRA_COLORS = ["#7A6A4F", "#C2557A", "#5A7D3A"];
 let publishBrand = (function () { try { return localStorage.getItem("pubBrand") || "전체"; } catch (e) { return "전체"; } })();
 function pubBrandOf(x) {
   if (x.brand) return x.brand;

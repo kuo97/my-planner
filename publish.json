@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:32+09:00",
+ "updated": "2026-12-27T00:39+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8870,7 +8870,8 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "todo",
+     "status": "published",
+     "url": "https://youtu.be/1b_PUQrs6Hs",
      "due": "2026-12-25T19:00:00+09:00",
      "ready": false
     },
@@ -10368,8 +10369,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "9편 지하철에서 넘어짐 (마르쿠스 아우렐리우스)",
-   "short": "9편 지하철에서 넘어짐 (마르쿠스 아우렐리우스)",
+   "title": "6편 지하철에서 넘어짐 (마르쿠스 아우렐리우스)",
+   "short": "6편 지하철에서 넘어짐 (마르쿠스 아우렐리우스)",
    "memo": "",
    "prep": [],
    "channels": {
@@ -10400,8 +10401,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "10편 취소된 약속 (쇼펜하우어)",
-   "short": "10편 취소된 약속 (쇼펜하우어)",
+   "title": "7편 취소된 약속 (쇼펜하우어)",
+   "short": "7편 취소된 약속 (쇼펜하우어)",
    "memo": "",
    "prep": [],
    "channels": {
@@ -10431,8 +10432,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "11편 승진한 친구와 느낌표 (아리스토텔레스)",
-   "short": "11편 승진한 친구와 느낌표 (아리스토텔레스)",
+   "title": "8편 승진한 친구와 느낌표 (아리스토텔레스)",
+   "short": "8편 승진한 친구와 느낌표 (아리스토텔레스)",
    "memo": "",
    "prep": [],
    "channels": {
@@ -10462,8 +10463,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "14편 엄마의 두 번째 질문 (세네카)",
-   "short": "14편 엄마의 두 번째 질문 (세네카)",
+   "title": "9편 엄마의 두 번째 질문 (세네카)",
+   "short": "9편 엄마의 두 번째 질문 (세네카)",
    "memo": "",
    "prep": [],
    "channels": {
@@ -10493,8 +10494,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "16편 삼 년째 새해 계획 (아우구스티누스)",
-   "short": "16편 삼 년째 새해 계획 (아우구스티누스)",
+   "title": "10편 삼 년째 새해 계획 (아우구스티누스)",
+   "short": "10편 삼 년째 새해 계획 (아우구스티누스)",
    "memo": "",
    "prep": [],
    "channels": {
@@ -10524,8 +10525,8 @@
    "kind": "쇼츠, 릴스",
    "work": "새벽철학바",
    "brand": "새벽철학바",
-   "title": "19편 친구 남자친구를 봤다 (공자)",
-   "short": "19편 친구 남자친구를 봤다 (공자)",
+   "title": "11편 친구 남자친구를 봤다 (공자)",
+   "short": "11편 친구 남자친구를 봤다 (공자)",
    "memo": "",
    "prep": [],
    "channels": {
@@ -10545,6 +10546,160 @@
      "log": "kuo97/saebyeok-bar-media",
      "name": "19_친구 남자친구를 봤다_공자",
      "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_3BhjVei2wb8",
+   "date": "2026-12-25",
+   "time": "13:17",
+   "kind": "롱폼",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "1편 AI 부업 2개 수익 공개",
+   "short": "1편 AI 부업 2개 수익 공개",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "due": "2026-12-25T13:17:00+09:00",
+     "ready": true,
+     "status": "published",
+     "publishAt": "2026-12-25T13:17:00+09:00",
+     "url": "https://youtu.be/3BhjVei2wb8"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_t9n-Ewb5GFY",
+   "date": "2026-12-30",
+   "time": "17:00",
+   "kind": "쇼츠",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "5천 원짜리 부업 AI로 사진 고쳤더니 딴사람이 됐어요",
+   "short": "5천 원짜리 부업 AI로 사진 고쳤더니 딴사람이 됐어요",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-30T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-30T17:00:00+09:00",
+     "url": "https://youtu.be/t9n-Ewb5GFY"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_t3I4QDOXPXc",
+   "date": "2026-12-29",
+   "time": "17:00",
+   "kind": "쇼츠",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "크몽 후기 799개인데 올해 받은 건 1개였어요",
+   "short": "크몽 후기 799개인데 올해 받은 건 1개였어요",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-29T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-29T17:00:00+09:00",
+     "url": "https://youtu.be/t3I4QDOXPXc"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_kdj8yBMTdqg",
+   "date": "2026-12-31",
+   "time": "17:00",
+   "kind": "쇼츠",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "크몽에서 5천 원짜리 하나 팔면 얼마 남을까",
+   "short": "크몽에서 5천 원짜리 하나 팔면 얼마 남을까",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-31T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-31T17:00:00+09:00",
+     "url": "https://youtu.be/kdj8yBMTdqg"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_rUw6-WETUb8",
+   "date": "2026-12-28",
+   "time": "17:00",
+   "kind": "쇼츠",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "AI가 만든 광고 사진인데 딱 하나 틀렸어요 찾아보세요",
+   "short": "AI가 만든 광고 사진인데 딱 하나 틀렸어요 찾아보세요",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2026-12-28T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-28T17:00:00+09:00",
+     "url": "https://youtu.be/rUw6-WETUb8"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_PoLQjmuwLvU",
+   "date": "2026-12-27",
+   "time": "17:00",
+   "kind": "롱폼",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "4편 크몽 AI 부업 현실",
+   "short": "4편 크몽 AI 부업 현실",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "due": "2026-12-27T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2026-12-27T17:00:00+09:00",
+     "url": "https://youtu.be/PoLQjmuwLvU"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_UCrATR1-B_E",
+   "date": "2027-01-02",
+   "time": "17:00",
+   "kind": "롱폼",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "5편 부업 6가지 순수익 공개",
+   "short": "5편 부업 6가지 순수익 공개",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "youtube": {
+     "who": "session",
+     "due": "2027-01-02T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2027-01-02T17:00:00+09:00",
+     "url": "https://youtu.be/UCrATR1-B_E"
     }
    }
   }
