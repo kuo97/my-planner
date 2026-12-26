@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:30+09:00",
+ "updated": "2026-12-27T00:32+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -10513,6 +10513,37 @@
      "status": "scheduled",
      "log": "kuo97/saebyeok-bar-media",
      "name": "16_삼 년째 새해 계획_아우구스티누스",
+     "logch": "인스타"
+    }
+   }
+  },
+  {
+   "id": "new_saebyeok_bar_f3f48630",
+   "date": "2027-01-04",
+   "time": "21:00",
+   "kind": "쇼츠, 릴스",
+   "work": "새벽철학바",
+   "brand": "새벽철학바",
+   "title": "19편 친구 남자친구를 봤다 (공자)",
+   "short": "19편 친구 남자친구를 봤다 (공자)",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2027-01-04T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2027-01-04T21:00:00+09:00",
+     "url": "https://youtu.be/gmsIkJE3bLw"
+    },
+    "instagram": {
+     "who": "session",
+     "due": "2027-01-04T21:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "log": "kuo97/saebyeok-bar-media",
+     "name": "19_친구 남자친구를 봤다_공자",
      "logch": "인스타"
     }
    }
