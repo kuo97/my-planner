@@ -2479,10 +2479,28 @@ async function loadExerciseStats() {
   if (error) return;
   exerciseDays = new Set((data || []).map(r => r.on_date));
 }
+/* 구글 캘린더의 운동 일정도 운동한 날로 센다 (찬진 12-26: 러닝·피구·탁구 등은 따로 안 적어도 운동으로).
+   제목으로 고른다. 신청·마감·장비 구매처럼 실제 운동이 아닌 일정은 뺀다.
+   축구·야구 등은 보러 가는 경기 일정이 섞여 있어서 '모임·동호회·수업'처럼 직접 하는 말이 같이 있을 때만 센다. */
+const SPORT_RE = /러닝|런닝|달리기|조깅|마라톤|피구|탁구|배드민턴|테니스|스쿼시|풋살|족구|볼링|골프|수영|등산|하이킹|트레킹|클라이밍|자전거|라이딩|헬스|크로스핏|F45|요가|필라테스|복싱|주짓수|태권도|줄넘기|스키|스노(우)?보드|스케이트|운동/i;
+const SPORT_PLAY_RE = /(축구|야구|농구|배구).*(모임|동호회|동아리|수업|연습)/;
+const SPORT_NOT_RE = /신청|접수|모집|마감|등록|결제|구매|주문|환불|해지|취소|예매|티켓|관람|직관|중계|머신\s*러닝|딥\s*러닝|이러닝|러닝\s*타임|(러닝|운동|등산)화|운동복|수영복|헬스\s*케어|운동회/;
+const isSportTitle = t => (SPORT_RE.test(t) || SPORT_PLAY_RE.test(t)) && !SPORT_NOT_RE.test(t);
+/* 그날의 캘린더 운동 일정. 앞으로의 일정은 세지 않고, 오늘 일정은 시작 시각이 지나야 센다 */
+function sportEventsOn(d) {
+  const today = todayStr(); if (d > today) return [];
+  const n = new Date(), now = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
+  return gcalEvents.filter(e => (e.allDay ? e.date <= d && (e.endDate || e.date) >= d : e.date === d)
+    && !(d === today && e.time && e.time > now) && isSportTitle(e.title));
+}
+/* 일기에 적은 날과 캘린더 운동 일정이 있는 날을 합친 것. 같은 날 둘 다 있어도 하루 */
+const isExerciseDay = d => exerciseDays.has(d) || !!(calMap[d] && calMap[d].exercised) || sportEventsOn(d).length > 0;
 function exerciseCounts() {
   const wk = twoWeekDates(), ym = todayStr().slice(0, 7);
   let week = 0, month = 0;
-  exerciseDays.forEach(d => {
+  const from = wk[0] < ym + "-01" ? wk[0] : ym + "-01", all = [];
+  for (const c = new Date(from + "T00:00:00"); dateStr(c) <= todayStr(); c.setDate(c.getDate() + 1)) all.push(dateStr(c));
+  all.filter(isExerciseDay).forEach(d => {
     if (d >= wk[0] && d <= wk[6]) week++;
     if (d.slice(0, 7) === ym) month++;
   });
@@ -2623,6 +2641,7 @@ function planWorkout() {
   const boostRec = false;                                                            // 보강 종목은 이제 날마다 보조 풀에 섞여 돈다(별도 보강 날 없음)
   const dayList = DAY_ORDER;
   const days = new Set(ss.map(s => s.d));
+  for (let i = 0; i <= 13; i++) { const c = new Date(); c.setDate(c.getDate() - i); if (sportEventsOn(dateStr(c)).length) days.add(dateStr(c)); }   // 캘린더 운동 일정도 최근 운동일에 넣는다
   let streak = 0; const cur = new Date(); if (!days.has(today)) cur.setDate(cur.getDate() - 1);
   while (days.has(dateStr(cur))) { streak++; cur.setDate(cur.getDate() - 1); }
   const lines = [];
@@ -2634,7 +2653,7 @@ function planWorkout() {
     const lg = last.legs ? dayDiff(today, last.legs) : null;
     if (rec !== "legs" && lifted.length >= 3 && (lg == null || lg >= 9)) lines.push(`다리 날이 ${lg == null ? "아직 한 번도 없어요" : lg + "일째 비었어요"} — 하체는 빠지기 쉬우니 다음엔 꼭.`);
   }
-  const recent = ss.filter(x => dayDiff(today, x.d) <= 13).length;
+  const recent = [...days].filter(d => dayDiff(today, d) <= 13).length;
   lines.push(`최근 2주에 ${recent}일 운동했어요.`);
   return { ss, last, doneToday, prev, rec: boostRec ? "boost" : rec, days: dayList, cw, streak, lines };
 }
@@ -2750,7 +2769,7 @@ function lottoStatsEl() {
 /* ---------- 오늘 먹으면 좋은 것 (2026-10-07): 운동하는 날/쉬는 날 + 키위 철. 체크·입력 없이 한 줄만 ---------- */
 function foodTipEl() {
   const today = todayStr(), m = Number(today.slice(5, 7));
-  const train = exerciseDays.has(today);   // 3분할은 요일이 고정이 아니라서, 오늘 운동을 기록했을 때만 운동한 날로 본다
+  const train = isExerciseDay(today);   // 3분할은 요일이 고정이 아니라서, 오늘 운동을 기록했을 때만 운동한 날로 본다
   const kiwi = (m >= 11 || m <= 4) ? "지금은 국산 키위 철" : m === 10 ? "11월부터 국산 키위가 제철" : "지금 키위는 수입산이 대부분";
   const el = document.createElement("div");
   el.className = "food-tip";
@@ -2829,7 +2848,7 @@ function balanceEl() {
   const elapsed = wk.filter(d => d <= today).length, left = 7 - elapsed;
   const rows = [];
   const { week } = exerciseCounts();
-  const can = week + left + (exerciseDays.has(today) ? 0 : 1);
+  const can = week + left + (isExerciseDay(today) ? 0 : 1);
   rows.push(week >= 3 ? ["ok", `운동 ${week}일 — 이번 주 목표(3일) 달성`]
     : can >= 3 ? ["mid", `운동 ${week}일 — 3일까지 ${3 - week}일 더 (남은 날 ${left}일)`]
     : ["bad", `운동 ${week}일 — 이번 주는 3일이 어려워요`]);
@@ -3514,7 +3533,7 @@ function renderCalendarView() {
   }
 
   const viewYm = `${calY}-${String(calM + 1).padStart(2, "0")}`;
-  const exMonth = Object.keys(calMap).filter(d => d.slice(0, 7) === viewYm && calMap[d].exercised).length;
+  const exMonth = cellInfo.filter(c => !c.other && isExerciseDay(c.dateStr)).length;
   const exWeek = viewYm === todayStr().slice(0, 7) ? `<span class="ex-sep">·</span><span>이번 주 <b>${exerciseCounts().week}</b>일</span>` : "";
   card.innerHTML = `
     <div class="cal-head">
@@ -3552,7 +3571,7 @@ function renderCalendarView() {
       const hasText = entry && (entry.content || entry.exercised || (entry.city_notes && entry.city_notes.length));
       const thumb = entry && entry.photos && entry.photos[0];
       const dueN = tasks.filter(t => !t.done_at && !(t.repeat_days && t.repeat_days.length) && t.due === c.dateStr).length;
-      const marks = (dueN ? `<span class="day-mark" title="할 일 ${dueN}개">📌</span>` : "") + (entry && entry.exercised ? '<span class="day-mark ex" title="운동한 날">🏃</span>' : "")
+      const marks = (dueN ? `<span class="day-mark" title="할 일 ${dueN}개">📌</span>` : "") + (isExerciseDay(c.dateStr) ? '<span class="day-mark ex" title="운동한 날">🏃</span>' : "")
                   + (entry && entry.haircut ? '<span class="day-mark hair" title="이발한 날">✂️</span>' : "")
                   + seasonOn(c.dateStr).filter(r => SHOW_DIET || (SHOW_FOOD && r.label === FOOD_LABEL) || r.label === TRASH_LABEL || isWx(r)).map(r => { const s = [...SEASON_KINDS, ...DIET_KINDS].find(x => x.k === r.label);
                       const fi = r.label === FOOD_LABEL ? foodLabels(r) : []; return `<span class="day-mark" title="${escapeHtml(s ? dietName(s) : r.label)}${fi.length ? " — " + fi.join(", ") : ""}">${s ? s.ico : r.label === TRASH_LABEL ? "🗑️" : isWx(r) ? "🌡️" : "•"}</span>`; }).join("");
@@ -3621,6 +3640,12 @@ function renderCalendarView() {
     const ce = detail.querySelector(".cd-empty"); if (ce) ce.remove();
     const pd = document.createElement("div"); pd.className = "cd-feel"; pd.style.color = "var(--ink)";
     pd.textContent = "💇 파마한 날" + (permNote(permRow) ? ": " + permNote(permRow) : ""); detail.appendChild(pd);
+  }
+  const sportEv = sportEventsOn(calSel);   // 일기에 운동을 안 적은 날이면 캘린더 일정 이름으로 운동 한 줄을 보여 준다
+  if (sportEv.length && !(entry && entry.exercised)) {
+    const ce = detail.querySelector(".cd-empty"); if (ce) ce.remove();
+    const sd = document.createElement("div"); sd.className = "cd-feel"; sd.style.color = "var(--sage)";
+    sd.textContent = "🏃 " + [...new Set(sportEv.map(e => e.title))].join(", "); detail.appendChild(sd);
   }
   if (selEvents.length) {
     const evWrap = document.createElement("div");
@@ -4210,6 +4235,8 @@ async function gcalInitOnLoad() {
   const week = weekDates();
   await ensureGCalMonth(Number(week[0].slice(0, 4)), Number(week[0].slice(5, 7)) - 1);
   await ensureGCalMonth(Number(week[6].slice(0, 4)), Number(week[6].slice(5, 7)) - 1);
+  const ago = new Date(); ago.setDate(ago.getDate() - 13);
+  await ensureGCalMonth(ago.getFullYear(), ago.getMonth());   // 최근 2주 운동일을 세려면 지난달 일정도 필요할 때가 있다
   render();
 }
 
