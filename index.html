@@ -389,12 +389,30 @@
   .earn small { display: block; color: var(--muted); font-size: 12.5px; }
   .earn em { display: block; font-style: normal; font-size: 12px; color: var(--coral); font-weight: 700; }
   .earn-copy { display: block; margin: 0 0 12px 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-card); font-family: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
-  .biz-n { font-weight: 700; font-size: 14.5px; margin-top: 14px; }
-  .biz-n small { margin-left: 8px; font-weight: 400; color: var(--muted); }
-  .biz dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 4px 0 0; }
-  .biz dt { color: var(--muted); white-space: nowrap; min-width: 50px; }
-  .biz dd { margin: 0; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
-  .biz-at { margin-top: 14px; color: var(--muted); font-size: 12px; }
+  .bz { border-top: 1px solid var(--line); padding: 11px 0; }
+  .yg-top + .bz { margin-top: 8px; }
+  .bz:last-child { padding-bottom: 2px; }
+  .bz > summary { cursor: pointer; list-style: none; }
+  .bz > summary::-webkit-details-marker { display: none; }
+  .bz { --bc: var(--muted); } .bz.good { --bc: #4E8F5B; } .bz.mid { --bc: #D69A1E; } .bz.low { --bc: var(--coral); }
+  .bz-t { display: flex; align-items: center; gap: 8px; }
+  .bz-t i { width: 9px; height: 9px; border-radius: 50%; background: var(--bc); flex: none; }
+  .bz-t b { font-size: 15px; white-space: nowrap; }
+  .bz-t span { margin-left: auto; text-align: right; min-width: 0; }
+  .bz-b u { display: block; height: 6px; margin: 7px 0 3px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bz-b s { display: block; height: 100%; border-radius: 999px; background: var(--bc); }
+  .bz-g { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #7D715F; }
+  .bz-g b { font-variant-numeric: tabular-nums; }
+  .bz dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 12px; margin: 12px 0 4px; }
+  .bz dt { color: #7D715F; white-space: nowrap; min-width: 58px; }
+  .bz dd { margin: 0; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .bz dd small { display: block; color: #7D715F; }
+  .bz ol, .bz ul { margin: 0; padding-left: 17px; }
+  .bz ol { color: #7D715F; }
+  .bz ol .on { color: var(--ink); font-weight: 700; }
+  .bz ol .past::after { content: ' ✓'; }
+  .bz ol em { margin-left: 8px; font-style: normal; font-size: 11.5px; color: var(--coral); }
+  .bz ul li + li { margin-top: 5px; }
   .earn.done { border: 0; background: none; padding: 4px 2px; color: var(--muted); font-size: 13px; }
   .earn:disabled { opacity: .6; }
   .fl-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
@@ -3818,19 +3836,26 @@ function earnStepEl() {
   return box;
 }
 
-/* 내 사업 (2026-12-27): 사업마다 지금 숫자, 돈 들어오는 길, 다음에 정할 날. 접힌 때는 가장 가까운 날 하나만.
-   내용은 coach 표 body.biz = [{n, on, now, at, money, next, d}] 뿐이고 여기에는 적지 않는다(공개 저장소). 매일 루틴이 새로 쓴다. */
+/* 내 사업 (2026-12-27): 늘 보이는 줄 = 사업마다 잘되고 있는지와 기준 막대. 누르면 돈 되는 길, 매출 올릴 방법, 정하는 날.
+   내용은 coach 표 body.biz = [{n, st, say, g:{k,v,t,u}, tr, now, path, pi, up, next, d, at}] 뿐이고 여기에는 적지 않는다(공개 저장소). 매일 루틴이 새로 쓴다.
+   루틴표의 bizHTML 과 같은 자료, 같은 모양이다. 고치면 둘 다. */
+let bizOpen = {};
 function bizEl() {
   const list = ((growthCoach && growthCoach.biz) || []).filter(x => x && x.n);
   if (!list.length) return null;
-  const today = todayStr(), day = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
-  const near = list.filter(x => x.d && x.d >= today).sort((a, b) => a.d.localeCompare(b.d))[0];
-  const at = list.map(x => x.at || "").sort()[0], row = (k, v) => v ? `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>` : "";
-  const el = document.createElement("details"); el.className = "yg biz";
-  el.innerHTML = `<summary><div class="yg-top"><b>내 사업 ${list.length}개</b><span>${near ? `${day(near.d)} ${escapeHtml(near.n)} 정하는 날` : ""}</span></div></summary>
-    ${list.map(x => `<div class="biz-n">${escapeHtml(x.n)}<small>${x.on ? "버는 중" : "아직 0원"}</small></div>
-      <dl>${row("지금", x.now)}${row("버는 법", x.money)}${row(x.d ? day(x.d) : "다음", x.next)}</dl>`).join("")}
-    ${at ? `<div class="biz-at">${at === today ? "오늘" : day(at)} 읽은 숫자</div>` : ""}`;
+  const today = todayStr(), day = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`, num = v => Number(v || 0).toLocaleString("ko-KR"), e = escapeHtml;
+  const at = list.map(x => x.at || "").sort()[0], row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  const el = document.createElement("section"); el.className = "yg biz";
+  el.innerHTML = `<div class="yg-top"><b>내 사업 ${list.length}개</b><span>${at ? `${at === today ? "오늘" : day(at)} 읽은 숫자` : ""}</span></div>
+    ${list.map(x => { const g = x.g, p = x.path || [], up = x.up || [];
+      return `<details class="bz ${/^(good|mid|low|wait)$/.test(x.st) ? x.st : "wait"}" data-n="${e(x.n)}"${bizOpen[x.n] ? " open" : ""}>
+        <summary><div class="bz-t"><i></i><b>${e(x.n)}</b><span>${e(x.say || "")}</span></div>
+          ${g ? `<div class="bz-b"><u><s style="width:${Math.min(100, g.v / g.t * 100).toFixed(1)}%"></s></u></div><div class="bz-g"><span>${e(g.k)}</span><b>${num(g.v)} / ${num(g.t)}${e(g.u)}</b></div>` : ""}</summary>
+        <dl>${row("지금", e(x.now || "") + (x.tr ? `<small>${e(x.tr)}</small>` : ""))}
+          ${row("돈 되는 길", p.length ? `<ol>${p.map((t, i) => `<li class="${i < (x.pi || 0) ? "past" : i === (x.pi || 0) ? "on" : ""}">${e(t)}${i === (x.pi || 0) ? "<em>지금 여기</em>" : ""}</li>`).join("")}</ol>` : e(x.money || ""))}
+          ${row("올릴 방법", up.length ? `<ul>${up.map(t => `<li>${e(t)}</li>`).join("")}</ul>` : "")}
+          ${row(x.d ? day(x.d) : "다음", e(x.next || ""))}</dl></details>`; }).join("")}`;
+  el.querySelectorAll(".bz").forEach(d => d.addEventListener("toggle", () => { bizOpen[d.dataset.n] = d.open; }));
   return el;
 }
 
