@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:26+09:00",
+ "updated": "2026-12-27T17:31+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -10935,6 +10935,28 @@
      "status": "scheduled",
      "publishAt": "2027-01-01T17:00:00+09:00",
      "url": "https://youtu.be/3dcycbkz0sA"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu__EogvawjflQ",
+   "date": "2027-01-04",
+   "time": "17:00",
+   "kind": "쇼츠",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "치킨 한 마리 시키면 사장님 건 몇 조각일까?",
+   "short": "치킨 한 마리 시키면 사장님 건 몇 조각일까?",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2027-01-04T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2027-01-04T17:00:00+09:00",
+     "url": "https://youtu.be/_EogvawjflQ"
     }
    }
   }
