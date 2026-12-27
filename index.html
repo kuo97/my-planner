@@ -145,8 +145,6 @@
   .tt-memo .tt-add input { padding: 8px 12px; font-size: 14px; }
   .tt-empty { color: var(--muted); font-size: 13px; padding: 4px 4px 2px; }
   .tt-memo { margin-top: 8px; }
-  .tt-memo > summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 2px; }
-  .tt-memo[open] > summary { margin-bottom: 6px; }
   .cal-tasks { margin-top: 10px; }
   /* 할 일 접기 (11-02 찬진: 지저분하다 — 한 줄 요약, 누르면 펼침, 펼쳐도 한 줄짜리) */
   .tt-fold { margin: 2px 0 8px; }
@@ -156,6 +154,7 @@
   .tt-fold[open] > summary::before { transform: rotate(90deg); }
   .tt-fold[open] > summary { margin-bottom: 6px; }
   .tt-fold > summary small { color: var(--muted); font-weight: 400; }
+  .tt-fold.all-done > summary { border: 0; background: none; padding: 4px 2px; color: var(--muted); font-size: 13px; }
   .tf-over { font-size: 11px; font-weight: 700; color: var(--danger); background: var(--danger-soft); padding: 2px 8px; border-radius: 999px; }
   .tf-peek { flex: 1; min-width: 0; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
   .tt-fold[open] .tf-peek { display: none; }
@@ -361,9 +360,13 @@
   .fl-goal { font-size: 13px; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 10px; }
   .fl-goal small { color: var(--muted); }
   .yg { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; background: var(--paper-card); font-size: 13px; line-height: 1.6; }
+  .yg > summary { cursor: pointer; list-style: none; }
+  .yg > summary::-webkit-details-marker { display: none; }
+  .yg-top span { color: var(--muted); }
+  .yg-more { margin-top: 4px; }
   .yg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
   .yg-top b { font-size: 18px; }
-  .yg-bar { position: relative; height: 12px; border-radius: 999px; background: var(--line); margin: 8px 0; overflow: hidden; }
+  .yg-bar { position: relative; height: 12px; border-radius: 999px; background: var(--line); margin: 8px 0 2px; overflow: hidden; }
   .yg-bar i { position: absolute; top: 0; bottom: 0; }
   .yg-bar .yg-band { background: var(--sage-soft); }
   .yg-bar .yg-over { background: var(--danger-soft); }
@@ -930,6 +933,8 @@
   .meal-add button { border: 1.5px solid var(--line); background: var(--paper-card); color: var(--ink); border-radius: 999px; padding: 2px 11px; font: inherit; font-size: 12.5px; cursor: pointer; }
   .meal-add button:hover { border-color: var(--sage); }
   .exercise-input:disabled { opacity: 0.5; cursor: not-allowed; }
+  .exercise-presets.closed .ex-chip:not(.run-chip):not(.on) { display: none; }
+  .ex-more { border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 12.5px; padding: 6px 8px; cursor: pointer; }
   .exercise-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .ex-chip {
     padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
@@ -1843,16 +1848,16 @@ function coachCard() {
   const quests = (co.quests && co.quests.items) || [];
   const people = co.people || [];
   // 2026-11-14 찬진: '가 볼 만한 모임' 칸은 위 할 일과 겹쳐서 뺐다. 신청 링크는 할 일에 🔗 칩으로 단다(co.events 는 읽지 않는다).
-  const hasMore = (co.good && co.good.length) || (co.fix && co.fix.length) || quests.length || people.length;
+  const hasMore = co.try || co.mission || (co.good && co.good.length) || (co.fix && co.fix.length) || quests.length || people.length;
   const card = document.createElement("div");
   card.className = "dcard";
   card.innerHTML = `
     <div class="dlabel"><span>이번 주 방향</span><small style="font-weight:400;">${escapeHtml(co.week || "")}</small></div>
     <div class="g-head">${escapeHtml(co.headline)}</div>
-    ${co.try ? `<div class="g-try"><b>이번 주 실험</b>${escapeHtml(co.try)}</div>` : ""}
-    ${co.mission ? `<div class="g-try"><b>사람 미션</b>${escapeHtml(co.mission)}</div>` : ""}
     ${hasMore ? `<button type="button" class="g-more" id="gMore">더 보기 ▾</button>
     <div class="g-detail" id="gDetail" hidden>
+      ${co.try ? `<div class="g-try"><b>이번 주 실험</b>${escapeHtml(co.try)}</div>` : ""}
+      ${co.mission ? `<div class="g-try"><b>사람 미션</b>${escapeHtml(co.mission)}</div>` : ""}
       ${co.good && co.good.length ? `<ul>${li(co.good.map(x => "잘한 것 · " + x))}</ul>` : ""}
       ${co.fix && co.fix.length ? `<ul>${li(co.fix.map(x => "고칠 것 · " + x))}</ul>` : ""}
       ${people.length ? `<h4>사람 · 연애</h4><ul>${li(people)}</ul>` : ""}
@@ -1906,6 +1911,7 @@ async function renderDiary() {
     <div class="exercise-presets" id="exercisePresets">
       ${EXERCISE_CATALOG.map(c => `<button type="button" class="ex-chip" data-n="${c.name}">${c.name}</button>`).join("")}
       <button type="button" class="ex-chip run-chip" data-k="run">🏃 러닝</button>
+      <button type="button" class="ex-more" id="exMore"></button>
     </div>
     <div class="routine-editor" id="routineEditor" style="display:none;"></div>
     <div class="steps-row">
@@ -2157,6 +2163,10 @@ async function renderDiary() {
     addInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addExercise(); } });
     editorEl.appendChild(addRow);
   }
+  { const box = dCard.querySelector("#exercisePresets"), more = dCard.querySelector("#exMore");   // 12-27: 종목 버튼은 접어 두고, 고른 종목만 남긴다
+    let on = false; try { on = localStorage.getItem("ex_chips_open") === "1"; } catch {}
+    const paint = () => { box.classList.toggle("closed", !on); more.textContent = on ? "접기" : "종목 고르기"; };
+    more.addEventListener("click", () => { on = !on; try { localStorage.setItem("ex_chips_open", on ? "1" : "0"); } catch {} paint(); }); paint(); }
   const runChip = dCard.querySelector(".run-chip");
   runChip.addEventListener("click", () => {
     runKm = runKm == null ? 5 : null; // 켜면 5km부터 시작
@@ -2653,8 +2663,6 @@ function planWorkout() {
     const lg = last.legs ? dayDiff(today, last.legs) : null;
     if (rec !== "legs" && lifted.length >= 3 && (lg == null || lg >= 9)) lines.push(`다리 날이 ${lg == null ? "아직 한 번도 없어요" : lg + "일째 비었어요"} — 하체는 빠지기 쉬우니 다음엔 꼭.`);
   }
-  const recent = [...days].filter(d => dayDiff(today, d) <= 13).length;
-  lines.push(`최근 2주에 ${recent}일 운동했어요.`);
   return { ss, last, doneToday, prev, rec: boostRec ? "boost" : rec, days: dayList, cw, streak, lines };
 }
 /* 종목별 마지막으로 든 무게 — 다음 운동은 최소 이 무게로 시작한다 (11-04 찬진: "점진적 과부하로 무게 늘리는 건 내가 알아서") */
@@ -2720,15 +2728,13 @@ function workoutSuggestView(plan, sel, open, skip) {
   const chosen = items.filter(i => !skip.has(i.name));
   const total = chosen.reduce((a, i) => { const sp = splitReps(i.reps); return a + (sp ? sp.s : 0); }, 0);
   const head = plan.doneToday ? `오늘 ${DAY_LABEL[plan.doneToday.key]} 완료 ✅ · 다음은 ${DAY_LABEL[plan.rec]}` : `${DAY_LABEL[plan.rec]} 차례`;
-  const cwHtml = cw ? `<div class="wk-coach">🎯 <b>이번 주 코칭 반영</b>${cw.focus ? " — " + escapeHtml(cw.focus) : ""}${(cw.notes || []).map(t => "<br>· " + escapeHtml(t)).join("")}</div>` : "";
   const html = `<details class="wk-sg"${open ? " open" : ""}><summary>💪 <b>오늘 운동 제안</b> <small>${head}</small></summary>
-    ${cwHtml}<div class="wk-why">${plan.lines.join("<br>")}</div>
+    ${plan.lines.length ? `<div class="wk-why">${plan.lines.join("<br>")}</div>` : ""}
     <div class="wk-days">${plan.days.map(k => `<button type="button" data-k="${k}" class="${k === sel ? "on" : ""}">${DAY_LABEL[k]}${k === plan.rec ? " ★" : ""}${plan.last[k] ? ` <small>${agoText(dayDiff(today, plan.last[k]))}</small>` : ""}</button>`).join("")}</div>
-    ${items.filter(i => !isAlt(i)).map((i, n) => `<div class="wk-row${skip.has(i.name) ? " off" : ""}" data-n="${escapeHtml(i.name)}" title="누르면 오늘 운동에서 빼거나 다시 넣어요"><b><span class="wk-ck">✓</span><span class="wk-no">${skip.has(i.name) ? "" : chosen.indexOf(i) + 1}</span>${escapeHtml(i.name)}${i.coach ? ' <span class="wk-coachtag">코칭</span>' : ""}</b><span class="wk-w${i.up ? " up" : ""}">${i.w}kg · ${escapeHtml(i.reps)}</span><small>${i.prev ? escapeHtml(i.prev) + " — " : ""}${escapeHtml(i.tip)}</small>${fat.why[i.name] ? `<small class="wk-warn">⚠ ${escapeHtml(fat.why[i.name])}</small>` : ""}${EX_ORDER[i.name] ? `<small class="wk-why">순서 · ${escapeHtml(EX_ORDER[i.name][1])}${n === 0 ? " · 첫 운동이라 워밍업 먼저" : ""}</small>` : ""}</div>`).join("")}
+    ${items.filter(i => !isAlt(i)).map((i, n) => `<div class="wk-row${skip.has(i.name) ? " off" : ""}" data-n="${escapeHtml(i.name)}" title="${escapeHtml([i.tip, EX_ORDER[i.name] ? EX_ORDER[i.name][1] : "", "누르면 빼거나 다시 넣어요"].filter(Boolean).join(" / "))}"><b><span class="wk-ck">✓</span><span class="wk-no">${skip.has(i.name) ? "" : chosen.indexOf(i) + 1}</span>${escapeHtml(i.name)}${i.coach ? ' <span class="wk-coachtag">코칭</span>' : ""}</b><span class="wk-w${i.up ? " up" : ""}">${i.w}kg · ${escapeHtml(i.reps)}</span><small>${escapeHtml(i.prev || i.tip)}</small>${fat.why[i.name] ? `<small class="wk-warn">⚠ ${escapeHtml(fat.why[i.name])}</small>` : ""}</div>`).join("")}
     ${items.some(isAlt) ? `<div class="wk-alts"><small>다른 운동 하고 싶으면</small>${items.filter(isAlt).map(i => `<button type="button" class="wk-alt" data-n="${escapeHtml(i.name)}">+ ${escapeHtml(i.name)}</button>`).join("")}</div>` : ""}
-    <div class="wk-foot" style="margin:6px 0 0">하기 싫은 운동은 눌러서 빼세요</div>
     <button type="button" class="wk-fill"${chosen.length ? "" : " disabled"}>${chosen.length ? `고른 ${chosen.length}개로 일기에 채우기` : "운동을 하나 이상 골라 주세요"}</button>
-    <div class="wk-foot">총 ${total}세트${total > 18 ? " ⚠ 18세트가 넘어요 — 뒤쪽 보조 운동은 빼도 돼요" : ""} · 마지막 세트는 1~2회 남기고 끝내기 · 끝나면 단백질 20g 이상</div></details>`;
+    <div class="wk-foot">총 ${total}세트${total > 18 ? ", 많으면 뒤쪽 운동은 눌러서 빼세요" : ", 하기 싫은 운동은 눌러서 빼세요"}</div></details>`;
   return { html, items: chosen, rest, fatNames: fat.names };
 }
 
@@ -2845,13 +2851,8 @@ function mealsEditor(dCard) {
    한 영역이 무너지면 전체가 불합격이라는 '인생 과락' 감각(찬진 글)에서 따옴. 체크·점수 입력은 없다. ---------- */
 function balanceEl() {
   const wk = twoWeekDates().slice(0, 7), today = todayStr();
-  const elapsed = wk.filter(d => d <= today).length, left = 7 - elapsed;
+  const elapsed = wk.filter(d => d <= today).length;
   const rows = [];
-  const { week } = exerciseCounts();
-  const can = week + left + (isExerciseDay(today) ? 0 : 1);
-  rows.push(week >= 3 ? ["ok", `운동 ${week}일 — 이번 주 목표(3일) 달성`]
-    : can >= 3 ? ["mid", `운동 ${week}일 — 3일까지 ${3 - week}일 더 (남은 날 ${left}일)`]
-    : ["bad", `운동 ${week}일 — 이번 주는 3일이 어려워요`]);
   if (Object.keys(calMap || {}).length) {
     const wrote = wk.filter(d => d <= today && calMap[d] && String(calMap[d].content || "").trim()).length;
     rows.push(wrote * 2 >= elapsed ? ["ok", `일기 ${wrote}/${elapsed}일`]
@@ -2871,7 +2872,7 @@ function balanceEl() {
   const bad = rows.filter(r => r[0] === "bad").map(r => r[1].split(" ")[0]);
   const el = document.createElement("div");
   el.className = "bal";
-  el.innerHTML = `<div class="bal-h">이번 주 균형 · 입력 없이 기록으로 계산</div>` +
+  el.innerHTML = `<div class="bal-h">이번 주 균형</div>` +
     rows.map(r => `<div class="bal-r ${r[0]}"><i></i><span>${escapeHtml(r[1])}</span></div>`).join("") +
     (bad.length ? `<div class="bal-todo">한 영역이 무너지면 전체가 흔들려요 — 이번 주 챙길 것: ${bad.join(" · ")}</div>` : "");
   return el;
@@ -3710,7 +3711,8 @@ function renderCalendarView() {
     });
     detail.appendChild(jump);
   }
-  list.appendChild(lifeCard());
+  const lifeEl = lifeCard(); list.appendChild(lifeEl);
+  try { const bal = balanceEl(), sum = lifeEl.querySelector("summary"); if (bal.querySelector(".bal-r") && sum) sum.after(bal); } catch (e) {}
   try { list.appendChild(gcalBarEl()); } catch (e) {}
 }
 
@@ -3725,7 +3727,11 @@ function taskFold(items, key) {
   try { fold.open = localStorage.getItem("fold_" + key) === "1"; } catch {}
   fold.addEventListener("toggle", () => { try { localStorage.setItem("fold_" + key, fold.open ? "1" : "0"); } catch {} });
   const peek = open.slice(0, 2).map(x => escapeHtml(BATCH_DISPLAY_NAMES[x.t.title] || x.t.title)).join(" · ");
-  fold.innerHTML = `<summary>${open.length ? `<b>할 일 ${open.length}개</b>` : "<b>다 끝냈어요 🎉</b>"}${over ? `<span class="tf-over">지난 것 ${over}</span>` : ""}${done.length ? `<small>· 끝냄 ${done.length}</small>` : ""}${peek ? `<span class="tf-peek">${peek}${open.length > 2 ? " …" : ""}</span>` : ""}</summary>`;
+  if (!open.length && done.length) {   // 12-27: 다 끝낸 날은 상자 없이 한 줄, 누르면 끝낸 일이 바로 보인다
+    fold.classList.add("all-done"); fold.innerHTML = `<summary>할 일 다 끝냈어요 (${done.length})</summary>`;
+    done.forEach(x => fold.appendChild(x.el)); return fold;
+  }
+  fold.innerHTML = `<summary><b>할 일 ${open.length}개</b>${over ? `<span class="tf-over">지난 것 ${over}</span>` : ""}${done.length ? `<small>· 끝냄 ${done.length}</small>` : ""}${peek ? `<span class="tf-peek">${peek}${open.length > 2 ? " …" : ""}</span>` : ""}</summary>`;
   open.forEach(x => fold.appendChild(x.el));
   if (done.length) { const d = document.createElement("details"); d.className = "tf-done"; d.innerHTML = `<summary>끝낸 일 ${done.length}</summary>`; done.forEach(x => d.appendChild(x.el)); fold.appendChild(d); }
   return fold;
@@ -3747,11 +3753,11 @@ function yearGoalEl() {
   const max = Math.max((m.hi || g.amount) * 1.08, sum);
   const pos = v => (v / max * 100).toFixed(2) + "%";
   const over = m.hi && sum > m.hi;
-  const el = document.createElement("div"); el.className = "yg";
-  el.innerHTML = `<div class="yg-top"><b>${gy}년 매출 목표 ${eok(g.amount)} 원</b><span>한 달 평균 ${eok(m.month || g.amount / 12)} 원</span></div>
-    <div class="yg-bar">${m.lo && m.hi ? `<i class="yg-band" style="left:${pos(m.lo)};width:${pos(m.hi - m.lo)}"></i><i class="yg-over" style="left:${pos(m.hi)};right:0"></i>` : ""}<i class="yg-fill" style="left:0;width:${pos(sum)}"></i><i class="yg-aim" style="left:${pos(g.amount)}"></i></div>
-    <div>${started ? `지금까지 <b>${eok(sum)} 원</b> (${Math.round(sum / g.amount * 100)}%), 이번 달 <b>${eok(month)} 원</b>` : `${gy}년 1월 1일부터 매출이 채워져요`}</div>
-    ${m.lo && m.hi ? `<div class="yg-range${over ? " over" : ""}"><em></em>${escapeHtml(m.range_name || "지킬 범위")} <b>${eok(m.lo)} ~ ${eok(m.hi)} 원</b><span>(월 ${eok(m.lo / 12)} ~ ${eok(m.hi / 12)})</span>${over ? "<b>상한을 넘었어요</b>" : m.range_note ? `<span>${escapeHtml(m.range_note)}</span>` : ""}</div>` : ""}`;
+  const el = document.createElement("details"); el.className = "yg";   // 12-27: 제목과 막대만 보이고 범위 설명은 눌러서
+  el.innerHTML = `<summary><div class="yg-top"><b>${gy}년 매출 목표 ${eok(g.amount)} 원</b><span>${started ? `지금까지 ${eok(sum)} 원 (${Math.round(sum / g.amount * 100)}%)` : `한 달 ${eok(m.month || g.amount / 12)} 원`}</span></div>
+    <div class="yg-bar">${m.lo && m.hi ? `<i class="yg-band" style="left:${pos(m.lo)};width:${pos(m.hi - m.lo)}"></i><i class="yg-over" style="left:${pos(m.hi)};right:0"></i>` : ""}<i class="yg-fill" style="left:0;width:${pos(sum)}"></i><i class="yg-aim" style="left:${pos(g.amount)}"></i></div>${over ? `<div class="yg-range over"><b>${escapeHtml(m.range_name || "지킬 범위")} 상한을 넘었어요</b></div>` : ""}</summary>
+    <div class="yg-more">${started ? `이번 달 <b>${eok(month)} 원</b>, 한 달 목표 ${eok(m.month || g.amount / 12)} 원` : `${gy}년 1월 1일부터 매출이 채워져요`}</div>
+    ${m.lo && m.hi ? `<div class="yg-range${over ? " over" : ""}"><em></em>${escapeHtml(m.range_name || "지킬 범위")} <b>${eok(m.lo)} ~ ${eok(m.hi)} 원</b><span>(월 ${eok(m.lo / 12)} ~ ${eok(m.hi / 12)})</span>${m.range_note ? `<span>${escapeHtml(m.range_note)}</span>` : ""}</div>` : ""}`;
   return el;
 }
 
@@ -3798,18 +3804,20 @@ function todayTasksEl() {
     return { t, el: taskRow(t, rep_ ? !!repeatLog.find(r => r.task_id === t.id && r.done_on === today) : undefined, today) }; }), "today"));
   if (!dTasks.length && !evs.length) box.insertAdjacentHTML("beforeend", `<div class="tt-empty">오늘 할 일은 없어요</div>`);
   const inbox = tasks.filter(t => !t.done_at && !t.due && !(t.repeat_days && t.repeat_days.length));
-  const memo = document.createElement("details"); memo.className = "tt-memo";
-  try { memo.open = localStorage.getItem("tt_memo_open") === "1"; } catch {}
-  memo.addEventListener("toggle", () => { try { localStorage.setItem("tt_memo_open", memo.open ? "1" : "0"); } catch {} });
-  memo.innerHTML = `<summary>메모함 ${inbox.length}</summary>`;
+  /* 12-27 찬진 "나 깔끔한거 좋아하는거 알아?": 메모함은 버튼 하나로, '이번 주 균형'은 운동 횟수와 겹쳐서 달력 탭 생활 기록 안으로 옮김 */
+  const memo = document.createElement("div"); memo.className = "tt-memo";
+  try { memo.hidden = localStorage.getItem("tt_memo_open") !== "1"; } catch { memo.hidden = true; }
   memo.appendChild(add(true));
   inbox.forEach(t => memo.appendChild(taskRow(t)));
-  box.appendChild(memo);
   const stats = document.createElement("div"); stats.className = "cal-stats-row";
   try { stats.appendChild(exerciseStatsEl()); } catch (e) {}
   try { stats.appendChild(lottoStatsEl()); } catch (e) {}
-  box.appendChild(stats);
-  try { box.appendChild(balanceEl()); } catch (e) {}
+  const mb = document.createElement("button"); mb.type = "button"; mb.className = "ex-stats lotto-pick";
+  mb.innerHTML = `<span class="ex-icon">📝</span><span>메모${inbox.length ? ` ${inbox.length}` : ""}</span>`;
+  mb.setAttribute("aria-expanded", String(!memo.hidden));
+  mb.addEventListener("click", () => { memo.hidden = !memo.hidden; mb.setAttribute("aria-expanded", String(!memo.hidden)); try { localStorage.setItem("tt_memo_open", memo.hidden ? "0" : "1"); } catch {} });
+  stats.appendChild(mb);
+  box.appendChild(stats); box.appendChild(memo);
   return box;
 }
 function paintTodayTasks() { const old = $("todayTasks"); if (old) old.replaceWith(todayTasksEl()); }
