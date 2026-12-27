@@ -9692,8 +9692,10 @@
     },
     "shorts": {
      "who": "session",
-     "status": "todo",
-     "due": "2027-01-07T21:00:00+09:00",
+     "status": "scheduled",
+     "url": "https://youtu.be/q_eQPOfjSlI",
+     "publishAt": "2027-01-07T21:00:00+09:00",
+     "due": "2027-01-07T19:00:00+09:00",
      "ready": false
     }
    }
