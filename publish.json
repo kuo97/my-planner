@@ -9682,8 +9682,10 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "todo",
-     "due": "2027-01-09T17:00:00+09:00",
+     "status": "scheduled",
+     "url": "https://youtu.be/_XnQ6Syu9NM",
+     "publishAt": "2027-01-09T17:00:00+09:00",
+     "due": "2027-01-09T19:00:00+09:00",
      "ready": false
     },
     "instagram": {
