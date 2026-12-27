@@ -387,6 +387,14 @@
   .earn > i { flex: 0 0 20px; height: 20px; border: 2px solid var(--coral); border-radius: 50%; }
   .earn > span { min-width: 0; line-height: 1.45; }
   .earn small { display: block; color: var(--muted); font-size: 12.5px; }
+  .earn em { display: block; font-style: normal; font-size: 12px; color: var(--coral); font-weight: 700; }
+  .earn-copy { display: block; margin: 0 0 12px 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-card); font-family: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+  .biz-n { font-weight: 700; font-size: 14.5px; margin-top: 14px; }
+  .biz-n small { margin-left: 8px; font-weight: 400; color: var(--muted); }
+  .biz dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 4px 0 0; }
+  .biz dt { color: var(--muted); white-space: nowrap; min-width: 50px; }
+  .biz dd { margin: 0; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .biz-at { margin-top: 14px; color: var(--muted); font-size: 12px; }
   .earn.done { border: 0; background: none; padding: 4px 2px; color: var(--muted); font-size: 13px; }
   .earn:disabled { opacity: .6; }
   .fl-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
@@ -1920,7 +1928,7 @@ async function renderDiary() {
   /* 매출 목표는 날씨 아래(12-27 찬진: "돈 관련은 들어가자 마자 보이게 하지말고 좀 아래쪽에"). 이번 주 방향은 루틴표로 옮김 */
   if (isToday) {
     const slot = document.createElement("div"); list.appendChild(slot);
-    const paintGoal = () => { try { const el = yearGoalEl(); if (el) slot.replaceChildren(el); } catch (e) { console.warn("매출 목표", e); } };
+    const paintGoal = () => { try { slot.replaceChildren(...[yearGoalEl(), bizEl()].filter(Boolean)); } catch (e) { console.warn("매출 목표", e); } };
     if (lifeLoaded) paintGoal(); else loadLifeLog().then(paintGoal).catch(() => {});
   }
   const draft = diaryDrafts()[editDate];
@@ -3782,17 +3790,17 @@ function yearGoalEl() {
 }
 
 /* ---------- 오늘 한 걸음 (2026-12-27) ----------
-   삶의 목표를 매일 하는 일 하나로. 목록은 월요일 코칭이 coach 표 body.earn = {from, steps:[{t, why}], unit:{y, avg, n}} 로 쓴다.
+   삶의 목표를 매일 하는 일 하나로. 목록은 월요일 코칭이 coach 표 body.earn = {from, steps:[{t, why, biz, on, msg}], unit:{y, avg, n}} 로 쓴다(on = 그날부터 보임, msg = 복사해서 보낼 문구).
    앞에서부터 안 한 것 하나만 보이고, 누르면 끝난 것으로 life_log(kind season, label EARN_LABEL, meta {t})에 남는다. 다음 걸음은 다음 날 나온다.
    밀려도 쌓이거나 빨갛게 되지 않는다. 채점이나 입력 칸은 만들지 않는다. */
 function earnStepEl() {
   const e = growthCoach && growthCoach.earn, today = todayStr();
   if (!e || !Array.isArray(e.steps) || !lifeLog || (e.from && e.from > today)) return null;
   const log = lifeLog.filter(r => r.kind === "season" && r.label === EARN_LABEL && r.meta && (!e.from || r.on_date >= e.from || e.steps.some(s => s.t === r.meta.t)));
-  const now = log.find(r => r.on_date === today), step = now ? null : e.steps.find(s => s && s.t && !log.some(r => r.meta.t === s.t));
+  const now = log.find(r => r.on_date === today), step = now ? null : e.steps.find(s => s && s.t && (!s.on || s.on <= today) && !log.some(r => r.meta.t === s.t));
   if (!now && !step) return null;
-  const b = document.createElement("button"); b.type = "button"; b.className = "earn" + (now ? " done" : "");
-  b.innerHTML = now ? `<span>오늘 한 걸음 끝: ${escapeHtml(now.meta.t)}</span>` : `<i></i><span><b>${escapeHtml(step.t)}</b>${step.why ? `<small>${escapeHtml(step.why)}</small>` : ""}</span>`;
+  const box = document.createElement("div"), b = document.createElement("button"); b.type = "button"; b.className = "earn" + (now ? " done" : "");
+  b.innerHTML = now ? `<span>오늘 한 걸음 끝: ${escapeHtml(now.meta.t)}</span>` : `<i></i><span>${step.biz ? `<em>${escapeHtml(step.biz)}</em>` : ""}<b>${escapeHtml(step.t)}</b>${step.why ? `<small>${escapeHtml(step.why)}</small>` : ""}</span>`;
   b.title = now ? "누르면 되돌려요" : "했으면 눌러요. 다음 걸음은 내일 나와요";
   b.addEventListener("click", async () => {
     b.disabled = true;
@@ -3801,7 +3809,29 @@ function earnStepEl() {
     if (error) { b.disabled = false; toast("기록 실패: " + error.message); return; }
     await loadLifeLog(); paintTodayTasks(); toast(now ? "되돌렸어요" : "한 걸음 했어요. 다음 걸음은 내일 나와요");
   });
-  return b;
+  box.appendChild(b);
+  if (step && step.msg) {   // 보낼 문구가 있는 걸음은 눌러서 바로 복사
+    const c = document.createElement("button"); c.type = "button"; c.className = "earn-copy"; c.textContent = "보낼 문구 복사";
+    c.addEventListener("click", async () => { try { await navigator.clipboard.writeText(step.msg); toast("문구를 복사했어요"); } catch (x) { toast("복사가 안 됐어요. 한 번 더 눌러 주세요"); } });
+    box.appendChild(c);
+  }
+  return box;
+}
+
+/* 내 사업 (2026-12-27): 사업마다 지금 숫자, 돈 들어오는 길, 다음에 정할 날. 접힌 때는 가장 가까운 날 하나만.
+   내용은 coach 표 body.biz = [{n, on, now, at, money, next, d}] 뿐이고 여기에는 적지 않는다(공개 저장소). 매일 루틴이 새로 쓴다. */
+function bizEl() {
+  const list = ((growthCoach && growthCoach.biz) || []).filter(x => x && x.n);
+  if (!list.length) return null;
+  const today = todayStr(), day = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
+  const near = list.filter(x => x.d && x.d >= today).sort((a, b) => a.d.localeCompare(b.d))[0];
+  const at = list.map(x => x.at || "").sort()[0], row = (k, v) => v ? `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>` : "";
+  const el = document.createElement("details"); el.className = "yg biz";
+  el.innerHTML = `<summary><div class="yg-top"><b>내 사업 ${list.length}개</b><span>${near ? `${day(near.d)} ${escapeHtml(near.n)} 정하는 날` : ""}</span></div></summary>
+    ${list.map(x => `<div class="biz-n">${escapeHtml(x.n)}<small>${x.on ? "버는 중" : "아직 0원"}</small></div>
+      <dl>${row("지금", x.now)}${row("버는 법", x.money)}${row(x.d ? day(x.d) : "다음", x.next)}</dl>`).join("")}
+    ${at ? `<div class="biz-at">${at === today ? "오늘" : day(at)} 읽은 숫자</div>` : ""}`;
+  return el;
 }
 
 function todayTasksEl() {
