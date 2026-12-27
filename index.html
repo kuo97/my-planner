@@ -369,14 +369,26 @@
   .yg-top b { font-size: 18px; }
   .yg-bar { position: relative; height: 12px; border-radius: 999px; background: var(--line); margin: 8px 0 2px; overflow: hidden; }
   .yg-bar i { position: absolute; top: 0; bottom: 0; }
-  .yg-bar .yg-band { background: var(--sage-soft); }
-  .yg-bar .yg-over { background: var(--danger-soft); }
   .yg-bar .yg-fill { background: var(--coral); }
   .yg-bar .yg-aim { width: 3px; margin-left: -1.5px; background: var(--ink); }
-  .yg-range { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+  .yg-range { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; margin-top: 10px; }
   .yg-range em { width: 10px; height: 10px; border-radius: 3px; background: var(--sage-soft); border: 1px solid var(--sage); }
   .yg-range span { color: var(--muted); }
-  .yg-range.over { color: var(--danger); }
+  .yg-life { font-size: 14.5px; font-weight: 600; line-height: 1.5; margin-bottom: 6px; }
+  .yg-quote { color: var(--muted); margin: 8px 0 10px; }
+  .yg-h { font-weight: 700; margin-top: 10px; }
+  .yg-src { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 14px; margin: 4px 0 6px; }
+  .yg-src > * { white-space: nowrap; }
+  .yg-src > :nth-child(3n+1) { white-space: normal; }
+  .yg-src > :nth-child(3n+2), .yg-src > :nth-child(3n) { text-align: right; }
+  .yg-src small { color: var(--muted); }
+  /* 오늘 한 걸음: 하루에 하나만 보인다 */
+  .earn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin: 2px 0 8px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper-card); font-family: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .earn > i { flex: 0 0 20px; height: 20px; border: 2px solid var(--coral); border-radius: 50%; }
+  .earn > span { min-width: 0; line-height: 1.45; }
+  .earn small { display: block; color: var(--muted); font-size: 12.5px; }
+  .earn.done { border: 0; background: none; padding: 4px 2px; color: var(--muted); font-size: 13px; }
+  .earn:disabled { opacity: .6; }
   .fl-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .fl-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
   .fl-net.plus { color: var(--sage); font-weight: 600; }
@@ -1832,7 +1844,7 @@ async function deleteCity(city) {
   await loadDiary(); renderDiary();
 }
 
-/* ---------- 이번 주 방향 ---------- (12-27: 화면은 루틴표 현황 탭으로 옮김. 여기서는 운동 제안이 쓰는 workout 만 읽는다)
+/* ---------- 이번 주 방향 ---------- (12-27: 화면은 루틴표 현황 탭으로 옮김. 여기서는 운동 제안이 쓰는 workout 과 오늘 한 걸음이 쓰는 earn 만 읽는다)
    입력은 일기 하나. 코칭은 Claude 가 growth.json 으로 이 저장소에 push 한다(발행 탭의 publish.json 과 같은 방식).
    사람·연애처럼 공개하면 안 되는 코칭은 Supabase coach 표(로그인해야 읽힘, SETUP.md 1-7)에 쓰고 여기서 덮어 합친다. */
 let growthCoach = null;
@@ -3734,29 +3746,62 @@ function taskFold(items, key) {
   if (done.length) { const d = document.createElement("details"); d.className = "tf-done"; d.innerHTML = `<summary>끝낸 일 ${done.length}</summary>`; done.forEach(x => d.appendChild(x.el)); fold.appendChild(d); }
   return fold;
 }
-/* 연 매출 목표 카드(일기 탭 맨 위). 저장소가 공개라 금액은 코드에 적지 않고 life_log 에서 읽는다:
+/* 목표 카드(일기 탭 날씨 아래) = 삶의 목표 한 줄 + 그해 매출 목표 막대. 저장소가 공개라 문장도 금액도 코드에 적지 않고 life_log 에서 읽는다:
    kind 'season', label '매출 목표', on_date = 그해 1월 1일, amount = 목표, meta {month, lo, hi, range_name, range_note}.
-   실적 = 그해 kind 'income' 합계. 지난 해 목표는 안 보인다. */
-const GOAL_LABEL = "매출 목표";
+   kind 'season', label '삶의 목표', meta {line, quote, buy, base:{y, avg, n, src:[{n, p, a, avg}]}}  (12-27).
+   실적 = 그해 kind 'income' 합계. 지난 해 목표는 안 보인다. lo~hi 범위는 참고라 펼쳐야 보이고, 넘어도 경고하지 않는다(12-27). */
+const GOAL_LABEL = "매출 목표", LIFE_LABEL = "삶의 목표", EARN_LABEL = "한 걸음";
 const eok = v => { const t = Math.round(v / 10000), e = Math.floor(t / 10000), r = t % 10000; return e ? `${e}억${r ? ` ${r.toLocaleString()}만` : ""}` : `${r.toLocaleString()}만`; };
 function yearGoalEl() {
   const today = todayStr(), year = today.slice(0, 4);
   const g = (lifeLog || []).filter(r => r.kind === "season" && r.label === GOAL_LABEL && r.on_date.slice(0, 4) >= year)
     .sort((a, b) => a.on_date.localeCompare(b.on_date))[0];
-  if (!g) return null;
-  const m = g.meta || {}, gy = g.on_date.slice(0, 4), started = gy === year;
-  const rows = lifeLog.filter(r => r.kind === "income" && r.on_date.startsWith(gy));
-  const total = list => list.reduce((a, r) => a + (r.amount || 0), 0);
-  const sum = total(rows), month = total(rows.filter(r => r.on_date.startsWith(today.slice(0, 7))));
-  const max = Math.max((m.hi || g.amount) * 1.08, sum);
-  const pos = v => (v / max * 100).toFixed(2) + "%";
-  const over = m.hi && sum > m.hi;
-  const el = document.createElement("details"); el.className = "yg";   // 12-27: 제목과 막대만 보이고 범위 설명은 눌러서
-  el.innerHTML = `<summary><div class="yg-top"><b>${gy}년 매출 목표 ${eok(g.amount)} 원</b><span>${started ? `지금까지 ${eok(sum)} 원 (${Math.round(sum / g.amount * 100)}%)` : `한 달 ${eok(m.month || g.amount / 12)} 원`}</span></div>
-    <div class="yg-bar">${m.lo && m.hi ? `<i class="yg-band" style="left:${pos(m.lo)};width:${pos(m.hi - m.lo)}"></i><i class="yg-over" style="left:${pos(m.hi)};right:0"></i>` : ""}<i class="yg-fill" style="left:0;width:${pos(sum)}"></i><i class="yg-aim" style="left:${pos(g.amount)}"></i></div>${over ? `<div class="yg-range over"><b>${escapeHtml(m.range_name || "지킬 범위")} 상한을 넘었어요</b></div>` : ""}</summary>
-    <div class="yg-more">${started ? `이번 달 <b>${eok(month)} 원</b>, 한 달 목표 ${eok(m.month || g.amount / 12)} 원` : `${gy}년 1월 1일부터 매출이 채워져요`}</div>
-    ${m.lo && m.hi ? `<div class="yg-range${over ? " over" : ""}"><em></em>${escapeHtml(m.range_name || "지킬 범위")} <b>${eok(m.lo)} ~ ${eok(m.hi)} 원</b><span>(월 ${eok(m.lo / 12)} ~ ${eok(m.hi / 12)})</span>${m.range_note ? `<span>${escapeHtml(m.range_note)}</span>` : ""}</div>` : ""}`;
+  const life = ((lifeLog || []).find(r => r.kind === "season" && r.label === LIFE_LABEL) || {}).meta;
+  if (!g && !life) return null;
+  const el = document.createElement("details"); el.className = "yg";   // 12-27: 접힌 때는 문장, 제목, 막대만. 나머지는 눌러서
+  let head = "", more = "", range = "";
+  if (g) {
+    const m = g.meta || {}, gy = g.on_date.slice(0, 4), started = gy === year;
+    const rows = lifeLog.filter(r => r.kind === "income" && r.on_date.startsWith(gy));
+    const total = list => list.reduce((a, r) => a + (r.amount || 0), 0);
+    const sum = total(rows), month = total(rows.filter(r => r.on_date.startsWith(today.slice(0, 7))));
+    const max = Math.max(g.amount * 1.08, sum), pos = v => (v / max * 100).toFixed(2) + "%", name = escapeHtml(m.range_name || "참고 범위");
+    head = `<div class="yg-top"><b>${gy}년 매출 목표 ${eok(g.amount)} 원</b><span>${started ? `지금까지 ${eok(sum)} 원 (${Math.round(sum / g.amount * 100)}%)` : `한 달 ${eok(m.month || g.amount / 12)} 원`}</span></div>
+      <div class="yg-bar"><i class="yg-fill" style="left:0;width:${pos(sum)}"></i><i class="yg-aim" style="left:${pos(g.amount)}"></i></div>`;
+    more = `<div class="yg-more">${started ? `이번 달 <b>${eok(month)} 원</b>, 한 달 목표 ${eok(m.month || g.amount / 12)} 원` : `${gy}년 1월 1일부터 매출이 채워져요`}</div>`;
+    if (m.lo && m.hi) range = `<div class="yg-range"><span>${name} ${eok(m.lo)} ~ ${eok(m.hi)} 원${m.range_note ? `, ${escapeHtml(m.range_note)}` : ""}. ${sum > m.hi ? "범위를 넘었어요. 더 번 것이니 줄이지 않아요" : "받으면 좋은 정도로만 봐요"}</span></div>`;
+  }
+  const b = life && life.base, u = growthCoach && growthCoach.earn && growthCoach.earn.unit;
+  const src = b && b.src ? `<div class="yg-h">${b.y}년에 어디서 벌었나 <small>한 분당 ${eok(b.avg)} 원, ${b.n}명</small></div>
+    <div class="yg-src">${b.src.map(x => `<span>${escapeHtml(x.n)}</span><small>${x.p}명 ${eok(x.a)}</small><b>한 분당 ${eok(x.avg)}</b>`).join("")}</div>
+    ${u && u.n && u.y > b.y ? `<div>${u.y}년은 지금까지 한 분당 <b>${eok(u.avg)} 원</b>, ${u.n}명</div>` : ""}` : "";
+  el.innerHTML = `<summary>${life && life.line ? `<div class="yg-life">${escapeHtml(life.line)}</div>` : ""}${head}</summary>
+    ${life && life.quote ? `<div class="yg-quote">"${escapeHtml(life.quote)}"</div>` : ""}${more}${src}
+    ${life && life.buy ? `<div class="yg-h">돈 쓸 때</div><div>${escapeHtml(life.buy)}</div>` : ""}${range}`;
   return el;
+}
+
+/* ---------- 오늘 한 걸음 (2026-12-27) ----------
+   삶의 목표를 매일 하는 일 하나로. 목록은 월요일 코칭이 coach 표 body.earn = {from, steps:[{t, why}], unit:{y, avg, n}} 로 쓴다.
+   앞에서부터 안 한 것 하나만 보이고, 누르면 끝난 것으로 life_log(kind season, label EARN_LABEL, meta {t})에 남는다. 다음 걸음은 다음 날 나온다.
+   밀려도 쌓이거나 빨갛게 되지 않는다. 채점이나 입력 칸은 만들지 않는다. */
+function earnStepEl() {
+  const e = growthCoach && growthCoach.earn, today = todayStr();
+  if (!e || !Array.isArray(e.steps) || !lifeLog || (e.from && e.from > today)) return null;
+  const log = lifeLog.filter(r => r.kind === "season" && r.label === EARN_LABEL && r.meta && (!e.from || r.on_date >= e.from || e.steps.some(s => s.t === r.meta.t)));
+  const now = log.find(r => r.on_date === today), step = now ? null : e.steps.find(s => s && s.t && !log.some(r => r.meta.t === s.t));
+  if (!now && !step) return null;
+  const b = document.createElement("button"); b.type = "button"; b.className = "earn" + (now ? " done" : "");
+  b.innerHTML = now ? `<span>오늘 한 걸음 끝: ${escapeHtml(now.meta.t)}</span>` : `<i></i><span><b>${escapeHtml(step.t)}</b>${step.why ? `<small>${escapeHtml(step.why)}</small>` : ""}</span>`;
+  b.title = now ? "누르면 되돌려요" : "했으면 눌러요. 다음 걸음은 내일 나와요";
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    const { error } = now ? await sb.from("life_log").delete().eq("id", now.id)
+      : await sb.from("life_log").insert({ on_date: today, kind: "season", label: EARN_LABEL, meta: { t: step.t } });
+    if (error) { b.disabled = false; toast("기록 실패: " + error.message); return; }
+    await loadLifeLog(); paintTodayTasks(); toast(now ? "되돌렸어요" : "한 걸음 했어요. 다음 걸음은 내일 나와요");
+  });
+  return b;
 }
 
 function todayTasksEl() {
@@ -3801,6 +3846,7 @@ function todayTasksEl() {
   if (dTasks.length) box.appendChild(taskFold(dTasks.map(t => { const rep_ = t.repeat_days && t.repeat_days.length;
     return { t, el: taskRow(t, rep_ ? !!repeatLog.find(r => r.task_id === t.id && r.done_on === today) : undefined, today) }; }), "today"));
   if (!dTasks.length && !evs.length) box.insertAdjacentHTML("beforeend", `<div class="tt-empty">오늘 할 일은 없어요</div>`);
+  try { const st = earnStepEl(); if (st) box.appendChild(st); else if (!lifeLoaded) loadLifeLog().then(paintTodayTasks).catch(() => {}); } catch (e) { console.warn("오늘 한 걸음", e); }
   const inbox = tasks.filter(t => !t.done_at && !t.due && !(t.repeat_days && t.repeat_days.length));
   /* 12-27 찬진 "나 깔끔한거 좋아하는거 알아?": 메모함은 버튼 하나로, '이번 주 균형'은 운동 횟수와 겹쳐서 달력 탭 생활 기록 안으로 옮김 */
   const memo = document.createElement("div"); memo.className = "tt-memo";
