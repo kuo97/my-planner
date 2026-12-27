@@ -2757,11 +2757,11 @@ function lottoStatsEl() {
   } catch {}
   const el = document.createElement("button");
   el.type = "button";
-  el.className = "ex-stats lotto-pick";
+  el.className = "ex-stats lotto-pick"; el.title = "로또 번호 뽑기";
   const paint = nums => {
     el.innerHTML = `<span class="ex-icon">🎱</span>` + (nums
       ? nums.map(n => `<b>${n}</b>`).join("") + `<span class="lotto-again">다시</span>`
-      : `<span>로또 번호 뽑기</span>`);
+      : `<span>로또</span>`);
   };
   paint(saved);
   el.addEventListener("click", () => {
