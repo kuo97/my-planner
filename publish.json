@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:31+09:00",
+ "updated": "2026-12-27T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9135,7 +9135,7 @@
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/wvNzJF-MSfY",
      "publishAt": "2026-12-27T03:30:00Z",
      "due": "2026-12-27T19:00:00+09:00",
@@ -9156,7 +9156,7 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/G4bkY_wGB_U",
      "publishAt": "2026-12-27T08:00:00Z",
      "due": "2026-12-27T19:00:00+09:00",
@@ -9191,7 +9191,7 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/Wu5oiECspiI",
      "publishAt": "2026-12-27T10:00:00Z",
      "due": "2026-12-27T19:00:00+09:00",
@@ -9220,20 +9220,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-27T21:01:59+09:00",
      "due": "2026-12-27T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-27T21:01:59+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-27T21:02:52+09:00",
      "due": "2026-12-27T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-27T21:02:52+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/Pza0-CydlAs",
      "publishAt": "2026-12-27T10:00:00Z",
      "due": "2026-12-27T19:00:00+09:00",
@@ -9574,7 +9574,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/PzM0INbGBcg",
-     "publishAt": "2027-01-02T17:00:00+09:00",
+     "publishAt": "2027-01-02T08:00:00Z",
      "due": "2027-01-02T17:00:00+09:00",
      "ready": false
     },
@@ -9632,7 +9632,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/C5sbH_pUtKw",
-     "publishAt": "2027-01-06T17:00:00+09:00",
+     "publishAt": "2027-01-06T08:00:00Z",
      "due": "2027-01-06T17:00:00+09:00",
      "ready": false
     },
@@ -9696,7 +9696,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/q_eQPOfjSlI",
-     "publishAt": "2027-01-07T21:00:00+09:00",
+     "publishAt": "2027-01-07T12:00:00Z",
      "due": "2027-01-07T19:00:00+09:00",
      "ready": false
     }
@@ -9717,7 +9717,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/_XnQ6Syu9NM",
-     "publishAt": "2027-01-09T17:00:00+09:00",
+     "publishAt": "2027-01-09T08:00:00Z",
      "due": "2027-01-09T17:00:00+09:00",
      "ready": false
     },
@@ -10625,7 +10625,7 @@
      "who": "session",
      "due": "2026-12-27T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-27T21:00:00+09:00",
      "url": "https://youtu.be/-EsdPC-L82o"
     },
@@ -10633,10 +10633,11 @@
      "who": "session",
      "due": "2026-12-27T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/saebyeok-bar-media",
      "name": "10_취소된 약속_쇼펜하우어",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-27T21:00:54+09:00"
     }
    }
   },
