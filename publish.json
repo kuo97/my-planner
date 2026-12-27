@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:39+09:00",
+ "updated": "2026-12-27T12:15+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9100,8 +9100,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-27T12:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-27T11:30:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224525755699",
      "due": "2026-12-27T12:00:00+09:00",
      "ready": false
     }
@@ -10016,7 +10017,7 @@
      "who": "session",
      "due": "2026-12-27T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-27T09:00:00+09:00",
      "url": "https://youtu.be/K8MfwP3-wkw"
     },
@@ -10024,10 +10025,11 @@
      "who": "session",
      "due": "2026-12-27T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "15_프라이드 리버",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-27T09:00:40+09:00"
     }
    }
   },
@@ -10700,6 +10702,28 @@
      "status": "scheduled",
      "publishAt": "2027-01-02T17:00:00+09:00",
      "url": "https://youtu.be/UCrATR1-B_E"
+    }
+   }
+  },
+  {
+   "id": "new_heungbu_3dcycbkz0sA",
+   "date": "2027-01-01",
+   "time": "17:00",
+   "kind": "쇼츠",
+   "work": "흥부업",
+   "brand": "흥부업",
+   "title": "가게 100곳이 문 열면 3년 뒤 제일 많이 남는 곳은?",
+   "short": "가게 100곳이 문 열면 3년 뒤 제일 많이 남는 곳은?",
+   "memo": "",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "due": "2027-01-01T17:00:00+09:00",
+     "ready": true,
+     "status": "scheduled",
+     "publishAt": "2027-01-01T17:00:00+09:00",
+     "url": "https://youtu.be/3dcycbkz0sA"
     }
    }
   }
