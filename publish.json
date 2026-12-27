@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:24+09:00",
+ "updated": "2026-12-27T12:25+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9624,8 +9624,10 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "todo",
-     "due": "2027-01-06T17:00:00+09:00",
+     "status": "scheduled",
+     "url": "https://youtu.be/C5sbH_pUtKw",
+     "publishAt": "2027-01-06T17:00:00+09:00",
+     "due": "2027-01-06T19:00:00+09:00",
      "ready": false
     },
     "instagram": {
