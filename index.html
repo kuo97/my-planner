@@ -2714,10 +2714,35 @@ function workoutSuggestView(plan, sel, open, skip) {
 /* ---------- 로또 번호 추천 (6/45) ----------
    한 번 뽑은 번호는 그날 안에선 그대로 두고(화면이 다시 그려져도 안 바뀜), 다시 누르면 새로 뽑는다. */
 const LOTTO_KEY = "lotto_pick";
+/* 12-27 찬진 "과거 1등 기록을 분석해서 패턴을 비슷하게": lotto.json(역대 1등 번호 전부, 도구/로또_기록.py)을 읽어
+   1) 지난 1등 하나를 골라 모양(홀수, 22 이하, 이어진 수, 합)이 같은 조합을 여러 개 만들고
+   2) 이미 1등이 나온 조합은 빼고, 사람들이 덜 고르는 쪽 10개 중 하나를 준다.
+   어떤 조합이든 1등 확률은 1/8,145,060 으로 같다(뒤로 돌려 봐도 무작위와 같았음). 2)는 1등이 됐을 때 덜 나눠 갖기 위한 것. */
+let lottoData = null;
+async function loadLotto() {
+  if (lottoData) return lottoData;
+  const r = await fetch("./lotto.json"); if (!r.ok) throw new Error("lotto.json " + r.status);
+  const j = await r.json(); j.set = new Set(j.wins.map(w => w.join())); return lottoData = j;
+}
+const lottoShape = w => { let odd = 0, low = 0, con = 0, sum = 0; w.forEach((v, i) => { odd += v % 2; low += v <= 22; con += i > 0 && v - w[i - 1] === 1; sum += v; }); return { k: odd + "," + low + "," + con, sum }; };
+function drawLottoLike(d) {
+  for (let turn = 0; turn < 8; turn++) {
+    const want = lottoShape(d.wins[Math.floor(Math.random() * d.wins.length)]), got = [], seen = new Set();
+    for (let i = 0; i < 40000 && got.length < 40; i++) {
+      const w = drawLotto(), s = lottoShape(w), key = w.join();
+      if (s.k !== want.k || Math.abs(s.sum - want.sum) > 10 || d.set.has(key) || seen.has(key)) continue;
+      seen.add(key); got.push({ w, pop: w.reduce((a, v) => a + d.pop[v - 1], 0) });
+    }
+    if (got.length < 40) continue;   // 아주 드문 모양이면 다른 회차로
+    got.sort((a, b) => a.pop - b.pop);
+    return got[Math.floor(Math.random() * 10)].w;
+  }
+  return drawLotto();
+}
 function drawLotto() {
   const pool = Array.from({ length: 45 }, (_, i) => i + 1);
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+  for (let i = 0; i < 6; i++) {   // 앞 6칸만 섞으면 된다
+    const j = i + Math.floor(Math.random() * (45 - i));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   return pool.slice(0, 6).sort((a, b) => a - b);
@@ -2730,15 +2755,15 @@ function lottoStatsEl() {
   } catch {}
   const el = document.createElement("button");
   el.type = "button";
-  el.className = "ex-stats lotto-pick"; el.title = "로또 번호 뽑기";
+  el.className = "ex-stats lotto-pick"; el.title = "지난 1등 번호와 모양이 비슷하고, 사람들이 덜 고르는 조합으로 뽑아요. 1등 확률은 어떤 번호든 같아요";
   const paint = nums => {
     el.innerHTML = `<span class="ex-icon">🎱</span>` + (nums
       ? nums.map(n => `<b>${n}</b>`).join("") + `<span class="lotto-again">다시</span>`
       : `<span>로또</span>`);
   };
   paint(saved);
-  el.addEventListener("click", () => {
-    const nums = drawLotto();
+  el.addEventListener("click", async () => {
+    let nums; try { nums = drawLottoLike(await loadLotto()); } catch (e) { console.warn("로또 기록", e); nums = drawLotto(); }
     try { localStorage.setItem(LOTTO_KEY, JSON.stringify({ date: todayStr(), nums })); } catch {}
     paint(nums);
   });
