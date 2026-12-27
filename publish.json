@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:26+09:00",
+ "updated": "2026-12-27T12:27+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9569,7 +9569,7 @@
      "status": "scheduled",
      "url": "https://youtu.be/PzM0INbGBcg",
      "publishAt": "2027-01-02T17:00:00+09:00",
-     "due": "2027-01-02T19:00:00+09:00",
+     "due": "2027-01-02T17:00:00+09:00",
      "ready": false
     },
     "instagram": {
@@ -9627,7 +9627,7 @@
      "status": "scheduled",
      "url": "https://youtu.be/C5sbH_pUtKw",
      "publishAt": "2027-01-06T17:00:00+09:00",
-     "due": "2027-01-06T19:00:00+09:00",
+     "due": "2027-01-06T17:00:00+09:00",
      "ready": false
     },
     "instagram": {
@@ -9685,7 +9685,7 @@
      "status": "scheduled",
      "url": "https://youtu.be/_XnQ6Syu9NM",
      "publishAt": "2027-01-09T17:00:00+09:00",
-     "due": "2027-01-09T19:00:00+09:00",
+     "due": "2027-01-09T17:00:00+09:00",
      "ready": false
     },
     "instagram": {
