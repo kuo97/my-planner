@@ -652,11 +652,27 @@
   .bk-nav button.on { background: var(--ink); color: var(--paper-card); border-color: var(--ink); }
   .bk .fd-sum { margin: 0; }
   .bk .fd-sum b { font-size: clamp(13px, 3.9vw, 22px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bk-st { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 14px 0 10px; }
+  .bk-st button { height: 30px; min-width: 0; padding: 0; border: 1.5px dashed #CDBFA6; border-radius: 8px; background: none; color: #7D715F; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .bk-st button.ok { background: var(--sage-soft); border: 1.5px solid var(--sage); color: #2F6349; font-weight: 700; }
+  .bk-st button.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .bk-st button:disabled { opacity: 0.4; cursor: default; }
+  .bk-do { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bk-do span { color: #7D715F; min-width: 0; word-break: keep-all; }
+  .bk-do a { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--ink); color: var(--paper-card); text-decoration: none; font-weight: 700; }
+  .bk-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(12.5px, 3.6vw, 14px); }
+  .bk-t th, .bk-t td { padding: 7px 0 7px 6px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line); }
+  .bk-t thead th { border-top: 0; padding-top: 0; font-size: 12px; font-weight: 400; color: #7D715F; }
+  .bk-t tbody th { text-align: left; padding-left: 0; font-weight: 700; }
+  .bk-t tbody tr { cursor: pointer; }
+  .bk-t tbody td:last-child { font-weight: 700; }
+  .bk-t .minus { color: var(--danger); }
+  .bk-more > summary { padding: 9px 0; border-top: 1px solid var(--line); color: #7D715F; text-align: center; }
   .bk-note { color: #7D715F; font-size: 12.5px; margin-top: 8px; }
   .bk-cols { display: grid; gap: 0 14px; }
-  @media (max-width: 899px) { .bk-cols > :last-child { order: -1; } }
   @media (min-width: 900px) { .bk-cols { grid-template-columns: 1fr 1fr; align-items: start; } }
   .bk-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .bk-h small { color: #7D715F; font-weight: 400; font-size: 12px; }
   .bk-h b { font-size: 16px; font-variant-numeric: tabular-nums; }
   .bk-r { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; width: 100%; }
   .bk-r > b { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
@@ -668,7 +684,6 @@
   .bk details > summary::-webkit-details-marker { display: none; }
   .bk details .bk-r .bk-r, .bk-in { font-size: 13px; }
   .bk-in { padding: 0 0 6px 12px; }
-  button.bk-r { background: none; border: 0; border-top: 1px solid var(--line); font-family: inherit; color: inherit; text-align: left; cursor: pointer; }
 
   /* ---------- 하단 탭 ---------- */
   nav {
@@ -3903,24 +3918,27 @@ function renderBook() {
     const i = b.in.filter(r => r[0].startsWith(k)), o = b.out.filter(r => r[0].startsWith(k));
     const s = i.reduce((a, r) => a + r[3], 0), fee = i.reduce((a, r) => a + r[4], 0), c = fee + o.reduce((a, r) => a + r[5], 0);
     return { i, o, s, fee, c, left: s - c }; };
-  const p = pick(bookM), last = bookY === +now.slice(0, 4) ? +now.slice(5, 7) : 12;
-  const noCost = [...Array(last)].map((_, i) => i + 1).filter(m => { const x = pick(m); return x.i.length && !x.o.length; });
-  const wait = bookM ? noCost.includes(bookM) : noCost.length > 0;
-  const kinds = BOOK_KINDS.map(k => { const rows = k === BOOK_KINDS[0] ? p.i.filter(r => r[4]).map(r => [r[0], k, r[1], r[4], 1, r[4]]) : p.o.filter(r => (BOOK_KINDS.includes(r[1]) ? r[1] : "그 밖") === k);
-    return { k, rows, v: rows.reduce((a, r) => a + r[5], 0) }; }).filter(x => x.rows.length || (!bookM && x.k === "장비"));
-  const top = Math.max(1, ...kinds.map(x => x.v));
+  const p = pick(bookM), last = bookY === +now.slice(0, 4) ? +now.slice(5, 7) : 12, months = [...Array(12)].map((_, i) => pick(i + 1));
+  const kinds = BOOK_KINDS.map(k => { const rows = k === BOOK_KINDS[0] ? p.i.filter(r => r[4]).map(r => [r[0], k, r[1], r[4], 1, r[4], ""]) : p.o.filter(r => (BOOK_KINDS.includes(r[1]) ? r[1] : "그 밖") === k);
+    return { k, rows, v: rows.reduce((a, r) => a + r[5], 0) }; }).filter(x => x.rows.length).sort((a, z) => z.v - a.v);
+  const num = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v)).toLocaleString("ko-KR"), cls = v => v < 0 ? ' class="minus"' : "";
+  const todo = months.map((x, i) => i + 1).filter(m => m <= last && !months[m - 1].o.length && months[m - 1].i.length);
+  const say = bookM ? (months[bookM - 1].o.length ? "비용까지 적은 달이에요" : "비용은 아직 안 적었어요. 다음 달 1일 지출 정리 때 들어와요")
+    : todo.length ? `${todo.map(m => m + "월").join(", ")} 비용이 남았어요` : "빠진 달 없이 다 적었어요";
+  const inRow = r => `<div class="bk-r"><span>${e(r[1])}<br><small>${md(r[0])}, ${e(r[2])}</small></span><b>${won(r[3])}</b></div>`, ins = p.i.slice().reverse();
   const el = document.createElement("div"); el.className = "bk";
   el.innerHTML = `
     <div class="bk-nav"><div><button type="button" data-go="-1" aria-label="이전">&lt;</button><b>${bookM ? `${bookY}년 ${bookM}월` : `${bookY}년`}</b><button type="button" data-go="1" aria-label="다음">&gt;</button></div>
       <div><button type="button" data-all="1" class="${bookM ? "" : "on"}">한 해</button><button type="button" data-all="0" class="${bookM ? "on" : ""}">한 달</button></div></div>
     <section class="yg"><div class="fd-sum"><div><small>매출</small><b>${won(p.s)}</b></div><div><small>비용</small><b>${won(p.c)}</b></div><div><small>남은 돈</small><b class="${p.left < 0 ? "minus" : "plus"}">${won(p.left)}</b></div></div>
-      ${wait ? `<div class="bk-note">${bookM ? "이 달" : noCost.map(m => m + "월").join(", ")} 비용은 아직 안 넣었어요. 다음 달 1일에 지출을 정리하면 들어와요.</div>` : ""}</section>
+      <div class="bk-st">${months.map((x, i) => `<button type="button" data-m="${i + 1}" class="${x.o.length ? "ok" : ""}${bookM === i + 1 ? " on" : ""}"${i >= last ? " disabled" : ""} aria-label="${i + 1}월 ${x.o.length ? "비용까지 적음" : "비용 안 적음"}">${i + 1}</button>`).join("")}</div>
+      <div class="bk-do"><span>${say}</span>${/^https:\/\/docs\.google\.com\//.test(b.url || "") ? `<a href="${e(b.url)}" target="_blank" rel="noopener">비용 적기</a>` : ""}</div></section>
     <div class="bk-cols">
-      <section class="yg"><div class="bk-h"><b>매출</b><b>${won(p.s)}</b></div>${bookM
-        ? p.i.slice().reverse().map(r => `<div class="bk-r"><span>${e(r[1])}<br><small>${md(r[0])}, ${e(r[2])}</small></span><b>${won(r[3])}</b></div>`).join("") || '<div class="bk-note">들어온 돈이 없어요</div>'
-        : [...Array(last)].map((_, i) => last - i).map(m => { const x = pick(m); return `<button type="button" class="bk-r" data-m="${m}"><span>${m}월 <small>${x.i.length}건</small></span><b>${won(x.s)}<br><small>${x.o.length ? `남은 돈 ${won(x.left)}` : `비용 넣기 전`}</small></b></button>`; }).join("")}</section>
-      <section class="yg"><div class="bk-h"><b>비용</b><b>${won(p.c)}</b></div>${kinds.map(x => `<details><summary class="bk-r"><span>${x.k} <small>${x.rows.length ? x.rows.length + "건" : "아직 없음"}</small></span><b>${won(x.v)}</b><u><s style="width:${Math.max(0, x.v / top * 100).toFixed(1)}%"></s></u></summary>
-          <div class="bk-in">${x.rows.slice().reverse().map(r => `<div class="bk-r"><span>${e(r[2])}<br><small>${md(r[0])}${r[4] < 1 ? `, 낸 돈 ${won(r[3])}의 ${Math.round(r[4] * 100)}%` : ""}</small></span><b>${won(r[5])}</b></div>`).join("")}</div></details>`).join("") || '<div class="bk-note">적은 비용이 없어요</div>'}</section>
+      ${bookM ? `<section class="yg"><div class="bk-h"><b>매출 <small>${p.i.length}건</small></b><b>${won(p.s)}</b></div>${ins.slice(0, 6).map(inRow).join("") || '<div class="bk-note">들어온 돈이 없어요</div>'}${ins.length > 6 ? `<details class="bk-more"><summary>${ins.length - 6}건 더 보기</summary>${ins.slice(6).map(inRow).join("")}</details>` : ""}</section>`
+      : `<section class="yg"><div class="bk-h"><b>달마다</b></div><table class="bk-t"><thead><tr><th></th><th>매출</th><th>비용</th><th>남은 돈</th></tr></thead><tbody>${[...Array(last)].map((_, i) => { const m = last - i, x = months[m - 1];
+          return `<tr data-m="${m}"><th>${m}월</th><td>${num(x.s)}</td><td>${num(x.c)}</td><td${cls(x.left)}>${num(x.left)}</td></tr>`; }).join("")}</tbody></table></section>`}
+      <section class="yg"><div class="bk-h"><b>비용</b><b>${won(p.c)}</b></div>${kinds.map(x => `<details><summary class="bk-r"><span>${x.k} <small>${x.rows.length}건</small></span><b>${won(x.v)} <small>${p.c > 0 ? Math.round(x.v / p.c * 100) : 0}%</small></b><u><s style="width:${p.c > 0 ? Math.min(100, Math.max(0, x.v / p.c * 100)).toFixed(1) : 0}%"></s></u></summary>
+          <div class="bk-in">${x.rows.slice().reverse().map(r => `<div class="bk-r"><span>${e(r[2])}<br><small>${md(r[0])}${r[4] < 1 ? `, 낸 돈 ${won(r[3])}의 ${Math.round(r[4] * 100)}%` : ""}${r[6] ? `, ${e(r[6])}` : ""}</small></span><b>${won(r[5])}</b></div>`).join("")}</div></details>`).join("") || '<div class="bk-note">적은 비용이 없어요</div>'}</section>
     </div>`;
   const go = el.querySelectorAll("[data-go]"), at = d => { let y = bookY, m = bookM; if (!m) y += d; else { m += d; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } } return [y, m]; };
   const ok = ([y, m]) => years.includes(y) && !(y === +now.slice(0, 4) && m > +now.slice(5, 7));
