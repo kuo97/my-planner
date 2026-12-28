@@ -3034,8 +3034,8 @@ function cycleCard() {
     const next = x.rest ? "뜸함" : !x.nx ? "" : x.nx <= today ? "지금쯤" : md(x.nx);
     return `<button type="button" class="cy-r${x.nx && !x.rest && x.nx <= soon ? " soon" : ""}${x.rest ? " rest" : ""}" data-n="${e(x.n)}" aria-expanded="${!!cycleOpen[x.n]}"><b>${e(x.n)}</b><span>${x.g ? `${x.g}일` : "쌓는 중"}</span><span>${md(x.d[x.d.length - 1])}</span><em>${next}</em></button>
       <div class="cy-d"${cycleOpen[x.n] ? "" : " hidden"}>${[x.note ? e(x.note) : "", x.c > 1 ? `지난 간격 ${g.join(", ")}일` : "간격은 한 번 더 기록하면 나와요", x.c === 2 ? "두 번뿐이라 어림이에요" : ""].filter(Boolean).join("<br>")}</div>`; };
-  /* 바로 보이는 것 = 세 번 넘게 산 것 가운데 곧 살 7개. 나머지는 접어 둔다 */
-  const top = buy.filter(x => x.c > 2 && !x.rest).slice(0, 7), rest = buy.filter(x => !top.includes(x));
+  /* 바로 보이는 것 = 찬진이 고른 물건(top)과 사흘 안에 살 것. 나머지는 접어 둔다 */
+  const top = buy.filter(x => x.top || (x.c > 2 && !x.rest && x.nx <= soon)), rest = buy.filter(x => !top.includes(x));
   const el = document.createElement("section"); el.className = "cal-card cy";
   el.innerHTML = `<div><div class="cy-h"><b>생활 주기</b><span>며칠마다</span><span>마지막</span><span>다음</span></div>
     ${doing.map(row).join("")}</div>
