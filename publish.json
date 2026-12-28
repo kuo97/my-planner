@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T02:20+09:00",
+ "updated": "2026-12-28T18:34+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9255,16 +9255,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-28T12:34:16+09:00",
      "due": "2026-12-28T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-28T12:34:16+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-28T12:35:03+09:00",
      "due": "2026-12-28T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-28T12:35:03+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -9700,6 +9700,25 @@
      "url": "https://youtu.be/q_eQPOfjSlI",
      "publishAt": "2027-01-07T12:00:00Z",
      "due": "2027-01-07T19:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2027-01-08_b",
+   "date": "2027-01-08",
+   "time": "21:00",
+   "kind": "파생·블로그",
+   "work": "5번",
+   "title": "블로그 - 프로포즈 장미 개수 몇 송이가 좋을지 건넬 장소부터 정하면 쉬워요 (AI 애니메이션 프로포즈 영상)",
+   "memo": "올릴 영상 찬작_옷가게프로포즈_블로그.mp4, 카테고리 프로포즈 영상. 1-4(월) 묶음에서 찬진 예약. 2027-02-01 같은 달 프로포즈 글과 조회, 문의 비교",
+   "short": "블로그 - 프로포즈 장미 몇 송이",
+   "prep": [],
+   "channels": {
+    "blog": {
+     "who": "chanjin",
+     "status": "todo",
+     "due": "2027-01-08T21:00:00+09:00",
      "ready": false
     }
    }
@@ -10302,7 +10321,7 @@
      "who": "session",
      "due": "2026-12-28T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-28T09:00:00+09:00",
      "url": "https://youtu.be/TGonmiheXIo"
     },
@@ -10310,10 +10329,11 @@
      "who": "session",
      "due": "2026-12-28T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "16_트랙슬러 역습",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-28T09:00:51+09:00"
     }
    }
   },
@@ -10909,7 +10929,7 @@
      "who": "session",
      "due": "2026-12-28T17:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-28T17:00:00+09:00",
      "url": "https://youtu.be/rUw6-WETUb8"
     }
