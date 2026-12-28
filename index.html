@@ -272,6 +272,7 @@
   .cy-s small { font-size: 11px; }
   .cy-m { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; }
   .cy-x { margin-top: 10px; }
+  @media (min-width: 700px) { .cy { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; } .cy-s { margin-top: 5px; min-height: 19px; } }
   .diet summary { list-style: none; cursor: pointer; }
   .diet summary::-webkit-details-marker { display: none; }
   .diet ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; line-height: 1.45; }
@@ -3036,10 +3037,10 @@ function cycleCard() {
   /* 바로 보이는 것 = 세 번 넘게 산 것 가운데 곧 살 7개. 나머지는 접어 둔다 */
   const top = buy.filter(x => x.c > 2 && !x.rest).slice(0, 7), rest = buy.filter(x => !top.includes(x));
   const el = document.createElement("section"); el.className = "cal-card cy";
-  el.innerHTML = `<div class="cy-h"><b>생활 주기</b><span>며칠마다</span><span>마지막</span><span>다음</span></div>
-    ${doing.map(row).join("")}
-    ${buy.length ? `<div class="cy-s">쿠팡에서 사는 것${at ? `<small>${md(at)} 읽음</small>` : ""}</div>${top.map(row).join("")}` : ""}
-    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}`;
+  el.innerHTML = `<div><div class="cy-h"><b>생활 주기</b><span>며칠마다</span><span>마지막</span><span>다음</span></div>
+    ${doing.map(row).join("")}</div>
+    <div>${buy.length ? `<div class="cy-s">쿠팡에서 사는 것${at ? `<small>${md(at)} 읽음</small>` : ""}</div>${top.map(row).join("")}` : ""}
+    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}</div>`;
   el.querySelectorAll(".cy-r").forEach(b => b.addEventListener("click", () => { const on = cycleOpen[b.dataset.n] = !cycleOpen[b.dataset.n]; b.nextElementSibling.hidden = !on; b.setAttribute("aria-expanded", on); }));
   const m = el.querySelector(".cy-m"); if (m) m.addEventListener("click", () => { cycleMore = !cycleMore; el.querySelector(".cy-x").hidden = !cycleMore; m.textContent = cycleMore ? "접기" : `나머지 ${rest.length}개`; });
   return el;
@@ -3636,7 +3637,7 @@ async function loadCalendarData() {
   if (error) { toast("달력 로드 실패: " + error.message); calMap = {}; return; }
   calMap = {};
   (data || []).forEach(e => { calMap[e.on_date] = e; });
-  await loadLifeLog();
+  await Promise.all([loadLifeLog(), growthCoach && growthCoach.cycle ? 0 : loadGrowth()]);   // 달력을 먼저 열어도 생활 주기가 보이게
 }
 
 function renderCalendarView() {
