@@ -171,7 +171,6 @@
   .gcal-chips .gcal-event { padding: 4px 10px; border-radius: 999px; max-width: 100%; }
   .gcal-chips .gcal-title { font-size: 12px; }
   .cal-stats-row .ex-stats.cal-ex { margin: 0; }
-  .ex-stats.hair-stats { background: var(--paper-card); border-color: var(--line); }
   .ex-stats.lotto-pick {
     background: var(--paper-card); border-color: var(--line); color: var(--muted);
     cursor: pointer; font-family: inherit; gap: 4px;
@@ -182,7 +181,6 @@
   }
   .ex-stats.lotto-pick .lotto-again { font-size: 11px; color: var(--muted); margin-left: 3px; }
   .ex-stats.lotto-pick:active { transform: scale(0.97); }
-  .ex-stats.hair-stats b { color: var(--ink); }
   .hair-toggle {
     display: inline-block; margin-top: 10px; margin-right: 8px; padding: 7px 13px; border-radius: 999px;
     border: 1.5px dashed var(--line); background: none; color: var(--muted); font-size: 12.5px; cursor: pointer;
@@ -258,6 +256,29 @@
   .dt-nav { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; }
   .dt-nav button { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; width: 26px; height: 26px; cursor: pointer; color: var(--muted); }
   .season-chip.on { border-style: solid; border-color: var(--ink); color: var(--ink); background: var(--paper-card); }
+  .cy { padding: 14px 17px; }
+  .cy-h, .cy-r { display: grid; grid-template-columns: minmax(0, 1fr) 58px 48px 52px; align-items: baseline; width: 100%; text-align: right; }
+  .cy-h { font-size: 11.5px; color: var(--muted); padding-bottom: 6px; }
+  .cy-h b { font-family: 'Gaegu', sans-serif; font-size: 16px; color: var(--ink); text-align: left; }
+  .cy-r { background: none; border: 0; border-top: 1px solid var(--line); padding: 9px 0; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .cy-r b { font-weight: 500; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cy-r span:nth-of-type(1) { font-weight: 700; }
+  .cy-r span:nth-of-type(2) { color: var(--muted); }
+  .cy-r em { font-style: normal; }
+  .cy-r.soon em { color: var(--coral); font-weight: 700; }
+  .cy-r.rest { color: var(--muted); }
+  .cy-d { font-size: 12px; line-height: 1.6; color: var(--muted); padding: 0 0 9px; }
+  .cy-s { font-size: 12px; color: var(--muted); margin: 16px 0 6px; display: flex; justify-content: space-between; }
+  .cy-s small { font-size: 11px; }
+  .cy-m { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .cy-x { margin-top: 10px; }
+  .diet summary { list-style: none; cursor: pointer; }
+  .diet summary::-webkit-details-marker { display: none; }
+  .diet ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; line-height: 1.45; }
+  @media (max-width: 430px) { .diet ul { grid-template-columns: 1fr; gap: 4px; } }
+  .diet dl { display: grid; grid-template-columns: 40px 1fr; gap: 5px 10px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; }
+  .diet dt { color: var(--muted); } .diet dd { margin: 0; }
+  .diet a { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--coral); }
   .life-card { padding: 12px 17px; }
   .life-sum { font-family: 'Gaegu', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
   .life-sum::-webkit-details-marker { display: none; }
@@ -1989,7 +2010,7 @@ async function renderDiary() {
   /* 매출 목표는 날씨 아래(12-27 찬진: "돈 관련은 들어가자 마자 보이게 하지말고 좀 아래쪽에"). 이번 주 방향은 루틴표로 옮김 */
   if (isToday) {
     const slot = document.createElement("div"); list.appendChild(slot);
-    const paintGoal = () => { try { slot.replaceChildren(...[yearGoalEl(), bizEl()].filter(Boolean)); } catch (e) { console.warn("매출 목표", e); } };
+    const paintGoal = () => { try { slot.replaceChildren(...[dietEl(), yearGoalEl(), bizEl()].filter(Boolean)); } catch (e) { console.warn("매출 목표", e); } };
     if (lifeLoaded) paintGoal(); else loadLifeLog().then(paintGoal).catch(() => {});
   }
   const draft = diaryDrafts()[editDate];
@@ -2958,10 +2979,6 @@ function balanceEl() {
 }
 
 /* ---------- 이발 기록: 달력에서 날짜를 고르고 ✂️ 칩을 누르면 그 날 이발한 걸로 기록 ---------- */
-function lastHaircutDate() {
-  const dates = Object.keys(calMap).filter(d => calMap[d].haircut && d <= todayStr()).sort();
-  return dates.length ? dates[dates.length - 1] : null;
-}
 function daysSince(dateStr_) {
   const a = new Date(dateStr_ + "T00:00:00"), b = new Date(todayStr() + "T00:00:00");
   return Math.round((b - a) / 86400000);
@@ -2983,19 +3000,62 @@ async function toggleHaircut(date) {
    life_log kind "season" + label "쓰레기 버림" (표 변경 없음, 파마와 같은 방식). 달력 날짜 상세의 🗑️ 칩을 누르면 기록/취소. */
 const TRASH_LABEL = "쓰레기 버림";
 const trashDates = () => [...new Set((lifeLog || []).filter(r => r.kind === "season" && r.label === TRASH_LABEL && r.on_date <= todayStr()).map(r => r.on_date))].sort();
-function trashStatsHtml() {
-  const ds = trashDates(); if (!ds.length) return "";
-  const n = daysSince(ds[ds.length - 1]);
-  const gaps = ds.slice(1).map((d, i) => Math.round((new Date(d + "T00:00:00") - new Date(ds[i] + "T00:00:00")) / 86400000));
-  const avg = gaps.length ? gaps.reduce((a, b) => a + b, 0) / gaps.length : 0;
-  const tail = gaps.length >= 2 ? ` · 평균 <b>${avg.toFixed(1).replace(/\.0$/, "")}</b>일에 한 번` : " · 기록 쌓는 중";
-  return `<div class="ex-stats cal-ex"><span class="ex-icon">🗑️</span><span>${n === 0 ? "오늘 버림" : `쓰레기 버린 지 <b>${n}</b>일`}${tail}</span></div>`;
-}
 /* 수원 부모님 방문 = 구글 캘린더에서 제목에 '수원'이 든 일정이 있는 날(하루 한 번으로 셈, 수원 축구 경기는 제외) */
-function suwonStatsHtml(viewYm) {
-  if (!gcalIsConnected() || !gcalLoadedMonths.has(viewYm)) return "";
-  const days = new Set(gcalEvents.filter(e => e.title.includes("수원") && !e.title.includes("축구") && e.date.startsWith(viewYm) && e.date <= todayStr()).map(e => e.date));
-  return `<div class="ex-stats cal-ex"><span class="ex-icon">🏠</span><span>${Number(viewYm.slice(5))}월 수원 <b>${days.size}</b>번</span></div>`;
+const suwonDates = () => gcalEvents.filter(e => e.title.includes("수원") && !e.title.includes("축구") && e.date <= todayStr()).map(e => e.date);
+
+/* ---------- 생활 주기 (2026-12-29 찬진: "주기적으로 하는 것들은 얼마에 한 번씩 하는지 한눈에, 장황하지 않게") ----------
+   하는 일 = 앱 기록(이발, 파마, 쓰레기, 운동, 배달) + 구글 캘린더 + coach 표 cycle.do(앱에 적기 전 옛 날짜).
+   사는 물건 = coach 표 cycle.buy. 쿠팡 주문을 읽어 .claude/scheduled-tasks/생활주기/생활주기.py 가 올린다. 여기에는 물건 이름을 적지 않는다.
+   간격은 모두 중앙값. 줄을 누르면 지난 간격이 펼쳐진다. */
+const cycleOpen = {}; let cycleMore = false;
+const addDays = (d, n) => { const x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + n); return dateStr(x); };
+const gapsOf = ds => ds.slice(1).map((d, i) => daysSince(ds[i]) - daysSince(d));
+const midGap = g => { if (!g.length) return 0; const s = [...g].sort((a, b) => a - b), m = s.length >> 1; return Math.floor((s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) + 0.5); };
+function cycleRows() {
+  const cy = (growthCoach && growthCoach.cycle) || {}, old = cy.do || {}, today = todayStr(), from = addDays(today, -90);
+  const uniq = a => [...new Set(a)].filter(d => d <= today).sort();
+  const doing = [
+    ["이발", [...(old["이발"] || []), ...Object.keys(calMap).filter(d => calMap[d].haircut)], 1],
+    ["파마", [...(old["파마"] || []), ...permRecs().map(r => r.on_date)], 1],
+    ["쓰레기", trashDates(), 1],
+    ["수원 부모님", [...(old["수원 부모님"] || []), ...suwonDates()], 0],
+    ["운동", Object.keys(calMap).filter(d => d >= from && isExerciseDay(d)), 0],
+    ["배달·외식", (lifeLog || []).filter(r => r.kind === "season" && r.label === FOOD_LABEL && r.on_date >= from).map(r => r.on_date), 0],
+  ].map(([n, a, next]) => { const d = uniq(a), g = midGap(gapsOf(d)); return { n, d, g, c: d.length, nx: next && g ? addDays(d[d.length - 1], g) : "" }; }).filter(x => x.d.length);
+  const buy = (cy.buy || []).filter(x => x && x.n && (x.d || []).length).map(x => ({ ...x, nx: x.nx || addDays(x.d[x.d.length - 1], x.g) }))
+    .map(x => ({ ...x, rest: !x.note && addDays(x.nx, x.g) < today })).sort((a, b) => a.nx.localeCompare(b.nx));
+  return { doing, buy, at: cy.at || "" };
+}
+function cycleCard() {
+  const { doing, buy, at } = cycleRows(); if (!doing.length && !buy.length) return null;
+  const today = todayStr(), soon = addDays(today, 3), md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, e = escapeHtml;
+  const row = x => { const g = gapsOf(x.d).slice(-6);
+    const next = x.rest ? "뜸함" : !x.nx ? "" : x.nx <= today ? "지금쯤" : md(x.nx);
+    return `<button type="button" class="cy-r${x.nx && !x.rest && x.nx <= soon ? " soon" : ""}${x.rest ? " rest" : ""}" data-n="${e(x.n)}" aria-expanded="${!!cycleOpen[x.n]}"><b>${e(x.n)}</b><span>${x.g ? `${x.g}일` : "쌓는 중"}</span><span>${md(x.d[x.d.length - 1])}</span><em>${next}</em></button>
+      <div class="cy-d"${cycleOpen[x.n] ? "" : " hidden"}>${[x.note ? e(x.note) : "", x.c > 1 ? `지난 간격 ${g.join(", ")}일` : "간격은 한 번 더 기록하면 나와요", x.c === 2 ? "두 번뿐이라 어림이에요" : ""].filter(Boolean).join("<br>")}</div>`; };
+  /* 바로 보이는 것 = 세 번 넘게 산 것 가운데 곧 살 7개. 나머지는 접어 둔다 */
+  const top = buy.filter(x => x.c > 2 && !x.rest).slice(0, 7), rest = buy.filter(x => !top.includes(x));
+  const el = document.createElement("section"); el.className = "cal-card cy";
+  el.innerHTML = `<div class="cy-h"><b>생활 주기</b><span>며칠마다</span><span>마지막</span><span>다음</span></div>
+    ${doing.map(row).join("")}
+    ${buy.length ? `<div class="cy-s">쿠팡에서 사는 것${at ? `<small>${md(at)} 읽음</small>` : ""}</div>${top.map(row).join("")}` : ""}
+    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}`;
+  el.querySelectorAll(".cy-r").forEach(b => b.addEventListener("click", () => { const on = cycleOpen[b.dataset.n] = !cycleOpen[b.dataset.n]; b.nextElementSibling.hidden = !on; b.setAttribute("aria-expanded", on); }));
+  const m = el.querySelector(".cy-m"); if (m) m.addEventListener("click", () => { cycleMore = !cycleMore; el.querySelector(".cy-x").hidden = !cycleMore; m.textContent = cycleMore ? "접기" : `나머지 ${rest.length}개`; });
+  return el;
+}
+
+/* ---------- 식단 (2026-12-29): 매일 볼 네 가지만. 체크, 입력, 알림 없음(10-16 "귀찮아서 안 하게 됨"). 내용은 coach 표 diet ---------- */
+let dietOpen = false;
+function dietEl() {
+  const d = growthCoach && growthCoach.diet; if (!d || !(d.four || []).length) return null;
+  const e = escapeHtml, r = (k, v) => v ? `<dt>${k}</dt><dd>${e(v)}</dd>` : "", el = document.createElement("details");
+  el.className = "yg diet"; el.open = dietOpen;
+  el.innerHTML = `<summary><b>매일 볼 네 가지</b><ul>${d.four.map(t => `<li>${e(t)}</li>`).join("")}</ul></summary>
+    <dl>${r("목표", d.goal)}${r("내 몸", d.body)}${r("지금", d.base)}${r("충분", d.ok)}${r("부족", d.low)}${r("넘침", d.high)}${r("빼기", d.no)}</dl>
+    ${/^https:\/\/claude\.ai\//.test(d.url || "") ? `<a href="${e(d.url)}" target="_blank" rel="noopener">한 주 식단 보기</a>` : ""}`;
+  el.addEventListener("toggle", () => { dietOpen = el.open; });
+  return el;
 }
 
 /* ---------- 파마 기록 (2026-11-14 찬진: "이발처럼 추적하되 상시 떠 있지 않고 눌렀을 때만") ----------
@@ -3624,10 +3684,6 @@ function renderCalendarView() {
     <div class="cal-stats-row">
       <div class="ex-stats cal-ex"><span class="ex-icon">🏃</span><span>${calM + 1}월 운동 <b>${exMonth}</b>일</span>${exWeek}</div>
       ${(() => { if (!SHOW_FOOD || !lifeLog) return ""; const n = lifeLog.filter(r => r.kind === "season" && r.label === FOOD_LABEL && r.on_date.startsWith(viewYm)).length; return `<div class="ex-stats cal-ex"><span class="ex-icon">🛵</span><span>${calM + 1}월 배달·외식 <b>${n}</b>일</span></div>`; })()}
-      ${(() => { const h = lastHaircutDate(); if (!h) return ""; const n = daysSince(h);
-                 return `<div class="ex-stats cal-ex hair-stats"><span class="ex-icon">✂️</span><span>${n === 0 ? "오늘 이발" : `이발한 지 <b>${n}</b>일`}</span></div>`; })()}
-      ${trashStatsHtml()}
-      ${suwonStatsHtml(viewYm)}
     </div>
     <div class="cal-weekdays">${DAY_NAMES.map(d => `<div>${d}</div>`).join("")}</div>
     <div class="cal-grid" id="calGrid"></div>
@@ -3790,6 +3846,7 @@ function renderCalendarView() {
     });
     detail.appendChild(jump);
   }
+  try { const cy = cycleCard(); if (cy) list.appendChild(cy); } catch (e) { console.warn("생활 주기", e); }
   const lifeEl = lifeCard(); list.appendChild(lifeEl);
   try { const bal = balanceEl(), sum = lifeEl.querySelector("summary"); if (bal.querySelector(".bal-r") && sum) sum.after(bal); } catch (e) {}
   try { list.appendChild(gcalBarEl()); } catch (e) {}
