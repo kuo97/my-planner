@@ -643,6 +643,33 @@
   .empty .sub { font-size: 13px; line-height: 1.7; }
   .doodle-stroke { fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+  /* ---------- 장부 (12-28) ---------- */
+  .bk-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .bk-nav > div { display: flex; align-items: center; gap: 4px; }
+  .bk-nav b { font-size: 18px; min-width: 104px; text-align: center; }
+  .bk-nav button { border: 1.5px solid var(--line); background: var(--paper-card); color: var(--ink); border-radius: 999px; min-width: 36px; height: 36px; font: inherit; font-size: 14px; cursor: pointer; padding: 0 12px; }
+  .bk-nav button:disabled { opacity: 0.35; cursor: default; }
+  .bk-nav button.on { background: var(--ink); color: var(--paper-card); border-color: var(--ink); }
+  .bk .fd-sum { margin: 0; }
+  .bk .fd-sum b { font-size: clamp(13px, 3.9vw, 22px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bk-note { color: #7D715F; font-size: 12.5px; margin-top: 8px; }
+  .bk-cols { display: grid; gap: 0 14px; }
+  @media (max-width: 899px) { .bk-cols > :last-child { order: -1; } }
+  @media (min-width: 900px) { .bk-cols { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .bk-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .bk-h b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .bk-r { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; width: 100%; }
+  .bk-r > b { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .bk-r small { color: #7D715F; font-weight: 400; font-size: 12px; }
+  .bk-r > span { min-width: 0; overflow-wrap: anywhere; }
+  .bk-r u { grid-column: 1 / -1; display: block; height: 6px; margin-top: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bk-r s { display: block; height: 100%; border-radius: 999px; background: var(--coral); }
+  .bk details > summary { cursor: pointer; list-style: none; }
+  .bk details > summary::-webkit-details-marker { display: none; }
+  .bk details .bk-r .bk-r, .bk-in { font-size: 13px; }
+  .bk-in { padding: 0 0 6px 12px; }
+  button.bk-r { background: none; border: 0; border-top: 1px solid var(--line); font-family: inherit; color: inherit; text-align: left; cursor: pointer; }
+
   /* ---------- 하단 탭 ---------- */
   nav {
     position: fixed; bottom: 0; left: 0; right: 0;
@@ -1264,6 +1291,7 @@
     <button data-view="diary" class="active"><span class="ico">📖</span>일기</button>
     <button data-view="calendar"><span class="ico">📅</span>달력</button>
     <button data-view="publish"><span class="ico">📤</span>발행</button>
+    <button data-view="book"><span class="ico">💰</span>장부</button>
   </nav>
 </div>
 
@@ -1361,7 +1389,7 @@ function splitReps(reps) {
 let sb = null, user = null, tasks = [], repeatLog = [], view = "diary", editing = null;   // 10-21 오늘 탭을 일기 탭에 합침(찬진: "최대한 깔끔하게")
 let taskTab = "today";
 /* 새로고침해도 보던 탭에 그대로 머문다(같은 창 안에서만 — 앱을 완전히 닫았다 열면 '오늘'부터) */
-const VIEWS = ["today", "diary", "calendar", "publish"];
+const VIEWS = ["today", "diary", "calendar", "publish", "book"];
 const keepNav = () => { try { sessionStorage.setItem("planner_nav", JSON.stringify({ view, taskTab })); } catch {} };
 try { const sv = JSON.parse(sessionStorage.getItem("planner_nav") || "null"); if (sv && VIEWS.includes(sv.view)) { view = sv.view === "today" ? "diary" : sv.view; } } catch {}
 let calY = new Date().getFullYear(), calM = new Date().getMonth(), calSel = null, calMap = {};
@@ -3859,6 +3887,49 @@ function bizEl() {
   return el;
 }
 
+/* ---------- 장부 (12-28 찬진: 매출과 비용을 한 화면에서) ----------
+   숫자는 매출 시트 「장부」 탭에서 온다. 사업_현황.py 가 하루 한 번 읽어 coach 표(로그인해야 읽힘)에 book 으로 올린다. 여기에는 금액을 적지 않는다. */
+let bookY = null, bookM = 0;   // bookM 0 = 한 해 전체
+const BOOK_KINDS = ["수수료와 원가", "구독료", "월세", "전기세", "가스비", "장비", "그 밖"];
+function renderBook() {
+  if (view !== "book") return;
+  const list = $("list"), b = growthCoach && growthCoach.book, e = escapeHtml;
+  list.innerHTML = "";
+  if (!b || !(b.in || []).length) { list.innerHTML = '<div class="pb-empty">장부를 못 읽었어요. 로그인했는지 확인하고 다시 열어 주세요.</div>'; return; }
+  const now = todayStr(), won = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v)).toLocaleString("ko-KR") + "원", md = d => `${+d.slice(5, 7)}월 ${+d.slice(8, 10)}일`;
+  const years = [...new Set([...b.in, ...b.out].map(r => +r[0].slice(0, 4)))].sort();
+  if (!bookY) bookY = years.includes(+now.slice(0, 4)) ? +now.slice(0, 4) : years[years.length - 1];
+  const pick = m => { const k = m ? `${bookY}-${String(m).padStart(2, "0")}` : String(bookY);
+    const i = b.in.filter(r => r[0].startsWith(k)), o = b.out.filter(r => r[0].startsWith(k));
+    const s = i.reduce((a, r) => a + r[3], 0), fee = i.reduce((a, r) => a + r[4], 0), c = fee + o.reduce((a, r) => a + r[5], 0);
+    return { i, o, s, fee, c, left: s - c }; };
+  const p = pick(bookM), last = bookY === +now.slice(0, 4) ? +now.slice(5, 7) : 12;
+  const noCost = [...Array(last)].map((_, i) => i + 1).filter(m => { const x = pick(m); return x.i.length && !x.o.length; });
+  const wait = bookM ? noCost.includes(bookM) : noCost.length > 0;
+  const kinds = BOOK_KINDS.map(k => { const rows = k === BOOK_KINDS[0] ? p.i.filter(r => r[4]).map(r => [r[0], k, r[1], r[4], 1, r[4]]) : p.o.filter(r => (BOOK_KINDS.includes(r[1]) ? r[1] : "그 밖") === k);
+    return { k, rows, v: rows.reduce((a, r) => a + r[5], 0) }; }).filter(x => x.rows.length || (!bookM && x.k === "장비"));
+  const top = Math.max(1, ...kinds.map(x => x.v));
+  const el = document.createElement("div"); el.className = "bk";
+  el.innerHTML = `
+    <div class="bk-nav"><div><button type="button" data-go="-1" aria-label="이전">&lt;</button><b>${bookM ? `${bookY}년 ${bookM}월` : `${bookY}년`}</b><button type="button" data-go="1" aria-label="다음">&gt;</button></div>
+      <div><button type="button" data-all="1" class="${bookM ? "" : "on"}">한 해</button><button type="button" data-all="0" class="${bookM ? "on" : ""}">한 달</button></div></div>
+    <section class="yg"><div class="fd-sum"><div><small>매출</small><b>${won(p.s)}</b></div><div><small>비용</small><b>${won(p.c)}</b></div><div><small>남은 돈</small><b class="${p.left < 0 ? "minus" : "plus"}">${won(p.left)}</b></div></div>
+      ${wait ? `<div class="bk-note">${bookM ? "이 달" : noCost.map(m => m + "월").join(", ")} 비용은 아직 안 넣었어요. 다음 달 1일에 지출을 정리하면 들어와요.</div>` : ""}</section>
+    <div class="bk-cols">
+      <section class="yg"><div class="bk-h"><b>매출</b><b>${won(p.s)}</b></div>${bookM
+        ? p.i.slice().reverse().map(r => `<div class="bk-r"><span>${e(r[1])}<br><small>${md(r[0])}, ${e(r[2])}</small></span><b>${won(r[3])}</b></div>`).join("") || '<div class="bk-note">들어온 돈이 없어요</div>'
+        : [...Array(last)].map((_, i) => last - i).map(m => { const x = pick(m); return `<button type="button" class="bk-r" data-m="${m}"><span>${m}월 <small>${x.i.length}건</small></span><b>${won(x.s)}<br><small>${x.o.length ? `남은 돈 ${won(x.left)}` : `비용 넣기 전`}</small></b></button>`; }).join("")}</section>
+      <section class="yg"><div class="bk-h"><b>비용</b><b>${won(p.c)}</b></div>${kinds.map(x => `<details><summary class="bk-r"><span>${x.k} <small>${x.rows.length ? x.rows.length + "건" : "아직 없음"}</small></span><b>${won(x.v)}</b><u><s style="width:${Math.max(0, x.v / top * 100).toFixed(1)}%"></s></u></summary>
+          <div class="bk-in">${x.rows.slice().reverse().map(r => `<div class="bk-r"><span>${e(r[2])}<br><small>${md(r[0])}${r[4] < 1 ? `, 낸 돈 ${won(r[3])}의 ${Math.round(r[4] * 100)}%` : ""}</small></span><b>${won(r[5])}</b></div>`).join("")}</div></details>`).join("") || '<div class="bk-note">적은 비용이 없어요</div>'}</section>
+    </div>`;
+  const go = el.querySelectorAll("[data-go]"), at = d => { let y = bookY, m = bookM; if (!m) y += d; else { m += d; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } } return [y, m]; };
+  const ok = ([y, m]) => years.includes(y) && !(y === +now.slice(0, 4) && m > +now.slice(5, 7));
+  go.forEach(x => { const t = at(+x.dataset.go); x.disabled = !ok(t); x.addEventListener("click", () => { [bookY, bookM] = t; renderBook(); }); });
+  el.querySelectorAll("[data-all]").forEach(x => x.addEventListener("click", () => { bookM = x.dataset.all === "1" ? 0 : (bookM || last); renderBook(); }));
+  el.querySelectorAll("[data-m]").forEach(x => x.addEventListener("click", () => { bookM = +x.dataset.m; renderBook(); window.scrollTo(0, 0); }));
+  list.appendChild(el);
+}
+
 function todayTasksEl() {
   const today = todayStr(), dow = new Date(today + "T00:00:00").getDay();
   const isDaily = t => t.repeat_days && t.repeat_days.length === 7 && !(t.sub_total > 0);
@@ -4861,6 +4932,13 @@ function render() {
     document.querySelector(".quick").style.display = "none";
     $("quickHint").style.display = "none";
     loadPublish().then(renderPublish);
+    return;
+  }
+  if (view === "book") {
+    $("viewTitle").textContent = "장부";
+    document.querySelector(".quick").style.display = "none";
+    $("quickHint").style.display = "none";
+    (growthCoach && growthCoach.book ? Promise.resolve() : loadGrowth()).then(renderBook);
     return;
   }
 
