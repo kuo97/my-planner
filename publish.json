@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:36+09:00",
+ "updated": "2026-12-29T11:07+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9460,7 +9460,8 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
+     "at": "2026-12-29T21:00:00+09:00",
      "due": "2026-12-29T21:00:00+09:00",
      "ready": false
     }
@@ -10706,7 +10707,7 @@
      "who": "session",
      "due": "2026-12-29T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-29T09:00:00+09:00",
      "url": "https://youtu.be/G7F6LvQmzhk"
     },
@@ -10714,10 +10715,11 @@
      "who": "session",
      "due": "2026-12-29T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "17_시베리안 함정",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-29T09:01:20+09:00"
     }
    }
   },
