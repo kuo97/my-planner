@@ -3023,6 +3023,7 @@ const suwonDates = () => gcalEvents.filter(e => e.title.includes("수원") && !e
 /* ---------- 생활 주기 (2026-12-29 찬진: "주기적으로 하는 것들은 얼마에 한 번씩 하는지 한눈에, 장황하지 않게") ----------
    하는 일 = 앱 기록(이발, 파마, 쓰레기, 운동, 배달) + 구글 캘린더 + coach 표 cycle.do(앱에 적기 전 옛 날짜).
    사는 물건 = coach 표 cycle.buy. 쿠팡 주문을 읽어 .claude/scheduled-tasks/생활주기/생활주기.py 가 올린다. 여기에는 물건 이름을 적지 않는다.
+   값을 견주는 기록 = coach 표 cycle.more [{h, s, rows:[{n, a, d, z, lines}]}]. 제목과 내용 모두 자료에서 온다.
    간격은 모두 중앙값. 줄을 누르면 지난 간격이 펼쳐진다. */
 const cycleOpen = {}; let cycleMore = false;
 const addDays = (d, n) => { const x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + n); return dateStr(x); };
@@ -3044,7 +3045,7 @@ function cycleRows() {
   return { doing, buy, at: cy.at || "" };
 }
 function cycleCard() {
-  const { doing, buy, at } = cycleRows(); if (!doing.length && !buy.length) return null;
+  const { doing, buy, at } = cycleRows(); if (!doing.length && !buy.length && !((growthCoach && growthCoach.cycle && growthCoach.cycle.more) || []).length) return null;
   const today = todayStr(), soon = addDays(today, 3), md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, e = escapeHtml;
   const row = x => { const g = gapsOf(x.d).slice(-6);
     const next = x.rest ? "뜸함" : !x.nx ? "" : x.nx <= today ? "지금쯤" : md(x.nx);
@@ -3052,11 +3053,14 @@ function cycleCard() {
       <div class="cy-d"${cycleOpen[x.n] ? "" : " hidden"}>${[x.note ? e(x.note) : "", x.c > 1 ? `지난 간격 ${g.join(", ")}일` : "간격은 한 번 더 기록하면 나와요", x.c === 2 ? "두 번뿐이라 어림이에요" : ""].filter(Boolean).join("<br>")}</div>`; };
   /* 바로 보이는 것 = 찬진이 고른 물건(top)과 사흘 안에 살 것. 나머지는 접어 둔다 */
   const top = buy.filter(x => x.top || (x.c > 2 && !x.rest && x.nx <= soon)), rest = buy.filter(x => !top.includes(x));
+  const more = ((growthCoach && growthCoach.cycle && growthCoach.cycle.more) || []).map(s => `<div class="cy-s">${e(s.h)}<small>${e(s.s || "")}</small></div>` + s.rows.map(x =>
+    `<button type="button" class="cy-r" data-n="${e(x.n)}" aria-expanded="${!!cycleOpen[x.n]}"><b>${e(x.n)}</b><span>${e(x.a)}</span><span>${md(x.d)}</span><em>${e(x.z)}</em></button>
+      <div class="cy-d"${cycleOpen[x.n] ? "" : " hidden"}>${x.lines.map(e).join("<br>")}</div>`).join("")).join("");
   const el = document.createElement("section"); el.className = "cal-card cy";
   el.innerHTML = `<div><div class="cy-h"><b>생활 주기</b><span>며칠마다</span><span>마지막</span><span>다음</span></div>
     ${doing.map(row).join("")}</div>
     <div>${buy.length ? `<div class="cy-s">쿠팡에서 사는 것${at ? `<small>${md(at)} 읽음</small>` : ""}</div>${top.map(row).join("")}` : ""}
-    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}</div>`;
+    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}${more}</div>`;
   el.querySelectorAll(".cy-r").forEach(b => b.addEventListener("click", () => { const on = cycleOpen[b.dataset.n] = !cycleOpen[b.dataset.n]; b.nextElementSibling.hidden = !on; b.setAttribute("aria-expanded", on); }));
   const m = el.querySelector(".cy-m"); if (m) m.addEventListener("click", () => { cycleMore = !cycleMore; el.querySelector(".cy-x").hidden = !cycleMore; m.textContent = cycleMore ? "접기" : `나머지 ${rest.length}개`; });
   return el;
