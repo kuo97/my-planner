@@ -2618,7 +2618,7 @@ function exerciseStatsEl() {
 
 /* ---------- 오늘 운동 제안 ----------
    일기의 운동 기록(exercise_note: "벤치프레스 55kg 6×5, 렛풀다운 32kg 12×4 + 러닝 5km")을 읽어서
-   ① 가장 오래 안 한 날(가슴→등→다리 순서) ② 종목별 무게 = 마지막으로 든 무게 그대로(11-04 찬진: 올리는 건 내가 알아서 —
+   ① 가장 오래 쉰 부위(섞는 날 포함, planWorkout) ② 종목별 무게 = 마지막으로 든 무게 그대로(11-04 찬진: 올리는 건 내가 알아서 —
    자동 올리기·낮추기 없음)를 정한다. 판단 규칙은 모두 여기 있어서 Claude 없이 바로 나온다. */
 let workoutLog = []; // [{d, note}] 최근 1년, 날짜 오름차순 (11-04: 오래 쉰 종목도 마지막 무게를 기억하게 60일 → 1년)
 async function loadWorkoutLog() {
@@ -2629,20 +2629,23 @@ async function loadWorkoutLog() {
     workoutLog = (data || []).filter(r => (r.exercise_note || "").trim()).map(r => ({ d: r.on_date, note: r.exercise_note }));
   } catch {}
 }
-const DAY_LABEL = { chest: "가슴 날", back: "등 날", legs: "다리 날", boost: "보강 날" };
-/* 보강 날(4일째) — 매주 코칭이 정한 보강 종목만 모은 가벼운 날. 이 종목들로만 이뤄진 기록은 가슴→등→다리 순환에 넣지 않는다 */
-const BOOST_POOL = ["펙덱플라이", "케이블푸쉬다운", "사이드레터럴레이즈", "리버스펙덱플라이", "케이블이두컬", "라잉트라이셉스"];
+const DAY_LABEL = { chest: "가슴 날", back: "등 날", legs: "다리 날", chest_legs: "가슴+다리", back_legs: "등+다리" };
+const PART_NAME = { chest: "가슴", back: "등", legs: "다리" };
 const DAY_ORDER = ["chest", "back", "legs"];
 /* 하루 4종목 (2026-10-14 찬진: "하루에 다 하면 스트레스 — 3분할로 계속 돌면서 적절히 섞어서").
    날마다 하는 '기본' 2개 + 보조 풀에서 '가장 오래 안 한' 2개를 돌려 고른다. 코칭 보강 종목(풀오버·펙덱·레터럴·리버스펙덱)도 이 풀에 섞여 있어 따로 '보강 날'이 없다. */
-const DAY_CORE = { chest: ["벤치프레스", "인클라인 덤벨프레스"], back: ["티바로우", "렛풀다운"], legs: ["V스쿼트 머신", "덤벨 RDL"] };
+const DAY_CORE = { chest: ["벤치프레스", "인클라인 덤벨프레스"], back: ["티바로우", "렛풀다운"], legs: ["V스쿼트 머신", "덤벨 RDL"],
+  /* 섞는 날(12-29 찬진: "가슴이랑 다리, 등이랑 다리 섞이는 날도 있으니까") = 실제로 해 온 구성. 등+다리에는 RDL 대신 레그컬(티바로우와 RDL 이 둘 다 허리를 씀) */
+  chest_legs: ["벤치프레스", "V스쿼트 머신", "인클라인 덤벨프레스", "덤벨 RDL"], back_legs: ["티바로우", "V스쿼트 머신", "렛풀다운", "레그컬"] };
 const DAY_POOL = {   // 칸(묶음)마다 하나씩 — 같은 부위만 4개 되지 않게 섞는다. 다리 날엔 어깨(찬진 10-14: "다리랑 어깨를 같이")
   chest: [["펙덱플라이"], ["사이드레터럴레이즈", "케이블이두컬"]],   // 덤벨 풀오버는 뺌(찬진 10-18: 위험해 보임)
   back: [["시티드로우"], ["리버스펙덱플라이", "라잉트라이셉스"]],
   legs: [["시티드 덤벨 숄더프레스", "사이드레터럴레이즈"], ["라잉트라이셉스", "케이블푸쉬다운", "케이블이두컬"]],   // 팔·어깨는 다리 날에 가장 쉬어 있다. 가슴 날엔 삼두를, 등 날엔 이두를 넣지 않는다(찬진 10-13·14)
+  chest_legs: [["사이드레터럴레이즈", "펙덱플라이", "케이블이두컬"]],   // 섞는 날은 큰 운동이 넷이라 보조는 하나만(20세트 안쪽)
+  back_legs: [["리버스펙덱플라이", "사이드레터럴레이즈", "케이블푸쉬다운"]],
 };
 /* 기본 추천엔 안 넣고 '다른 운동' 버튼에만 두는 종목 — 다리 날 세 번째 다리 운동(찬진 10-14: 스쿼트·RDL 두 개로 다리 힘을 다 써서 레그프레스는 못 함) */
-const DAY_EXTRA = { legs: ["레그프레스", "레그컬", "카프레이즈"] };
+const DAY_EXTRA = { legs: ["레그프레스", "레그컬", "카프레이즈"], chest_legs: ["시티드 덤벨 숄더프레스", "레그컬", "카프레이즈"], back_legs: ["시티드로우", "케이블이두컬", "덤벨 RDL", "카프레이즈"] };
 const poolNames = k => [...(DAY_POOL[k] || []).flat(), ...(DAY_EXTRA[k] || [])];
 function dayKeyOf(name) {
   const hit = EXERCISE_ROUTINES.find(r => r.items.some(i => i.name === name));
@@ -2714,14 +2717,23 @@ function memoForPosition(memo, first) {
   if (!first) return rest.join(" · ");
   return (has ? parts : [...rest, "워밍업 가볍게 10회 → 중간 무게 5회"]).join(" · ");
 }
-function workoutSessions() {
-  return workoutLog.map(r => {
-    const { items, run } = parseWorkoutNote(r.note), cnt = {};
-    items.forEach(i => { const k = dayKeyOf(i.name); if (k) cnt[k] = (cnt[k] || 0) + 1; });
-    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-    const isBoost = items.length >= 2 && items.every(i => BOOST_POOL.includes(i.name));
-    return { d: r.d, items, run, key: isBoost ? "boost" : (top && (top[1] >= 2 || items.length <= 2) ? top[0] : null) };
+/* 그날 한 부위를 모두 센다(12-29: 하루를 한 부위로만 세서 가슴과 다리를 같이 한 날이 '가슴 날'로만 잡히던 것을 고침).
+   큰 운동을 3세트 넘게 했거나 작은 운동만 6세트 넘게 했으면 그 부위를 한 날. 어깨와 팔, 종아리만 한 것은 세지 않는다 */
+const PART_MAIN = { chest: /벤치|인클라인|디클라인|체스트|덤벨\s*프레스|딥스|푸[쉬시]\s*업|팔굽혀/, back: /로우|풀\s*다운|풀업|턱걸이|데드리프트/, legs: /스쿼트|RDL|루마니안|레그\s*프레스|런지|힙\s*쓰러스트/i };
+const PART_SMALL = { chest: /플라이|펙덱|크로스오버/, back: /풀오버|암\s*풀/, legs: /레그\s*(컬|익스텐션)/ };
+function partsOf(items) {
+  const n = { chest: 0, back: 0, legs: 0 };   // 6점이면 한 날: 큰 운동 1세트 = 2점, 작은 운동 1세트 = 1점
+  items.forEach(i => {
+    if (/숄더|리버스/.test(i.name)) return;
+    const s = (splitReps(i.reps) || { s: 3 }).s;
+    const k = DAY_ORDER.find(k => PART_MAIN[k].test(i.name)), m = DAY_ORDER.find(k => PART_SMALL[k].test(i.name));
+    if (k) n[k] += s * 2; else if (m) n[m] += s;
   });
+  return DAY_ORDER.filter(k => n[k] >= 6);
+}
+const partsLabel = ps => ps.length === 1 ? DAY_LABEL[ps[0]] : ps.map(k => PART_NAME[k]).join("+");
+function workoutSessions() {
+  return workoutLog.map(r => { const { items, run } = parseWorkoutNote(r.note); return { d: r.d, items, run, parts: partsOf(items) }; });
 }
 /* 주간 코칭이 정한 '이번 주 운동 조정'(Supabase coach 표 → growthCoach.workout). 기간(from~to) 안에서만 적용된다.
    { from, to, focus, notes[], setDelta:{종목:±세트}, boost:[{name,reps}], hold:[종목] } */
@@ -2731,31 +2743,30 @@ function coachWorkout() {
 }
 function planWorkout() {
   const today = todayStr(), ss = workoutSessions(), cw = coachWorkout();
-  const lifted = ss.filter(s => s.key), rot = lifted.filter(s => s.key !== "boost"), last = {};
-  lifted.forEach(s => { last[s.key] = s.d; });
+  const lifted = ss.filter(s => s.parts.length), last = {};
+  lifted.forEach(s => s.parts.forEach(k => { last[k] = s.d; }));
   const doneToday = lifted.find(s => s.d === today) || null;
-  const prev = rot.filter(s => s.d !== today).slice(-1)[0] || null;
-  const base = (doneToday && doneToday.key !== "boost" ? doneToday : null) || prev, from = base ? DAY_ORDER.indexOf(base.key) : -1;
-  const dist = k => ((DAY_ORDER.indexOf(k) - from + 3) % 3) || 3;   // 직전 날 다음 순서일수록 작다
-  const rec = DAY_ORDER.slice().sort((a, b) => (last[a] || "").localeCompare(last[b] || "") || dist(a) - dist(b))[0];
-  const hasBoost = !!(cw && cw.boost && cw.boost.length);
-  const sinceBoost = rot.filter(s => s.d > (last.boost || "")).length;            // 마지막 보강 날 뒤로 한 운동 횟수
-  const boostRec = false;                                                            // 보강 종목은 이제 날마다 보조 풀에 섞여 돈다(별도 보강 날 없음)
-  const dayList = DAY_ORDER;
+  const prev = lifted.filter(s => s.d !== today).slice(-1)[0] || null;
+  /* 가장 오래 쉰 부위부터. 요즘 다리를 섞어 했으면(최근 6번 가운데 한 번이라도) 가슴과 등 가운데 오래 쉰 쪽에 다리를 붙인다. 다리는 3일 쉰 뒤에만 */
+  const gap = k => last[k] ? dayDiff(today, last[k]) + (doneToday ? 1 : 0) : 999;
+  const oldest = ks => ks.slice().sort((a, b) => gap(b) - gap(a))[0];
+  const mixes = lifted.slice(-6).some(s => s.parts.length > 1 && s.parts.includes("legs"));
+  const upper = oldest(["chest", "back"]);
+  const rec = !mixes ? oldest(DAY_ORDER) : gap("legs") < 3 ? upper : gap(upper) < 2 ? "legs" : upper + "_legs";
+  const dayList = [...DAY_ORDER, "chest_legs", "back_legs"];
   const days = new Set(ss.map(s => s.d));
   for (let i = 0; i <= 13; i++) { const c = new Date(); c.setDate(c.getDate() - i); if (sportEventsOn(dateStr(c)).length) days.add(dateStr(c)); }   // 캘린더 운동 일정도 최근 운동일에 넣는다
   let streak = 0; const cur = new Date(); if (!days.has(today)) cur.setDate(cur.getDate() - 1);
   while (days.has(dateStr(cur))) { streak++; cur.setDate(cur.getDate() - 1); }
   const lines = [];
   if (streak >= 5) lines.push(`<span class="warn">${streak}일 연속 운동했어요</span> — 몸이 가벼우면 계속 가도 돼요. 무겁고 피곤하면 ${doneToday ? "내일은" : "오늘은"} 쉬거나 걷기만.`);
-  if (boostRec) lines.push("가슴·등·다리를 한 바퀴 돌았어요 → 다음은 <b>보강 날</b>(코칭이 정한 보강 종목, 가볍게).");
   if (!lifted.length) lines.push("아직 웨이트 기록이 없어요. 이 목록으로 시작하고, 기록이 쌓이면 지난 무게를 기준으로 올릴 때를 알려줘요.");
   else {
-    if (prev) lines.push(`직전 운동은 ${DAY_LABEL[prev.key]}(${agoText(dayDiff(today, prev.d))}) → 다음 차례는 <b>${DAY_LABEL[rec]}</b>${last[rec] ? ` (마지막 ${agoText(dayDiff(today, last[rec]))})` : " (기록 없음)"}.`);
+    if (prev) lines.push(`직전 운동은 ${partsLabel(prev.parts)}(${agoText(dayDiff(today, prev.d))}), ${doneToday ? "다음" : "오늘"}은 <b>${DAY_LABEL[rec]}</b> 차례예요.`);
     const lg = last.legs ? dayDiff(today, last.legs) : null;
-    if (rec !== "legs" && lifted.length >= 3 && (lg == null || lg >= 9)) lines.push(`다리 날이 ${lg == null ? "아직 한 번도 없어요" : lg + "일째 비었어요"} — 하체는 빠지기 쉬우니 다음엔 꼭.`);
+    if (!rec.includes("legs") && lifted.length >= 3 && (lg == null || lg >= 9)) lines.push(`다리 날이 ${lg == null ? "아직 한 번도 없어요" : lg + "일째 비었어요"} — 하체는 빠지기 쉬우니 다음엔 꼭.`);
   }
-  return { ss, last, doneToday, prev, rec: boostRec ? "boost" : rec, days: dayList, cw, streak, lines };
+  return { ss, last, doneToday, prev, rec, days: dayList, cw, streak, lines };
 }
 /* 종목별 마지막으로 든 무게 — 다음 운동은 최소 이 무게로 시작한다 (11-04 찬진: "점진적 과부하로 무게 늘리는 건 내가 알아서") */
 function lastLift(name, before) {
@@ -2819,7 +2830,7 @@ function workoutSuggestView(plan, sel, open, skip) {
   const isAlt = i => skip.has(i.name) && !fat.why[i.name];   // 오늘 안 하는 운동은 줄 대신 아래 작은 버튼으로
   const chosen = items.filter(i => !skip.has(i.name));
   const total = chosen.reduce((a, i) => { const sp = splitReps(i.reps); return a + (sp ? sp.s : 0); }, 0);
-  const head = plan.doneToday ? `오늘 ${DAY_LABEL[plan.doneToday.key]} 완료 ✅ · 다음은 ${DAY_LABEL[plan.rec]}` : `${DAY_LABEL[plan.rec]} 차례`;
+  const head = plan.doneToday ? `오늘 ${partsLabel(plan.doneToday.parts)} 완료 ✅ · 다음은 ${DAY_LABEL[plan.rec]}` : `${DAY_LABEL[plan.rec]} 차례`;
   const html = `<details class="wk-sg"${open ? " open" : ""}><summary>💪 <b>오늘 운동 제안</b> <small>${head}</small></summary>
     ${plan.lines.length ? `<div class="wk-why">${plan.lines.join("<br>")}</div>` : ""}
     <div class="wk-days">${plan.days.map(k => `<button type="button" data-k="${k}" class="${k === sel ? "on" : ""}">${DAY_LABEL[k]}${k === plan.rec ? " ★" : ""}${plan.last[k] ? ` <small>${agoText(dayDiff(today, plan.last[k]))}</small>` : ""}</button>`).join("")}</div>
