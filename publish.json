@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:05+09:00",
+ "updated": "2026-12-29T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9387,7 +9387,7 @@
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/EE_ehitmb9Q",
      "publishAt": "2026-12-29T03:30:00Z",
      "due": "2026-12-29T19:00:00+09:00",
@@ -9408,7 +9408,7 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/ZXrQkvGGq0A",
      "publishAt": "2026-12-29T10:00:00Z",
      "due": "2026-12-29T19:00:00+09:00",
@@ -9443,7 +9443,7 @@
    "channels": {
     "youtube": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/ceazIZ3p3MU",
      "publishAt": "2026-12-29T19:40:00+09:00",
      "due": "2026-12-29T19:00:00+09:00",
@@ -9464,8 +9464,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-29T21:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-29T20:40:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224534620043",
      "due": "2026-12-29T21:00:00+09:00",
      "ready": false
     }
@@ -9786,7 +9787,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/Xom_1vl9g3E",
-     "publishAt": "2027-01-01T21:00:00+09:00",
+     "publishAt": "2027-01-01T12:00:00Z",
      "due": "2027-01-01T19:00:00+09:00",
      "ready": false
     }
@@ -11128,7 +11129,7 @@
      "who": "session",
      "due": "2026-12-29T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-29T21:00:00+09:00",
      "url": "https://youtu.be/shu1oLEGFhY"
     },
@@ -11136,10 +11137,11 @@
      "who": "session",
      "due": "2026-12-29T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/saebyeok-bar-media",
      "name": "11_승진한 친구와 느낌표_아리스토텔레스",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-29T21:01:08+09:00"
     }
    }
   },
