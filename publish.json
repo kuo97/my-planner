@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:59+09:00",
+ "updated": "2026-12-29T18:28+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9417,16 +9417,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-29T17:02:02+09:00",
      "due": "2026-12-29T17:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-29T17:02:02+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-29T17:02:49+09:00",
      "due": "2026-12-29T17:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-29T17:02:49+09:00"
+     "ready": true
     }
    }
   },
@@ -10003,7 +10003,7 @@
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2027-01-04T12:30:00+09:00",
      "ready": true
     },
@@ -11296,7 +11296,7 @@
      "who": "session",
      "due": "2026-12-29T17:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-29T17:00:00+09:00",
      "url": "https://youtu.be/t3I4QDOXPXc"
     }
