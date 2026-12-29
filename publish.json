@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:47+09:00",
+ "updated": "2026-12-30T00:49+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -10136,15 +10136,15 @@
     },
     "instagram": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2027-01-07T21:00:00+09:00",
-     "ready": false
+     "ready": true
     },
     "threads": {
      "who": "session",
-     "status": "todo",
+     "status": "scheduled",
      "due": "2027-01-07T21:00:00+09:00",
-     "ready": false
+     "ready": true
     }
    }
   },
