@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:27+09:00",
+ "updated": "2026-12-29T12:56+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9374,16 +9374,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-29T12:34:06+09:00",
      "due": "2026-12-29T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-29T12:34:06+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-29T12:34:55+09:00",
      "due": "2026-12-29T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-29T12:34:55+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
@@ -9535,7 +9535,8 @@
    "channels": {
     "clip": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
+     "at": "2026-12-30T21:00:00+09:00",
      "due": "2026-12-30T17:00:00+09:00",
      "ready": false
     },
