@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:30+09:00",
+ "updated": "2026-12-30T00:47+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -10111,6 +10111,39 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2027-01-06T21:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2027-01-07_21",
+   "date": "2027-01-07",
+   "time": "21:00",
+   "kind": "작품",
+   "work": "46번 새벽 홈캠",
+   "title": "작품 칸 - 46번 돌잔치 새벽 홈캠 (나만 깬 줄 알았던 새벽)",
+   "memo": "12-30 찬진 '1월 7일로 예약'. 승인본 그대로, 음악 1번 왈츠. 유튜브 고정 댓글은 공개 뒤(메타 pinnedComment). 문의가 목적.",
+   "short": "46번 새벽 홈캠",
+   "prep": [],
+   "channels": {
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/o0obhVbzfgY",
+     "publishAt": "2027-01-07T19:00:00+09:00",
+     "due": "2027-01-07T19:00:00+09:00",
+     "ready": false
+    },
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2027-01-07T21:00:00+09:00",
+     "ready": false
+    },
+    "threads": {
+     "who": "session",
+     "status": "todo",
+     "due": "2027-01-07T21:00:00+09:00",
      "ready": false
     }
    }
