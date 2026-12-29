@@ -9423,9 +9423,10 @@
     },
     "threads": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "due": "2026-12-29T17:00:00+09:00",
-     "ready": true
+     "ready": true,
+     "at": "2026-12-29T17:02:49+09:00"
     }
    }
   },
