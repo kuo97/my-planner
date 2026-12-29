@@ -4915,10 +4915,10 @@ function addGuide(div, task) {
   p.innerHTML = `${g.tel ? `<a class="gd-call" href="tel:${e(g.tel.replace(/[^0-9]/g, ""))}">${e(g.tel)} 전화 걸기</a>` : ""}${g.hours ? `<small>${e(g.hours)}</small>` : ""}
     ${g.say ? `<h5>처음 할 말</h5><div class="gd-say">${e(g.say)}</div>` : ""}
     ${(g.me || []).length ? `<h5>내 상황</h5><ul>${g.me.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}
-    ${(g.ask || []).length ? `<h5>물어볼 것</h5>${g.ask.map((x, i) => `<label><input type="checkbox" data-i="${i}"${asked.includes(i) ? " checked" : ""}><span>${i + 1}. ${e(x)}</span></label>`).join("")}` : ""}
+    ${(g.ask || []).length ? `<h5>물어볼 것</h5>${g.ask.map((x, i) => `<label><input type="checkbox" data-i="${i}"${asked.includes(x) ? " checked" : ""}><span>${i + 1}. ${e(x)}</span></label>`).join("")}` : ""}
     ${g.ref ? `<h5>참고</h5><div class="gd-ref">${e(g.ref)}</div>` : ""}`;
   p.addEventListener("click", ev => ev.stopPropagation());
-  p.addEventListener("change", () => { try { localStorage.setItem(key, JSON.stringify([...p.querySelectorAll("input:checked")].map(x => +x.dataset.i))); } catch {} });
+  p.addEventListener("change", () => { try { localStorage.setItem(key, JSON.stringify([...p.querySelectorAll("input:checked")].map(x => g.ask[+x.dataset.i]))); } catch {} });   // 번호가 아니라 질문 글로 남겨서 질문을 빼거나 더해도 체크가 밀리지 않는다
   b.addEventListener("click", ev => { ev.stopPropagation(); p.hidden = !p.hidden; guideOpen[task.id] = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden)); });
   meta.appendChild(b); body.appendChild(p);
 }
