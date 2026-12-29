@@ -560,6 +560,22 @@
   /* 2026-11-14: 신청 링크 칩 + 지우기(✕) 버튼 + 되돌리기 토스트 */
   .badge.link { background: var(--sage-soft); color: var(--sage); text-decoration: none; cursor: pointer; }
   .badge.link:hover { filter: brightness(0.94); }
+  /* 12-29 할 일 메모: 전화하면서 볼 내용. '메모' 칩을 누르면 그 자리에서 펼쳐진다 */
+  .badge.gd-b { border: 0; font-family: inherit; cursor: pointer; background: var(--sage-soft); color: var(--sage); }
+  .gd { font-size: 14px; line-height: 1.6; color: var(--ink); cursor: default; padding: 4px 0 6px; word-break: keep-all; overflow-wrap: anywhere; }
+  .gd[hidden], .week-col .gd, .week-col .gd-b { display: none; }
+  .gd h5 { margin: 14px 0 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .gd ul { margin: 0; padding-left: 17px; }
+  .gd-call { display: block; text-align: center; padding: 10px; border-radius: 12px; background: var(--sage); color: #fff; font-weight: 700; text-decoration: none; }
+  .gd small { display: block; margin-top: 5px; font-size: 12px; color: var(--muted); }
+  .gd-say { padding: 10px 12px; border-radius: 12px; background: var(--sage-soft); font-weight: 600; }
+  .gd label { display: flex; gap: 9px; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .gd label:first-of-type { border-top: 0; }
+  .gd label input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--sage); }
+  .gd label input:checked + span { color: var(--muted); }
+  .task:has(.gd:not([hidden])) { align-items: flex-start; }
+  .task:has(.gd:not([hidden])) .t-del { align-self: flex-start; }
+  .gd-ref { font-size: 12.5px; color: var(--muted); }
   .task .t-del { flex-shrink: 0; align-self: center; width: 26px; height: 26px; border: none; background: none; color: var(--muted); font-size: 14px; line-height: 1; border-radius: 50%; cursor: pointer; opacity: 0.4; font-family: inherit; }
   .task:hover .t-del, .task .t-del:focus-visible { opacity: 1; }
   .task .t-del:hover { background: var(--danger-soft); color: var(--danger); opacity: 1; }
@@ -4884,6 +4900,29 @@ function subChecklist(task, onDate) {
   return grid;
 }
 
+/* 할 일 메모(12-29): 제목이 같은 할 일에 붙는 볼거리. 내용은 개인 정보라 코드에 적지 않고 coach 표 guide 에서 읽는다
+   guide = [{t 할 일 제목, tel, hours, say, me:[], ask:[], ref}] · 원본 = 루틴현황\할일안내.json · 물어본 표시는 이 기기에만 남는다 */
+const guideOpen = {};
+function addGuide(div, task) {
+  const g = ((growthCoach && growthCoach.guide) || []).find(x => x.t === task.title); if (!g) return;
+  const e = escapeHtml, key = "guide_" + task.id, body = div.querySelector(".body");
+  let asked = []; try { asked = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+  let meta = div.querySelector(".meta");
+  if (!meta) { meta = document.createElement("div"); meta.className = "meta"; div.querySelector(".title").after(meta); }
+  const b = document.createElement("button"), p = document.createElement("div");
+  b.type = "button"; b.className = "badge gd-b"; b.textContent = "📞 메모"; p.className = "gd"; p.hidden = !guideOpen[task.id];
+  b.setAttribute("aria-expanded", String(!p.hidden));
+  p.innerHTML = `${g.tel ? `<a class="gd-call" href="tel:${e(g.tel.replace(/[^0-9]/g, ""))}">${e(g.tel)} 전화 걸기</a>` : ""}${g.hours ? `<small>${e(g.hours)}</small>` : ""}
+    ${g.say ? `<h5>처음 할 말</h5><div class="gd-say">${e(g.say)}</div>` : ""}
+    ${(g.me || []).length ? `<h5>내 상황</h5><ul>${g.me.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}
+    ${(g.ask || []).length ? `<h5>물어볼 것</h5>${g.ask.map((x, i) => `<label><input type="checkbox" data-i="${i}"${asked.includes(i) ? " checked" : ""}><span>${i + 1}. ${e(x)}</span></label>`).join("")}` : ""}
+    ${g.ref ? `<h5>참고</h5><div class="gd-ref">${e(g.ref)}</div>` : ""}`;
+  p.addEventListener("click", ev => ev.stopPropagation());
+  p.addEventListener("change", () => { try { localStorage.setItem(key, JSON.stringify([...p.querySelectorAll("input:checked")].map(x => +x.dataset.i))); } catch {} });
+  b.addEventListener("click", ev => { ev.stopPropagation(); p.hidden = !p.hidden; guideOpen[task.id] = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden)); });
+  meta.appendChild(b); body.appendChild(p);
+}
+
 /* ---------- 렌더 ---------- */
 function taskRow(task, doneOverride, onDate = todayStr()) {
   const isRepeat = task.repeat_days && task.repeat_days.length;
@@ -4941,6 +4980,7 @@ function taskRow(task, doneOverride, onDate = todayStr()) {
     a.addEventListener("click", (e) => e.stopPropagation());
     meta.appendChild(a);
   }
+  addGuide(div, task);
   // 관심 없는 건 ✕ 로 바로 지운다(되돌리기 가능). 반복하는 일은 통째로 지워지니 한 번 더 묻는다
   const delBtn = document.createElement("button");
   delBtn.type = "button"; delBtn.className = "t-del"; delBtn.title = "지우기"; delBtn.textContent = "✕";
