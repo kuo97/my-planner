@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:49+09:00",
+ "updated": "2026-12-30T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -9485,8 +9485,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2026-12-30T12:00:00+09:00",
+     "status": "published",
+     "at": "2026-12-30T12:10:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224534622433",
      "due": "2026-12-30T12:00:00+09:00",
      "ready": false
     }
@@ -9506,20 +9507,20 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-30T12:34:21+09:00",
      "due": "2026-12-30T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-30T12:34:21+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-30T12:35:10+09:00",
      "due": "2026-12-30T12:30:00+09:00",
-     "ready": true,
-     "at": "2026-12-30T12:35:10+09:00"
+     "ready": true
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/mY1X4sWTcdo",
      "publishAt": "2026-12-30T03:30:00Z",
      "due": "2026-12-30T19:00:00+09:00",
@@ -9567,7 +9568,7 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/7mtuZPDx29g",
      "publishAt": "2026-12-30T10:00:00Z",
      "due": "2026-12-30T19:00:00+09:00",
@@ -9588,7 +9589,7 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/5ujD65uAcy8",
      "publishAt": "2026-12-30T10:00:00Z",
      "due": "2026-12-30T19:00:00+09:00",
@@ -9597,16 +9598,16 @@
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-30T21:01:58+09:00",
      "due": "2026-12-30T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-30T21:01:58+09:00"
+     "ready": true
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2026-12-30T21:02:45+09:00",
      "due": "2026-12-30T21:00:00+09:00",
-     "ready": true,
-     "at": "2026-12-30T21:02:45+09:00"
+     "ready": true
     }
    }
   },
@@ -10134,7 +10135,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/o0obhVbzfgY",
-     "publishAt": "2027-01-07T19:00:00+09:00",
+     "publishAt": "2027-01-07T10:00:00Z",
      "due": "2027-01-07T19:00:00+09:00",
      "ready": false
     },
@@ -10833,7 +10834,7 @@
      "who": "session",
      "due": "2026-12-30T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-30T09:00:00+09:00",
      "url": "https://youtu.be/kn-5FMIDerc"
     },
@@ -10841,10 +10842,11 @@
      "who": "session",
      "due": "2026-12-30T09:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/oofchess-media",
      "name": "18_테니슨 갬빗",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2026-12-30T09:00:42+09:00"
     }
    }
   },
@@ -11313,7 +11315,7 @@
      "who": "session",
      "due": "2026-12-30T17:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2026-12-30T17:00:00+09:00",
      "url": "https://youtu.be/t9n-Ewb5GFY"
     }
