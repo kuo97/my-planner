@@ -411,7 +411,7 @@
   .earn small { display: block; color: var(--muted); font-size: 12.5px; }
   .earn em { display: block; font-style: normal; font-size: 12px; color: var(--coral); font-weight: 700; }
   .earn-copy { display: block; margin: 0 0 12px 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-card); font-family: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
-  .bz { border-top: 1px solid var(--line); padding: 11px 0; }
+  .bz { border-top: 1px solid var(--line); padding: 9px 0; }
   .yg-top + .bz { margin-top: 8px; }
   .bz:last-child { padding-bottom: 2px; }
   .bz > summary { cursor: pointer; list-style: none; }
@@ -425,6 +425,10 @@
   .bz-b s { display: block; height: 100%; border-radius: 999px; background: var(--bc); }
   .bz-g { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #7D715F; }
   .bz-g b { font-variant-numeric: tabular-nums; }
+  .bz > summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 5px 10px; }
+  .bz-t { grid-column: 1 / -1; } .bz-g { display: contents; }
+  .bz-g span, .bz-g b { font-size: 12px; color: #7D715F; } .bz-g span { order: 1; } .bz-b { order: 2; min-width: 0; } .bz-g b { order: 3; }
+  .bz > summary .bz-b u { margin: 0; }
   .bz dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 12px; margin: 12px 0 4px; }
   .bz dt { color: #7D715F; white-space: nowrap; min-width: 58px; }
   .bz dd { margin: 0; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
@@ -843,6 +847,33 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---------- 일기 탭의 세 줄: 운동, 일기, 날씨 (2027-01-02: 접힌 때는 한 줄씩, 누르면 펼침) ---------- */
+  .dcard.dx { padding: 2px 16px; }
+  .dx-h { width: 100%; display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border: 0; background: none; font: inherit; font-size: 13.5px; line-height: 1.55; color: var(--ink); text-align: left; cursor: pointer; }
+  .dx-h > b { flex: none; width: 30px; font-size: 14px; }
+  .dx-h > span { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-break: keep-all; }
+  .dx-h[aria-expanded="true"] > span { display: block; white-space: pre-line; }
+  .dx-h > small { flex: none; font-size: 12px; color: var(--muted); }
+  .dx-h .dim { color: var(--muted); }
+  .dx-h:focus-visible { outline: 2px solid var(--coral); outline-offset: -2px; border-radius: 8px; }
+  .dx-h:not(:first-child) { border-top: 1px solid var(--line); }
+  .dx-b { padding: 2px 0 16px; }
+  .dx-b[hidden] { display: none; }
+  .dx-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  [data-b="wk"] .dx-bar { margin: 10px 0 0; }
+  .dx-b .diary-input { min-height: 76px; }
+  .dx-t { font-size: 12.5px; color: var(--muted); margin: 16px 0 8px; }
+  .dx-b > .dcard, .dx-b .wx-card { border: 0; padding: 0; margin: 14px 0 0; background: none; animation: none; }
+  .dx-past { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .dx-past button { border: 0; background: none; color: var(--coral); font: inherit; font-weight: 700; cursor: pointer; padding: 4px 0; }
+  .day-log { font-size: 13.5px; line-height: 1.65; white-space: pre-line; word-break: keep-all; margin: 0 0 10px; }
+  .wk-act { display: flex; gap: 8px; margin-top: 12px; }
+  .wk-act button, .wk-save { flex: 1; padding: 10px; border: 1.5px solid var(--sage); border-radius: 10px; background: none; color: #4b7f63; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .wk-act .wk-done, .wk-save { background: var(--sage); color: #fff; }
+  .wk-act button:disabled { opacity: .4; cursor: default; }
+  .wk-save { width: 100%; margin-top: 10px; }
+  .wk-back { margin-top: 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; padding: 4px 0; }
+
   /* ---------- 일기 ---------- */
   .dcard {
     background: var(--paper-card); border: 1.5px solid var(--line);
@@ -1077,7 +1108,7 @@
   .meal-add button { border: 1.5px solid var(--line); background: var(--paper-card); color: var(--ink); border-radius: 999px; padding: 2px 11px; font: inherit; font-size: 12.5px; cursor: pointer; }
   .meal-add button:hover { border-color: var(--sage); }
   .exercise-input:disabled { opacity: 0.5; cursor: not-allowed; }
-  .exercise-presets.closed .ex-chip:not(.run-chip):not(.on) { display: none; }
+  .exercise-presets.closed .ex-chip:not(.run-chip) { display: none; }
   .ex-more { border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 12.5px; padding: 6px 8px; cursor: pointer; }
   .exercise-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .ex-chip {
@@ -1139,48 +1170,32 @@
   .cw-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 
   /* ---------- 오늘 운동 제안 ---------- */
-  .wk-sg { margin-top: 10px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper-card); padding: 8px 12px; }
-  .wk-sg > summary { cursor: pointer; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-  .wk-sg > summary::before { content: "▸"; color: var(--muted); font-size: 12px; width: 12px; }
-  .wk-sg[open] > summary::before { content: "▾"; }
-  .wk-sg > summary::-webkit-details-marker { display: none; }
-  .wk-sg > summary small { color: var(--muted); font-weight: 600; margin-left: 4px; }
   .wk-why { font-size: 12.5px; color: var(--ink); line-height: 1.55; margin: 8px 0 6px; }
   .wk-why .warn { color: var(--danger); font-weight: 700; }
   .wk-days { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
   .wk-days button { padding: 5px 11px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-family: 'Gaegu', sans-serif; font-weight: 700; font-size: 12.5px; color: var(--muted); cursor: pointer; }
   .wk-days button small { font-weight: 600; opacity: 0.8; }
   .wk-days button.on { background: var(--sage); border-color: var(--sage); color: white; }
-  .wk-row { padding: 7px 0; border-bottom: 1.5px dashed var(--line); display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: baseline; }
-  .wk-row b { font-size: 13.5px; }
-  .wk-row .wk-w { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .wk-row .wk-w.up { color: var(--sage); }
-  .wk-row small { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .wk-row { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 52px; gap: 0 8px; align-items: baseline; }
+  .wk-row b { font-size: 13.5px; min-width: 0; }
+  .wk-row .wk-w { font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .wk-row small { font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
   .wk-alts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 2px; }
   .wk-alts small { color: var(--muted); font-size: 11px; margin-right: 2px; }
   .wk-alt { border: 1.5px dashed var(--line, #e6dccb); background: transparent; color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
   .wk-alt:hover { color: var(--text, #333); }
-  .wk-fill { width: 100%; margin-top: 10px; padding: 9px; border: none; border-radius: 10px; background: var(--sage); color: white; font-family: 'Gaegu', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; }
-  .wk-fill:active { transform: scale(0.98); }
-  .wk-fill:disabled { opacity: .4; cursor: default; }
   .wk-row { cursor: pointer; }
-  .wk-row .wk-ck { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 6px; border: 1.5px solid var(--sage); border-radius: 5px; background: var(--sage); color: #fff; font-size: 11px; line-height: 1; vertical-align: -2px; }
-  .wk-row.off { opacity: .42; }
-  .wk-row.off .wk-ck { background: transparent; color: transparent; border-color: var(--muted); }
-  .wk-row.off b, .wk-row.off .wk-w { text-decoration: line-through; }
-  .wk-row .wk-no { display: inline-block; min-width: 18px; color: var(--sage); font-weight: 700; }
-  .wk-row .wk-why { color: #8a7a62; font-style: italic; }
   .rt-ord { display: inline-flex; align-items: center; gap: 2px; margin-right: 7px; vertical-align: middle; }
   .rt-ord b { min-width: 16px; text-align: center; color: var(--sage); font-size: 14px; }
   .rt-mv { border: 0; background: none; color: var(--muted); font-size: 10px; line-height: 1; padding: 4px 3px; cursor: pointer; }
   .rt-mv:hover { color: var(--sage); }
   .rt-rec { margin-left: 6px; font-size: 10.5px; color: var(--coral); font-weight: 700; white-space: nowrap; }
   .rt-sort.ok { border-style: solid; border-color: transparent; background: transparent; color: var(--muted); cursor: default; font-weight: 600; }
+  .rt-sort[hidden] { display: none !important; }
   .rt-sort { display: block; width: 100%; margin: 8px 0 2px; padding: 7px; border: 1.5px dashed var(--sage); border-radius: 10px; background: transparent; color: var(--sage); font-family: 'Gaegu', sans-serif; font-weight: 700; font-size: 13px; cursor: pointer; }
   .wk-coach { margin: 8px 0 2px; padding: 8px 10px; border-radius: 10px; background: var(--sage-soft); font-size: 12.5px; line-height: 1.55; }
   .wk-row .wk-coachtag { color: var(--sage); font-weight: 700; }
-  .wk-row small.wk-warn { color: var(--danger); font-weight: 600; }
-  .wk-foot { font-size: 11.5px; color: var(--muted); margin-top: 7px; text-align: center; }
+
 
   /* ---------- 루틴 에디터 (운동별 무게 조절) ---------- */
   .routine-editor {
@@ -1215,6 +1230,7 @@
     display: flex; align-items: center; justify-content: center; margin-left: 2px;
   }
   .rt-del:hover { color: var(--danger); }
+  @media (max-width: 430px) { .rt-ctrl { gap: 4px; width: 100%; } .rt-w { min-width: 42px; white-space: nowrap; } .rt-w.sets { min-width: 0; } .rt-reps { min-width: 0; font-size: 11px; white-space: nowrap; } .rt-del { margin-left: auto; } }
   .routine-add { display: flex; gap: 7px; padding: 10px 0 6px; }
   .rt-add-input {
     flex: 1; padding: 8px 12px; border: 1.5px solid rgba(111,168,138,0.5); border-radius: 10px;
@@ -1566,7 +1582,7 @@ function pastEntryDetail(e) {
     ${e.steps ? `<div class="pe-feel pe-steps">👟 ${Number(e.steps).toLocaleString()}걸음</div>` : ""}
     ${cityChipsHtml(e.city_notes)}
     ${e.photos && e.photos.length ? `<div class="past-photos">${e.photos.map(p => `<img src="${p.url}" alt="">`).join("")}</div>` : ""}`;
-  el.querySelector(".pe-body").textContent = e.content || "";
+  el.querySelector(".pe-body").textContent = [e.content, dayLog(e.on_date)].filter(Boolean).join("\n\n");
   const peMeals = el.querySelector(".pe-meals"); if (peMeals) peMeals.textContent = "🍚 " + e.meals;
   return el;
 }
@@ -1928,7 +1944,8 @@ async function saveDiary() {
   const { error } = await sb.from("diary").upsert(row, { onConflict: "user_id,on_date" });
   if (error) { toast("저장 실패: " + error.message); return; }
   clearDiaryDraft(editDate);
-  toast(editDate === todayStr() ? "오늘 일기를 저장했어요" : editDate === yesterdayStr() ? "어제 일기를 저장했어요" : `${Number(editDate.slice(5, 7))}월 ${Number(editDate.slice(8))}일 일기를 저장했어요`);
+  if (editDate === todayStr()) dx.wk = dx.dy = dx.edit = false;   // 오늘 것을 저장하면 다시 한 줄로 접는다
+  toast(`${editDate === todayStr() ? "오늘" : editDate === yesterdayStr() ? "어제" : `${Number(editDate.slice(5, 7))}월 ${Number(editDate.slice(8))}일`} 기록을 저장했어요`);
   /* 저장 뒤에도 보던 탭·스크롤 자리에 그대로 머문다 — 예전엔 목록을 비웠다가 다시 그려서 맨 위로 튀었다(찬진 10-14) */
   const y = window.scrollY, listEl = $("list");
   await Promise.all([loadDiary(), loadExerciseStats()]);
@@ -1987,6 +2004,14 @@ async function loadGrowth() {
   if (!priv.error && priv.data && priv.data.body) growthCoach = { ...(pub || {}), ...priv.data.body };
 }
 
+/* 하루 기록 (2027-01-02 찬진: "너랑 말하면서 클로드에서 저장하게 되는거 같애"): 찬진이 클로드에게 말한 것을 밤 루틴이 한두 줄로 정리해 coach 표 body.log 로 올린다.
+   찬진이 직접 쓴 일기(diary 표)와 다른 칸이라 서로 덮어쓰지 않는다 */
+const dayLog = d => String((growthCoach && growthCoach.log && growthCoach.log[d]) || "");
+let dx = {};   // 일기 탭에서 펼친 줄: wk 운동, dy 일기, wx 날씨, edit 운동 직접 적기
+function paintWkCount() {
+  const el = $("wkCount"); if (!el) return;
+  const { week, month } = exerciseCounts(); el.textContent = `이번 주 ${week}일, 이번 달 ${month}일`;
+}
 let diaryRenderSeq = 0;
 async function renderDiary() {
   const seq = ++diaryRenderSeq; // 그리는 도중 다시 불리면 앞의 것은 await 뒤에서 멈춘다(지난 일기 카드 중복 방지)
@@ -2002,50 +2027,58 @@ async function renderDiary() {
   /* 오늘/어제 일기 카드 */
   const isToday = editDate === todayStr(), isYest = editDate === yesterdayStr();
   const dayWord = isToday ? "오늘" : isYest ? "어제" : `${Number(editDate.slice(5, 7))}월 ${Number(editDate.slice(8))}일`;
-  const dCard = document.createElement("div");
-  dCard.className = "dcard";
-  dCard.innerHTML = `
-    <div class="dlabel" style="display:flex;align-items:center;justify-content:space-between;">
-      <span>${dayWord} 일기</span>
-      <div class="date-toggle" id="dateToggle">
+  const dateBar = `<div class="dx-bar"><div class="date-toggle">
         <button type="button" data-d="today" class="${isToday ? "on" : ""}">오늘</button>
         <button type="button" data-d="yesterday" class="${isYest ? "on" : ""}">어제</button>
-        <label class="date-pick${!isToday && !isYest ? " on" : ""}" title="다른 날짜 일기 고치기">📅<input type="date" id="diaryDatePick" max="${todayStr()}" value="${editDate}"></label>
+        <label class="date-pick${!isToday && !isYest ? " on" : ""}" title="다른 날짜 기록 고치기">📅<input type="date" class="diary-date" max="${todayStr()}" value="${editDate}"></label>
+      </div></div>`;
+  const dCard = document.createElement("div");
+  dCard.className = "dcard dx";
+  dCard.innerHTML = `${isToday ? "" : `<div class="dx-past"><b>${Number(editDate.slice(5, 7))}월 ${Number(editDate.slice(8))}일 기록</b><button type="button">오늘로</button></div>`}
+    <button type="button" class="dx-h" data-x="wk"><b>운동</b><span id="wkSay"></span><small id="wkCount"></small></button>
+    <div class="dx-b" data-b="wk">
+      <div id="wkSuggest"></div>
+      <div id="wkEdit">
+        <input class="exercise-input" id="exerciseNote" placeholder="무슨 운동을 했나요? (예: 러닝 5km)">
+        <div class="exercise-presets" id="exercisePresets">
+          ${EXERCISE_CATALOG.map(c => `<button type="button" class="ex-chip" data-n="${c.name}">${c.name}</button>`).join("")}
+          <button type="button" class="ex-chip run-chip" data-k="run">러닝</button>
+          <button type="button" class="ex-more" id="exMore"></button>
+        </div>
+        <div class="routine-editor" id="routineEditor" style="display:none;"></div>
+        <button type="button" class="wk-save">${dayWord} 운동 저장</button>
+        <button type="button" class="wk-back" hidden>제안 다시 보기</button>
       </div>
+      ${dateBar}
     </div>
-    <textarea class="diary-input" id="diaryContent" placeholder="${dayWord} 하루는 어땠나요?"></textarea>
-    <details class="meals-det" id="mealsDet"><summary>🍽️ 식단 · 술 · 음식 기록 <small>(필요할 때만 펼쳐요)</small></summary>
-    <div class="meals-ed" id="mealsEd"></div>
-    <div class="diet-row" id="dietRow"></div>
-    <textarea id="mealsNote" hidden></textarea></details>
-    <div id="wkSuggest"></div>
-    <input class="exercise-input" id="exerciseNote" placeholder="무슨 운동을 했나요? (예: 러닝 5km)">
-    <div class="exercise-presets" id="exercisePresets">
-      ${EXERCISE_CATALOG.map(c => `<button type="button" class="ex-chip" data-n="${c.name}">${c.name}</button>`).join("")}
-      <button type="button" class="ex-chip run-chip" data-k="run">🏃 러닝</button>
-      <button type="button" class="ex-more" id="exMore"></button>
+    <button type="button" class="dx-h" data-x="dy"><b>일기</b><span id="dySay"></span><small>쓰기</small></button>
+    <div class="dx-b" data-b="dy">${dateBar}
+      <div class="day-log" id="dyLog"></div>
+      <textarea class="diary-input" id="diaryContent" placeholder="${dayWord} 하루는 어땠나요?"></textarea>
+      <details class="meals-det" id="mealsDet"><summary>🍽️ 식단 · 술 · 음식 기록 <small>(필요할 때만 펼쳐요)</small></summary>
+      <div class="meals-ed" id="mealsEd"></div>
+      <div class="diet-row" id="dietRow"></div>
+      <textarea id="mealsNote" hidden></textarea></details>
+      <div class="steps-row">
+        <span class="steps-ico">👟</span>
+        <input class="steps-input" id="stepsInput" type="number" inputmode="numeric" min="0" placeholder="자동 입력" title="걸음수 — 단축어가 자동으로 채워줘요">
+        <span class="steps-unit">걸음</span>
+      </div>
+      <div class="photo-label">사진</div>
+      <div class="photo-grid" id="photoGrid"></div>
+      <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+      <div class="draft-hint" id="draftHint" style="display:none;">아직 저장하지 않은 내용이에요</div>
+      <button class="diary-save" id="diarySave">${dayWord} 일기 저장</button>
+      <div id="pastSlot"></div>
     </div>
-    <div class="routine-editor" id="routineEditor" style="display:none;"></div>
-    <div class="steps-row">
-      <span class="steps-ico">👟</span>
-      <input class="steps-input" id="stepsInput" type="number" inputmode="numeric" min="0" placeholder="자동 입력" title="걸음수 — 단축어가 자동으로 채워줘요">
-      <span class="steps-unit">걸음</span>
-    </div>
-    <div class="draft-hint" id="draftHint" style="display:none;">✎ 아직 저장하지 않은 내용이에요</div>
-    <div class="photo-label">사진</div>
-    <div class="photo-grid" id="photoGrid"></div>
-    <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
-    <button class="diary-save" id="diarySave">${dayWord} 일기 저장</button>`;
+    <button type="button" class="dx-h" data-x="wx"><b>날씨</b><span id="wxNow" class="dim">불러오는 중</span><small id="wxHi"></small></button>
+    <div class="dx-b" data-b="wx"><div class="dx-t" id="wxLast" style="margin-top:0"></div><div id="wxLastNote"></div></div>`;
   list.appendChild(dCard);
-
-  /* 날씨: 오늘 | 작년 이맘때 한 카드 */
-  const wxCard = document.createElement("div");
-  wxCard.className = "dcard";
-  wxCard.innerHTML = `<div class="wx-pair">
-    <div><div class="wx-sub">오늘${primary ? " · " + primary.name : ""}</div><div class="wx-loading" id="wxNow">불러오는 중...</div></div>
-    <div><div class="wx-sub">작년 ${new Date().getMonth()+1}/${new Date().getDate()}</div><div class="wx-loading" id="wxLast">불러오는 중...</div></div>
-  </div><div id="wxLastNote"></div>`;
-  list.appendChild(wxCard);
+  const wxBody = dCard.querySelector('[data-b="wx"]');
+  const paintDx = () => dCard.querySelectorAll(".dx-h").forEach(h => { const on = !!dx[h.dataset.x]; h.setAttribute("aria-expanded", on); dCard.querySelector(`[data-b="${h.dataset.x}"]`).hidden = !on; });
+  dCard.querySelectorAll(".dx-h").forEach(h => h.addEventListener("click", () => { dx[h.dataset.x] = !dx[h.dataset.x]; paintDx(); }));
+  paintDx(); paintWkCount();
+  { const b = dCard.querySelector(".dx-past button"); if (b) b.addEventListener("click", () => { editDate = todayStr(); loadDiary().then(renderDiary); }); }
 
   /* 매출 목표는 날씨 아래(12-27 찬진: "돈 관련은 들어가자 마자 보이게 하지말고 좀 아래쪽에"). 이번 주 방향은 루틴표로 옮김 */
   if (isToday) {
@@ -2061,6 +2094,12 @@ async function renderDiary() {
     meals: todayEntry ? todayEntry.meals || "" : "",
   };
   dCard.querySelector("#diaryContent").value = shown.content || "";
+  { /* 접힌 줄에 보이는 글: 내가 쓴 일기, 없으면 하루 기록, 오늘 것이 아직 없으면 어제 기록 */
+    const own = (shown.content || "").trim(), log = dayLog(editDate), prev = isToday && !own && !log ? dayLog(yesterdayStr()) : "", say = dCard.querySelector("#dySay");
+    say.textContent = own || log || (prev ? "어제: " + prev : isToday ? "" : "기록 없음"); say.classList.toggle("dim", !own && !log);
+    const lg = dCard.querySelector("#dyLog"); lg.textContent = own ? log : ""; lg.hidden = !lg.textContent;
+    if (draft && own !== ((todayEntry && todayEntry.content) || "").trim()) { dx.dy = true; paintDx(); }   // 쓰다 만 글이 있으면 펼쳐 둔다
+  }
   dCard.querySelector("#mealsNote").value = shown.meals || "";
   if (!SHOW_DIET) { const hd = dCard.querySelector("#mealsDet"); if (hd) { hd.hidden = true; const dr = dCard.querySelector("#dietRow"); if (SHOW_FOOD && dr) hd.insertAdjacentElement("afterend", dr); } }
   try { const md_ = dCard.querySelector("#mealsDet"); md_.open = localStorage.getItem("meals_open") === "1"; md_.addEventListener("toggle", () => { try { localStorage.setItem("meals_open", md_.open ? "1" : "0"); } catch {} }); } catch {}
@@ -2146,6 +2185,7 @@ async function renderDiary() {
     dCard.querySelectorAll(".ex-chip:not(.run-chip)").forEach(c => c.classList.toggle("on", names.has(c.dataset.n)));
   }
   function renderRoutineEditor() {
+    noteInput.style.display = activeRoutine || runKm != null ? "none" : "";   // 아래 목록과 같은 글이라 목록이 있을 땐 감춘다
     if (!activeRoutine && runKm == null) { editorEl.style.display = "none"; editorEl.innerHTML = ""; return; }
     editorEl.style.display = "block";
     editorEl.innerHTML = "";
@@ -2157,7 +2197,7 @@ async function renderDiary() {
       const same = recIdx.every((r, i) => r === i), bar = document.createElement("button");
       bar.type = "button"; bar.className = "rt-sort" + (same ? " ok" : "");
       bar.title = "기준: ① 크고 무거운 복합 운동 먼저 ② 작은 근육 고립 운동은 뒤 ③ 이미 쓴 근육(삼두·이두·후면 어깨)·종아리·복근은 맨 뒤";
-      bar.textContent = same ? "✓ 추천 순서예요 (큰 운동 → 작은 운동) · ▲▼로 바꿀 수 있어요" : "↕ 추천 순서로 정리 (큰 운동 → 작은 운동)";
+      bar.textContent = "추천 순서로 정리"; bar.hidden = same;
       if (!same) bar.addEventListener("click", () => { activeRoutine.items = recSorted.slice(); warmFix(); renderRoutineEditor(); syncRoutineNote(); toast("추천 순서로 정리했어요"); });
       editorEl.appendChild(bar);
     }
@@ -2316,35 +2356,39 @@ async function renderDiary() {
   /* 오늘 운동 제안 — 일기의 운동 기록을 읽고 오늘 할 날·종목별 무게를 정해 준다 */
   (function mountWorkoutSuggest() {
     const el = dCard.querySelector("#wkSuggest");
+    const edit = dCard.querySelector("#wkEdit"), say = dCard.querySelector("#wkSay"), back = dCard.querySelector(".wk-back"), note = noteInput.value.trim();
+    dCard.querySelector(".wk-save").addEventListener("click", saveDiary);
+    const short = () => { const p = parseWorkoutNote(note), n = p.items.length; return [n ? p.items[0].name + (n > 1 ? ` 외 ${n - 1}개` : "") : "", p.run ? `러닝 ${p.run}km` : ""].filter(Boolean).join(", ") || note; };
+    say.textContent = note ? short() : "기록 없음";
     if (!el || editDate !== todayStr()) return;
     try {
-      const plan = planWorkout();
-      let sel = plan.rec, open = false; const skip = new Set();
-      const autoSkip = () => { skip.clear(); try { const v = workoutSuggestView(plan, sel, false, new Set()); v.rest.forEach(n => skip.add(n)); v.fatNames.forEach(n => skip.add(n)); } catch {} };
+      const plan = planWorkout(), done = !!plan.doneToday || !!(note && !parseWorkoutNote(note).items.length);
+      if (!note) say.textContent = `오늘은 ${DAY_LABEL[plan.rec]}`;
+      if (plan.doneToday) { dCard.querySelector("#wkSay").textContent = `오늘 ${partsLabel(plan.doneToday.parts)} 완료`; }
+      let sel = plan.rec; const skip = new Set();
+      const autoSkip = () => { skip.clear(); try { const v = workoutSuggestView(plan, sel, new Set()); v.rest.forEach(n => skip.add(n)); v.fatNames.forEach(n => skip.add(n)); } catch {} };
       autoSkip();
-      try { open = localStorage.getItem("wk_open") === "1"; } catch {}   // 접고 펴기는 기억한다(기본 접힘)
+      const show = on => { dx.edit = on; edit.hidden = !on; el.hidden = on; back.hidden = !on || done; };
+      back.addEventListener("click", () => show(false));
+      const fill = items => { activeRoutine = { items: items.map(i => { const o = { name: i.name, w: i.w, reps: i.reps }; if (i.memo) o.memo = i.memo; if (i.step) o.step = i.step; return o; }) }; syncChips(); renderRoutineEditor(); syncRoutineNote(); };
       const draw = () => {
-        const v = workoutSuggestView(plan, sel, open, skip);
+        const v = workoutSuggestView(plan, sel, skip);
         el.innerHTML = v.html;
-        el.querySelector("details").addEventListener("toggle", e => { open = e.target.open; try { localStorage.setItem("wk_open", open ? "1" : "0"); } catch {} });
-        el.querySelectorAll(".wk-days button").forEach(b => b.addEventListener("click", () => { sel = b.dataset.k; autoSkip(); open = true; draw(); }));
-        el.querySelectorAll(".wk-alt").forEach(b => b.addEventListener("click", () => { skip.delete(b.dataset.n); open = true; draw(); }));
-        el.querySelectorAll(".wk-row").forEach(r => r.addEventListener("click", () => { const n = r.dataset.n; if (skip.has(n)) skip.delete(n); else skip.add(n); open = true; draw(); }));
-        el.querySelector(".wk-fill").addEventListener("click", () => {
-          if (activeRoutine && !confirm("지금 고른 운동을 이 목록으로 바꿀까요?")) return;
-          activeRoutine = { items: v.items.map(i => { const o = { name: i.name, w: i.w, reps: i.reps }; if (i.memo) o.memo = i.memo; if (i.step) o.step = i.step; return o; }) };
-          open = false; try { localStorage.setItem("wk_open", "0"); } catch {} syncChips(); renderRoutineEditor(); syncRoutineNote(); draw();
-          toast("운동 목록을 채웠어요 — 무게는 ±로 고쳐요");
-        });
+        el.querySelectorAll(".wk-days button").forEach(b => b.addEventListener("click", () => { sel = b.dataset.k; autoSkip(); draw(); }));
+        el.querySelectorAll(".wk-alt").forEach(b => b.addEventListener("click", () => { skip.delete(b.dataset.n); draw(); }));
+        el.querySelectorAll(".wk-row").forEach(r => r.addEventListener("click", () => { skip.add(r.dataset.n); draw(); }));
+        el.querySelector(".wk-done").addEventListener("click", async e => { e.target.disabled = true; fill(v.items); await saveDiary(); e.target.disabled = false; });   // 한 번 눌러 바로 저장
+        el.querySelector(".wk-fill").addEventListener("click", () => { fill(v.items); show(true); });
+        el.querySelector(".wk-own").addEventListener("click", () => show(true));
       };
-      draw();
+      draw(); show(!!note || !!dx.edit);
     } catch (e) { console.warn("운동 제안", e); }
   })();
   // 텍스트를 직접 고쳤을 때도(입력 끝난 시점) 편집기를 다시 맞춰준다
   noteInput.addEventListener("change", restoreRoutineFromNote);
 
   dCard.querySelector("#diarySave").addEventListener("click", saveDiary);
-  dCard.querySelectorAll("#dateToggle button").forEach(b => {
+  dCard.querySelectorAll(".date-toggle button").forEach(b => {
     b.addEventListener("click", () => {
       const next = b.dataset.d === "today" ? todayStr() : yesterdayStr();
       if (next === editDate) return;
@@ -2353,13 +2397,12 @@ async function renderDiary() {
     });
   });
   /* 아무 날짜나 골라 그 날 일기·운동 기록 고치기 (찬진 10-18: 어제까지만 되던 걸 언제든) */
-  const pickEl = dCard.querySelector("#diaryDatePick");
-  if (pickEl) pickEl.addEventListener("change", () => {
+  dCard.querySelectorAll(".diary-date").forEach(pickEl => pickEl.addEventListener("change", () => {
     const v = pickEl.value;
     if (!v || v > todayStr() || v === editDate) return;
     editDate = v;
     loadDiary().then(renderDiary);
-  });
+  }));
   renderPhotoGrid();
   dCard.querySelector("#photoInput").addEventListener("change", (e) => {
     uploadPhotos(e.target.files);
@@ -2368,9 +2411,8 @@ async function renderDiary() {
 
   /* 좋아하는 도시 카드 */
   const cCard = document.createElement("div");
-  cCard.className = "dcard";
-  cCard.innerHTML = `<div class="dlabel">좋아하는 도시들<small style="font-weight:400;">· 드래그로 순서, 맨 앞이 내 도시</small></div><div class="city-grid" id="cityGrid"></div>`;
-  list.appendChild(cCard);
+  cCard.innerHTML = `<div class="city-grid" id="cityGrid" title="끌어서 순서를 바꾸면 맨 앞이 내 도시예요"></div>`;
+  wxBody.appendChild(cCard);
   const grid = cCard.querySelector("#cityGrid");
   const notes = (todayEntry && todayEntry.city_notes) || [];
   let dragSrc = null;
@@ -2423,19 +2465,23 @@ async function renderDiary() {
   addBtn.textContent = "+ 도시 추가";
   addBtn.addEventListener("click", addCity);
   grid.appendChild(addBtn);
-  list.appendChild(cityWeatherCard());
+  wxBody.appendChild(cityWeatherCard());
   /* 날씨 기점(에어컨·난방·창문) — 날씨 카드끼리 모은다 (11-02 찬진: 일기 탭 날씨 쪽에서 찾음) */
-  const wxSlot = document.createElement("div"); list.appendChild(wxSlot);
+  const wxSlot = document.createElement("div"); wxBody.appendChild(wxSlot);
   (lifeLoaded ? Promise.resolve() : loadLifeLog()).then(() => { if (lifeLog) wxSlot.replaceWith(wxCard()); else wxSlot.remove(); }).catch(() => wxSlot.remove());
 
   /* 지난 일기 (월별로 묶어서, 클릭하면 펼쳐지게 표시) */
   const { data: past } = await sb.from("diary").select("*").lt("on_date", todayStr()).gte("on_date", "2000-01-01").order("on_date", { ascending: false }).limit(60);
   if (seq !== diaryRenderSeq) return;
+  if (past) {   // 일기를 안 쓴 날도 하루 기록이 있으면 같이 보인다
+    const has = new Set(past.map(e => e.on_date)), from = past.length < 60 ? "" : past[past.length - 1].on_date;
+    Object.keys((growthCoach && growthCoach.log) || {}).filter(d => d < todayStr() && d >= from && !has.has(d)).forEach(d => past.push({ on_date: d }));
+    past.sort((a, b) => b.on_date.localeCompare(a.on_date));
+  }
   if (past && past.length) {
     /* 월 알약 한 줄 → 누르면 그 달 날짜 칩 → 날짜 누르면 그날 일기 */
     const pCard = document.createElement("div");
-    pCard.className = "dcard";
-    pCard.innerHTML = `<div class="dlabel">지난 일기</div><div class="pe-months"></div><div class="pe-daygrid"></div><div class="pe-detailwrap"></div>`;
+    pCard.innerHTML = `<div class="dx-t">지난 일기</div><div class="pe-months"></div><div class="pe-daygrid"></div><div class="pe-detailwrap"></div>`;
     const monthRow = pCard.querySelector(".pe-months");
     const dayGrid = pCard.querySelector(".pe-daygrid");
     const detailWrap = pCard.querySelector(".pe-detailwrap");
@@ -2475,7 +2521,7 @@ async function renderDiary() {
       });
       monthRow.appendChild(pill);
     });
-    list.appendChild(pCard);
+    dCard.querySelector("#pastSlot").appendChild(pCard);
   }
 
   /* 비동기: 오늘/작년 날씨 채우기 */
@@ -2483,34 +2529,24 @@ async function renderDiary() {
     fetchTodayWx(primary.lat, primary.lon).then(w => {
       wxCache[primary.id] = w;
       const el = $("wxNow");
-      if (el) el.outerHTML = `
-        <div class="wx-now">
-          <span class="wx-emoji">${wmoEmoji(w.code)}</span>
-          <div><div class="wx-temp">${w.temp}°</div><div class="wx-desc">${wmoLabel(w.code)}</div></div>
-          <div class="wx-hilo">최고 <b>${w.tmax}°</b><br>최저 <b>${w.tmin}°</b></div>
-        </div>`;
+      if (el) { el.classList.remove("dim"); el.textContent = `${primary.name} ${w.temp}° ${wmoLabel(w.code)}`; $("wxHi").textContent = `최고 ${w.tmax}° 최저 ${w.tmin}°`; }
     }).catch(() => { const el = $("wxNow"); if (el) el.textContent = "날씨를 불러오지 못했어요"; });
 
     fetchPastWx(primary.lat, primary.lon, lastYearStr()).then(w => {
       const el = $("wxLast");
       if (!el) return;
-      el.outerHTML = w ? `
-        <div class="wx-now">
-          <span class="wx-emoji">${wmoEmoji(w.code)}</span>
-          <div><div class="wx-desc">${wmoLabel(w.code)}</div></div>
-          <div class="wx-hilo">최고 <b>${w.tmax}°</b><br>최저 <b>${w.tmin}°</b></div>
-        </div>` : `<div class="wx-loading">기록이 없어요</div>`;
+      el.textContent = w ? `작년 오늘 ${wmoLabel(w.code)}, 최고 ${w.tmax}° 최저 ${w.tmin}°` : "";
       const note = $("wxLastNote");
       if (note && lastYearEntry && (lastYearEntry.content || lastYearEntry.weather_note)) {
         note.innerHTML = `<div class="lastyear-diary">${lastYearEntry.weather_note ? `<div class="ly-feel">"${escapeHtml(lastYearEntry.weather_note)}"</div>` : ""}<div data-ly></div></div>`;
         const lyEl = note.querySelector("[data-ly]");
         if (lyEl && lastYearEntry.content) lyEl.textContent = lastYearEntry.content.slice(0, 120) + (lastYearEntry.content.length > 120 ? "…" : "");
       }
-    }).catch(() => { const el = $("wxLast"); if (el) el.textContent = "작년 날씨를 불러오지 못했어요"; });
+    }).catch(() => { const el = $("wxLast"); if (el) el.textContent = ""; });
   } else {
     const el1 = $("wxNow"), el2 = $("wxLast");
-    if (el1) el1.innerHTML = `아래 '좋아하는 도시들'에서 도시를 추가하면<br>첫 번째 도시 기준으로 날씨가 나와요`;
-    if (el2) el2.textContent = "도시를 먼저 추가해주세요";
+    if (el1) el1.textContent = "눌러서 도시를 추가하면 날씨가 나와요";
+    if (el2) el2.textContent = "";
   }
 }
 
@@ -2785,7 +2821,6 @@ function planWorkout() {
   if (streak >= 5) lines.push(`<span class="warn">${streak}일 연속 운동했어요</span> — 몸이 가벼우면 계속 가도 돼요. 무겁고 피곤하면 ${doneToday ? "내일은" : "오늘은"} 쉬거나 걷기만.`);
   if (!lifted.length) lines.push("아직 웨이트 기록이 없어요. 이 목록으로 시작하고, 기록이 쌓이면 지난 무게를 기준으로 올릴 때를 알려줘요.");
   else {
-    if (prev) lines.push(`직전 운동은 ${partsLabel(prev.parts)}(${agoText(dayDiff(today, prev.d))}), ${doneToday ? "다음" : "오늘"}은 <b>${DAY_LABEL[rec]}</b> 차례예요.`);
     const lg = last.legs ? dayDiff(today, last.legs) : null;
     if (!rec.includes("legs") && lifted.length >= 3 && (lg == null || lg >= 9)) lines.push(`다리 날이 ${lg == null ? "아직 한 번도 없어요" : lg + "일째 비었어요"} — 하체는 빠지기 쉬우니 다음엔 꼭.`);
   }
@@ -2806,7 +2841,7 @@ function suggestItem(item, ss) {
   if (!hist.length) return { ...item, tip: "기록이 없어서 기본 무게로 시작해요" };
   const l = hist[0], ago = dayDiff(today, l.d);
   let streak = 0; for (const h of hist) { if (h.w === l.w) streak++; else break; }   // 같은 무게를 쌓은 횟수(참고로만 보여 준다 — 무게는 찬진이 직접 올린다)
-  return { ...item, w: l.w, w0: l.w, prev: `지난번 ${l.w}kg ${l.reps} · ${agoText(ago)}`, tip: `지난번 무게 그대로${streak >= 2 ? ` (이 무게 ${streak}번째)` : ""} — 올릴 땐 +로` };
+  return { ...item, w: l.w, w0: l.w, ago: agoText(ago), prev: `지난번 ${l.w}kg ${l.reps} · ${agoText(ago)}`, tip: `지난번 무게 그대로${streak >= 2 ? ` (이 무게 ${streak}번째)` : ""} — 올릴 땐 +로` };
 }
 /* 같은 날 앞 운동이 근육을 이미 털었으면 그 근육의 고립 운동은 기본으로 빼 준다(찬진 10-13: 벤치·인클라인을 하면 삼두가 다 털려서 라잉 트라이셉스는 그날 못 함).
    프레스류(벤치·인클라인·숄더프레스) 합계 10세트 이상이면 삼두 고립 운동을 '생략 추천'. 눌러서 다시 넣을 수 있다. */
@@ -2834,7 +2869,7 @@ function poolPicks(plan, sel) {
   if (out.has("시티드 덤벨 숄더프레스") && out.has("라잉트라이셉스") && poolNames(sel).includes("케이블푸쉬다운")) { out.delete("라잉트라이셉스"); out.add("케이블푸쉬다운"); }
   return out;
 }
-function workoutSuggestView(plan, sel, open, skip) {
+function workoutSuggestView(plan, sel, skip) {
   skip = skip || new Set();
   const cw = plan.cw, today = todayStr();
   const picks = poolPicks(plan, sel), core = DAY_CORE[sel] || [];
@@ -2850,17 +2885,15 @@ function workoutSuggestView(plan, sel, open, skip) {
     return o;
   });
   const fat = fatigueSkips(items.filter(i => !rest.includes(i.name)));
-  const isAlt = i => skip.has(i.name) && !fat.why[i.name];   // 오늘 안 하는 운동은 줄 대신 아래 작은 버튼으로
+  const isAlt = i => skip.has(i.name);   // 오늘 안 하는 운동은 줄 대신 아래 작은 버튼으로
   const chosen = items.filter(i => !skip.has(i.name));
-  const total = chosen.reduce((a, i) => { const sp = splitReps(i.reps); return a + (sp ? sp.s : 0); }, 0);
-  const head = plan.doneToday ? `오늘 ${partsLabel(plan.doneToday.parts)} 완료 ✅ · 다음은 ${DAY_LABEL[plan.rec]}` : `${DAY_LABEL[plan.rec]} 차례`;
-  const html = `<details class="wk-sg"${open ? " open" : ""}><summary>💪 <b>오늘 운동 제안</b> <small>${head}</small></summary>
-    ${plan.lines.length ? `<div class="wk-why">${plan.lines.join("<br>")}</div>` : ""}
-    <div class="wk-days">${plan.days.map(k => `<button type="button" data-k="${k}" class="${k === sel ? "on" : ""}">${DAY_LABEL[k]}${k === plan.rec ? " ★" : ""}${plan.last[k] ? ` <small>${agoText(dayDiff(today, plan.last[k]))}</small>` : ""}</button>`).join("")}</div>
-    ${items.filter(i => !isAlt(i)).map((i, n) => `<div class="wk-row${skip.has(i.name) ? " off" : ""}" data-n="${escapeHtml(i.name)}" title="${escapeHtml([i.tip, EX_ORDER[i.name] ? EX_ORDER[i.name][1] : "", "누르면 빼거나 다시 넣어요"].filter(Boolean).join(" / "))}"><b><span class="wk-ck">✓</span><span class="wk-no">${skip.has(i.name) ? "" : chosen.indexOf(i) + 1}</span>${escapeHtml(i.name)}${i.coach ? ' <span class="wk-coachtag">코칭</span>' : ""}</b><span class="wk-w${i.up ? " up" : ""}">${i.w}kg · ${escapeHtml(i.reps)}</span><small>${escapeHtml(i.prev || i.tip)}</small>${fat.why[i.name] ? `<small class="wk-warn">⚠ ${escapeHtml(fat.why[i.name])}</small>` : ""}</div>`).join("")}
-    ${items.some(isAlt) ? `<div class="wk-alts"><small>다른 운동 하고 싶으면</small>${items.filter(isAlt).map(i => `<button type="button" class="wk-alt" data-n="${escapeHtml(i.name)}">+ ${escapeHtml(i.name)}</button>`).join("")}</div>` : ""}
-    <button type="button" class="wk-fill"${chosen.length ? "" : " disabled"}>${chosen.length ? `고른 ${chosen.length}개로 일기에 채우기` : "운동을 하나 이상 골라 주세요"}</button>
-    <div class="wk-foot">총 ${total}세트${total > 18 ? ", 많으면 뒤쪽 운동은 눌러서 빼세요" : ", 하기 싫은 운동은 눌러서 빼세요"}</div></details>`;
+  const sets = x => { const sp = splitReps(x); return sp ? `${sp.r}회 ${sp.s}세트` : x; }, e = escapeHtml;
+  const html = `${plan.lines.length ? `<div class="wk-why">${plan.lines.join("<br>")}</div>` : ""}
+    <div class="wk-days">${plan.days.map(k => `<button type="button" data-k="${k}" class="${k === sel ? "on" : ""}">${PART_NAME[k] || DAY_LABEL[k]}${plan.last[k] ? ` <small>${agoText(dayDiff(today, plan.last[k]))}</small>` : ""}</button>`).join("")}</div>
+    ${chosen.map(i => `<div class="wk-row" data-n="${e(i.name)}" title="${e([i.tip, i.memo, "누르면 빼요"].filter(Boolean).join(" / "))}"><b>${e(i.name)}${i.coach ? ' <span class="wk-coachtag">코칭</span>' : ""}</b><span class="wk-w">${i.w}kg ${e(sets(i.reps))}</span><small>${i.ago || "처음"}</small></div>`).join("")}
+    ${items.some(isAlt) ? `<div class="wk-alts">${items.filter(isAlt).map(i => `<button type="button" class="wk-alt" data-n="${e(i.name)}" title="${e(fat.why[i.name] || "누르면 오늘 목록에 넣어요")}">+ ${e(i.name)}</button>`).join("")}</div>` : ""}
+    <div class="wk-act"><button type="button" class="wk-done"${chosen.length ? "" : " disabled"}>이대로 했어요</button><button type="button" class="wk-fill"${chosen.length ? "" : " disabled"}>고쳐서 적기</button></div>
+    <button type="button" class="wk-back wk-own">러닝이나 다른 운동 적기</button>`;
   return { html, items: chosen, rest, fatNames: fat.names };
 }
 
@@ -3759,7 +3792,7 @@ function renderCalendarView() {
       cell.className = "cal-day" + (c.other ? " other" : "") + (c.dateStr === today ? " today" : "") + (c.dateStr === calSel ? " selected" : "");
       cell.style.gridColumn = String(i + 1);
       const entry = calMap[c.dateStr];
-      const hasText = entry && (entry.content || entry.exercised || (entry.city_notes && entry.city_notes.length));
+      const hasText = dayLog(c.dateStr) || (entry && (entry.content || entry.exercised || (entry.city_notes && entry.city_notes.length)));
       const thumb = entry && entry.photos && entry.photos[0];
       const dueN = tasks.filter(t => !t.done_at && !(t.repeat_days && t.repeat_days.length) && t.due === c.dateStr).length;
       const marks = (dueN ? `<span class="day-mark" title="할 일 ${dueN}개">📌</span>` : "") + (isExerciseDay(c.dateStr) ? '<span class="day-mark ex" title="운동한 날">🏃</span>' : "")
@@ -3825,6 +3858,10 @@ function renderCalendarView() {
       ${entry.photos && entry.photos.length ? `<div class="cd-photos">${entry.photos.map(p => `<img src="${p.url}" alt="">`).join("")}</div>` : ""}`;
     detail.querySelector(".cd-body").textContent = entry.content || "";
     const cdMeals = detail.querySelector(".cd-meals"); if (cdMeals) cdMeals.textContent = "🍚 " + entry.meals;
+  }
+  if (dayLog(calSel)) {   // 클로드와 말한 것을 정리한 하루 기록
+    const ce = detail.querySelector(".cd-empty"); if (ce) ce.remove();
+    const ld = document.createElement("div"); ld.className = "day-log"; ld.textContent = dayLog(calSel); detail.querySelector(".cd-date").insertAdjacentElement("afterend", ld);
   }
   const permRow = permRec(calSel);   // 파마한 날이면 그 날짜를 눌렀을 때 한 줄로 보인다
   if (permRow) {
@@ -3897,7 +3934,8 @@ function renderCalendarView() {
     jump.addEventListener("click", () => {
       const d = calSel;
       document.querySelector('nav button[data-view="diary"]').click();   // 일기 탭으로(이때 오늘로 맞춰진다)
-      if (d !== todayStr()) { editDate = d; loadDiary().then(renderDiary); }
+      dx.wk = dx.dy = true;   // 고치러 왔으니 펼쳐 둔다
+      if (d !== todayStr()) { editDate = d; loadDiary().then(renderDiary); } else if (view === "diary") renderDiary();
     });
     detail.appendChild(jump);
   }
@@ -4110,7 +4148,6 @@ function todayTasksEl() {
   memo.appendChild(add(true));
   inbox.forEach(t => memo.appendChild(taskRow(t)));
   const stats = document.createElement("div"); stats.className = "cal-stats-row";
-  try { stats.appendChild(exerciseStatsEl()); } catch (e) {}
   try { stats.appendChild(lottoStatsEl()); } catch (e) {}
   const mb = document.createElement("button"); mb.type = "button"; mb.className = "ex-stats lotto-pick";
   mb.innerHTML = `<span class="ex-icon">📝</span><span>메모${inbox.length ? ` ${inbox.length}` : ""}</span>`;
@@ -4120,7 +4157,7 @@ function todayTasksEl() {
   box.appendChild(stats); box.appendChild(memo);
   return box;
 }
-function paintTodayTasks() { const old = $("todayTasks"); if (old) old.replaceWith(todayTasksEl()); }
+function paintTodayTasks() { paintWkCount(); const old = $("todayTasks"); if (old) old.replaceWith(todayTasksEl()); }
 /* 구글 캘린더 연결 상태 한 줄 — 달력 탭 맨 아래(오늘 탭이 없어져서 옮김) */
 function gcalBarEl() {
   const connected = gcalIsConnected(), bar = document.createElement("div");
