@@ -598,6 +598,29 @@
   @media (max-width: 420px) { .pb-tabs { gap: 4px; } .pb-tab { padding: 6px 8px; font-size: 12.5px; gap: 5px; } .pb-tab .dot { width: 7px; height: 7px; } .pb-tab .cnt { min-width: 16px; height: 16px; font-size: 10.5px; } }
   .pb-tab.on .dot { box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
 
+  /* 예약 현황판 (2027-01-02 찬진: "몇 개 남았고 며칠까지 되었는지 파악이 안 돼") */
+  .pq { background: var(--paper-card); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 16px 16px; margin-bottom: 16px; }
+  .pq-row { display: grid; grid-template-columns: 44px 1fr 168px; align-items: center; gap: 4px 12px; margin-top: 7px; }
+  .pq-row .lb { font-size: 12.5px; font-weight: 700; color: #7D715F; }
+  .pq-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
+  .pq-days i { height: 16px; border-radius: 5px; background: #F1EBDD; }
+  .pq-days i.on { background: var(--bc); }
+  .pq-days i.gap { background: #FFF; box-shadow: inset 0 0 0 1.5px #D63B2F; }
+  .pq-days span { text-align: center; font-size: 11px; font-weight: 700; line-height: 1.25; color: #7D715F; font-variant-numeric: tabular-nums; }
+  .pq-days span.t { color: var(--coral); }
+  .pq-row .tx { font-size: 13px; font-weight: 600; color: #7D715F; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .pq-row .tx b { color: var(--ink); font-weight: 800; }
+  .pq-row .tx.zero b { color: #D63B2F; }
+  .pq-b { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+  .pq-h { display: flex; align-items: center; gap: 7px; }
+  .pq-h button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; padding: 0; font-family: inherit; font-size: 14.5px; font-weight: 800; color: var(--ink); cursor: pointer; }
+  .pq-h button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--bc); }
+  .pq-h span { margin-left: auto; font-size: 12.5px; font-weight: 600; color: #7D715F; }
+  .pq-w { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #C2352A; }
+  @media (max-width: 620px) {
+    .pq-row { grid-template-columns: auto 1fr; } .pq-row .tx { grid-column: 2; grid-row: 1; } .pq-days { grid-column: 1 / -1; }
+  }
+
   .pb-sec { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .3px; margin: 4px 2px 8px; }
   .pb-todo { background: var(--paper-card); border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 22px; }
   .pb-trow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
@@ -5421,6 +5444,52 @@ function pubBrandList() {
   });
 }
 
+/* 예약 현황판 — 채널마다 롱폼, 숏폼이 며칠까지 몇 편 남았나 (2027-01-02).
+   PUB_PLAN = 올리기로 정한 요일과 몰아서 예약하는 요일(0=일). days = 요일, every+from = 며칠마다. 편성을 바꾸면 여기만 고친다.
+   빨간 칸 = 다음 예약하는 날까지 올리기로 했는데 비어 있는 날. */
+const PUB_PLAN = {
+  "찬작스튜디오": { batch: 1, short: { days: [0, 1, 2, 3, 4, 5, 6] } },
+  "흥부업": { batch: 2, long: { days: [3, 6] }, short: { days: [1, 2, 4, 5] } },
+  "새벽철학바": { batch: 2, short: { every: 2, from: "2027-01-04" } },
+};
+const PUB_FORMS = [["long", "롱폼", ["youtube"]], ["short", "숏폼", ["shorts", "instagram", "threads"]]];
+function pubQueueEl(allSlots, brands, today, go) {
+  const now = new Date(), days = []; for (let i = 0; i < 14; i++) days.push(cwAdd(today, i));
+  const dow = function (ds) { return new Date(ds + "T00:00:00").getDay(); };
+  const md = function (ds) { const d = new Date(ds + "T00:00:00"); return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; };
+  const due = function (p, ds) { return !p ? false : p.days ? p.days.indexOf(dow(ds)) >= 0 : Math.round((new Date(ds + "T00:00:00") - new Date(p.from + "T00:00:00")) / 86400000) % p.every === 0; };
+  const box = document.createElement("div"); box.className = "pq";
+  box.innerHTML = '<div class="pq-row" style="margin-top:0"><div class="lb"></div><div class="pq-days">' + days.map(function (d, i) {
+    return '<span class="' + (i ? "" : "t") + '">' + DAY_NAMES[dow(d)] + "<br>" + (+d.slice(8)) + "</span>"; }).join("") + "</div></div>";
+  brands.forEach(function (b) {
+    const plan = PUB_PLAN[b.key] || {}, mine = allSlots.filter(function (x) { return pubBrandOf(x) === b.key; });
+    const batch = plan.batch == null ? null : days.find(function (d) { return dow(d) === plan.batch; });
+    let rows = ""; const warn = [];
+    PUB_FORMS.forEach(function (f) {
+      const got = [];   // 예약됐거나 올라간 편: {날짜, 아직 안 나갔나}
+      mine.forEach(function (s) {
+        const c = Object.entries(s.channels || {}).filter(function (e) { return f[2].indexOf(e[0]) >= 0 && ["scheduled", "published"].indexOf(pubChipState(s, e[0], e[1]).status) >= 0; });
+        if (c.length) got.push({ d: s.date, left: c.some(function (e) { return pubChipState(s, e[0], e[1]).status === "scheduled" && new Date(e[1].due || s.date + "T" + (s.time || "19:00") + ":00+09:00") > now; }) });
+      });
+      if (!plan[f[0]] && !got.some(function (g) { return g.d >= cwAdd(today, -30); })) return;
+      const left = got.filter(function (g) { return g.left; }), has = new Set(got.map(function (g) { return g.d; }));
+      const last = got.map(function (g) { return g.d; }).sort().pop();
+      const gaps = days.filter(function (d) { return batch && d <= batch && due(plan[f[0]], d) && !has.has(d); });
+      if (gaps.length) warn.push(gaps.map(md).join(", ") + " " + f[1] + "이 비어 있어요");
+      rows += '<div class="pq-row"><div class="lb">' + f[1] + '</div><div class="pq-days">' + days.map(function (d) {
+        const on = has.has(d), g = gaps.indexOf(d) >= 0;
+        return '<i class="' + (on ? "on" : g ? "gap" : "") + '" title="' + md(d) + (on ? " 있음" : g ? " 비어 있음" : "") + '"></i>'; }).join("")
+        + '</div><div class="tx' + (left.length ? "" : " zero") + '"><b>' + left.length + "편 남음</b> " + (!last ? "" : left.length ? md(last) + "까지" : md(last) + "에 끝남") + "</div></div>";
+    });
+    const el = document.createElement("div"); el.className = "pq-b"; el.style.setProperty("--bc", b.color);
+    el.innerHTML = '<div class="pq-h"><button type="button">' + escapeHtml(b.key) + "</button><span>" + (!batch ? "예약하는 날 안 정함" : batch === today ? "오늘이 예약하는 날" : "다음 예약하는 날 " + md(batch) + " " + DAY_NAMES[dow(batch)]) + "</span></div>"
+      + rows + (warn.length ? '<div class="pq-w">' + warn.join("<br>") + "</div>" : "");
+    el.querySelector("button").addEventListener("click", function () { go(b.key); });
+    box.appendChild(el);
+  });
+  return box;
+}
+
 function renderPublish() {
   const list = $("list"); list.innerHTML = "";
   if (!publishData) { list.innerHTML = '<div class="pb-empty">publish.json 을 못 읽었어요. 세션이 아직 push 하지 않았거나 오프라인이에요.</div>'; return; }
@@ -5447,6 +5516,10 @@ function renderPublish() {
     });
   });
 
+  const go = function (key) {
+    publishBrand = key; try { localStorage.setItem("pubBrand", key); } catch (e) {}
+    publishShowFar = false; publishShowPast = false; renderPublish();
+  };
   /* 1) 사업 탭 — 숫자 = 내가 할 것 */
   const tabs = document.createElement("div"); tabs.className = "pb-tabs";
   [{ key: "전체", color: null }].concat(brands).forEach(function (b) {
@@ -5456,13 +5529,11 @@ function renderPublish() {
     bt.className = "pb-tab" + (publishBrand === b.key ? " on" : "");
     if (b.color) bt.style.setProperty("--bc", b.color);
     bt.innerHTML = (b.color ? '<span class="dot"></span>' : "") + esc(b.key) + (n ? '<span class="cnt">' + n + "</span>" : "");
-    bt.addEventListener("click", function () {
-      publishBrand = b.key; try { localStorage.setItem("pubBrand", b.key); } catch (e) {}
-      publishShowFar = false; publishShowPast = false; renderPublish();
-    });
+    bt.addEventListener("click", function () { go(b.key); });
     tabs.appendChild(bt);
   });
   list.appendChild(tabs);
+  list.appendChild(pubQueueEl(allSlots, brands.filter(function (b) { return publishBrand === "전체" || b.key === publishBrand; }), today, go));
 
   const slots = allSlots.filter(inBrand);
   const dls = allDls.filter(inBrand);
