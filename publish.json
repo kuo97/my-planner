@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:38+09:00",
+ "updated": "2027-01-02T14:40+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -8202,7 +8202,7 @@
      "publishAt": "2026-12-15T10:00:00Z",
      "due": "2026-12-15T19:00:00+09:00",
      "ready": false,
-     "v": 337
+     "v": 338
     }
    }
   },
@@ -8426,7 +8426,7 @@
      "publishAt": "2026-12-17T03:30:00Z",
      "due": "2026-12-17T19:00:00+09:00",
      "ready": false,
-     "v": 136
+     "v": 137
     }
    }
   },
@@ -11058,7 +11058,8 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
+     "at": "2027-01-11T21:00:00+09:00",
      "due": "2027-01-11T21:00:00+09:00",
      "ready": false
     }
@@ -12137,7 +12138,7 @@
      "status": "published",
      "publishAt": "2026-12-31T21:00:00+09:00",
      "url": "https://youtu.be/usl8jElFAGw",
-     "v": 907
+     "v": 923
     },
     "instagram": {
      "who": "session",
