@@ -674,6 +674,14 @@
   .pb-head .nm a:hover { text-decoration: underline; }
   .pb-seg { display: flex; gap: 6px; margin: 18px 0 0; }
   .pb-seg button { border: 1.5px solid var(--line); background: var(--paper-card); color: var(--muted); border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .pb-seg .pb-sort { margin-left: auto; border: 0; background: none; padding: 7px 2px; }
+  .pb-seg + .pb-rank { margin-top: 14px; }
+  .pb-rank .rv { flex: none; width: 74px; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pb-rank .rv small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .pb-rank .t a { color: inherit; text-decoration: none; }
+  .pb-rank .m { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .pb-rank .m a { color: inherit; text-decoration: none; }
+  .pb-rank a:hover { text-decoration: underline; }
   .pb-seg button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
   button.pb-ch { appearance: none; border: 1.5px solid var(--coral); background: #FFF6F3; color: var(--coral); border-radius: 999px;
     padding: 3px 10px 3px 8px; font-family: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer; }
@@ -5396,7 +5404,7 @@ const PUBLISH_URL = "./publish.json";
 const PUB_CH = { youtube: "유튜브 롱폼", shorts: "쇼츠", instagram: "인스타", threads: "쓰레드", blog: "블로그", clip: "클립", kakao: "카카오" };
 const PUB_ST = { todo: "대기", scheduled: "예약됨", published: "발행됨", skip: "안 올림" };
 const PUB_CYCLE = ["todo", "scheduled", "published"];
-let publishData = null, publishStatus = {}, publishShowPast = false, publishShowFar = false;
+let publishData = null, publishStatus = {}, publishShowPast = false, publishShowFar = false, publishTop = false;
 
 async function loadPublish() {
   try {
@@ -5694,7 +5702,7 @@ function renderPublish() {
         byHM[hm].forEach(function (c) {
           const name = PUB_CH[c.ch] || c.ch, mine = c.conf.who === "chanjin";
           let el;
-          const seen = c.stat === "published" && c.conf.v != null ? " <em>" + Number(c.conf.v).toLocaleString() + "</em>" : "";
+          const seen = c.stat === "published" && c.conf.v != null && slot.date < today ? " <em>" + Number(c.conf.v).toLocaleString() + "회</em>" : "";   // 오늘 올린 것은 아직 너무 일러서 숫자를 안 보인다
           if (mine && !isPast && !(c.stat === "published" && c.st.url)) {
             el = document.createElement("button"); el.type = "button";
             el.addEventListener("click", function () { pubCycle(slot, c.ch, c.conf, el); });
@@ -5716,13 +5724,13 @@ function renderPublish() {
     });
   };
 
-  /* 4) 올릴 것 / 올린 것. 올린 것은 최근부터, 채널을 누르면 그 글이 열리고 숫자는 조회수(밤마다 새로) (2027-01-02 찬진) */
+  /* 4) 올릴 것 / 지난 것. 지난 것은 최근 순(날짜별) 또는 조회 많은 순(지난 30일), 채널을 누르면 그 글이 열리고 숫자는 조회수(밤마다 새로) (2027-01-02 찬진) */
   const upcoming = slots.filter(function (x) { return x.date >= today; });
   const near = upcoming.filter(function (x) { return x.date <= cwAdd(today, 6); });
   const far = upcoming.filter(function (x) { return x.date > cwAdd(today, 6); });
   const past = slots.filter(function (x) { return x.date < today || Object.entries(x.channels || {}).some(function (e) { return x.date === today && pubChipState(x, e[0], e[1]).status === "published"; }); }).reverse();
   const seg = document.createElement("div"); seg.className = "pb-seg";
-  [[false, "올릴 것"], [true, "올린 것"]].forEach(function (x) {
+  [[false, "올릴 것"], [true, "지난 것"]].forEach(function (x) {
     const b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; if (publishShowPast === x[0]) b.className = "on";
     b.setAttribute("aria-pressed", String(publishShowPast === x[0]));
     b.addEventListener("click", function () { const y = window.scrollY; publishShowPast = x[0]; publishShowFar = false; renderPublish(); window.scrollTo(0, y); }); seg.appendChild(b);
@@ -5734,6 +5742,26 @@ function renderPublish() {
   };
   const none = function (txt) { const e0 = document.createElement("div"); e0.className = "pb-empty"; e0.textContent = txt; list.appendChild(e0); };
   if (publishShowPast) {
+    const so = document.createElement("button"); so.type = "button"; so.className = "pb-sort"; so.textContent = publishTop ? "최근 순으로 보기" : "조회 많은 순으로 보기";
+    so.addEventListener("click", function () { const y = window.scrollY; publishTop = !publishTop; publishShowFar = false; renderPublish(); window.scrollTo(0, y); }); seg.appendChild(so);
+  }
+  if (publishShowPast && publishTop) {
+    const rank = slots.filter(function (x) { return x.date < today && x.date >= cwAdd(today, -30); }).map(function (x) {
+      const cs = Object.entries(x.channels || {}).filter(function (e) { return e[1].v != null; });
+      return { s: x, cs: cs, v: cs.reduce(function (n, e) { return n + e[1].v; }, 0) };
+    }).filter(function (r) { return r.cs.length; }).sort(function (a, b) { return b.v - a.v; });
+    if (!rank.length) none("아직 조회수를 읽은 것이 없어요.");
+    else {
+      const bx = document.createElement("div"); bx.className = "pb-todo pb-rank";
+      bx.innerHTML = rank.slice(0, publishShowFar ? rank.length : 10).map(function (r) {
+        const best = r.cs.slice().sort(function (a, b) { return b[1].v - a[1].v; }), u = (best.find(function (e) { return e[1].url; }) || [0, {}])[1].url;
+        return '<div class="pb-trow"><div class="rv">' + r.v.toLocaleString() + '<small>회</small></div><div class="pb-tbody"><div class="t">' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(pubShort(r.s)) + "</a>" : esc(pubShort(r.s))) + '</div><div class="m">'
+          + "<span>" + mdShort(r.s.date) + (isAll ? " " + esc(pubBrandOf(r.s)) : "") + "</span>" + best.map(function (e) { const t = esc(PUB_CH[e[0]] || e[0]) + " " + e[1].v.toLocaleString(); return e[1].url ? '<a href="' + esc(e[1].url) + '" target="_blank" rel="noopener">' + t + " ↗</a>" : "<span>" + t + "</span>"; }).join("") + "</div></div></div>";
+      }).join("");
+      list.appendChild(bx);
+      if (rank.length > 10) moreBtn(publishShowFar ? "10편만 보기" : "나머지 " + (rank.length - 10) + "편 보기");
+    }
+  } else if (publishShowPast) {
     const late = past.filter(function (x) { return x.date >= cwAdd(today, -7); }), old = past.length - late.length;
     if (!past.length) none("아직 올린 것이 없어요.");
     drawDays(publishShowFar || !late.length ? past : late, true);
