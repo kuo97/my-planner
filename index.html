@@ -3123,15 +3123,15 @@ function cycleCard() {
   const row = x => { const g = gapsOf(x.d).slice(-6), last = x.d[x.d.length - 1];
     return line(x.n, x.g ? `${x.g}일마다` : "", x.rest ? "뜸함" : x.nx ? when(x) : ago(last), x.rest || !x.nx ? " rest" : x.nx <= soon ? " soon" : "",
       [x.note, `마지막 ${md(last)}`, x.c > 1 ? `지난 간격 ${g.join(", ")}일${x.c === 2 ? " (두 번뿐이라 어림)" : ""}` : "간격은 한 번 더 기록하면 나와요"]); };
-  /* 바로 보이는 것 = 두 주 안에 살 것. 나머지는 접어 둔다 */
-  const near = addDays(today, 14), top = buy.filter(x => !x.rest && x.nx <= near), rest = buy.filter(x => !top.includes(x));
+  /* 바로 보이는 것 = 이레 안에 살 것. 나머지는 접어 둔다 */
+  const near = addDays(today, 7), top = buy.filter(x => !x.rest && x.nx <= near), rest = buy.filter(x => !top.includes(x));
   const due = [...doing, ...buy].filter(x => x.nx && !x.rest && x.nx <= soon).sort((a, b) => a.nx.localeCompare(b.nx));
   const el = document.createElement("details"); el.className = "cal-card life-card cy";
   try { el.open = localStorage.getItem("fold_cycle") === "1"; } catch {}
   el.innerHTML = `<summary class="life-sum">생활 주기 <small>${due.length ? `곧 할 것 ${due.slice(0, 3).map(x => e(x.n)).join(", ")}${due.length > 3 ? ` 말고 ${due.length - 3}개 더` : ""}` : "사흘 안에 할 것 없음"}</small></summary>
     <div class="cy-g"><div>${doing.length ? `<div class="cy-s">하는 일</div>${doing.map(row).join("")}` : ""}
     ${more.map(s => `<div class="cy-s">${e(s.h)}<small>${e(s.s || "")}</small></div>` + s.rows.map(x => line(x.n, x.a, x.z, "", [`마지막 ${md(x.d)}`, ...(x.lines || [])])).join("")).join("")}</div>
-    <div>${buy.length ? `<div class="cy-s">살 것</div>${top.map(row).join("") || '<div class="cy-d">두 주 안에 살 것 없음</div>'}` : ""}
+    <div>${buy.length ? `<div class="cy-s">살 것</div>${top.map(row).join("") || '<div class="cy-d">이번 주에 살 것 없음</div>'}` : ""}
     ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}</div></div>`;
   el.addEventListener("toggle", () => { try { localStorage.setItem("fold_cycle", el.open ? "1" : "0"); } catch {} });
   el.querySelectorAll(".cy-r").forEach(b => b.addEventListener("click", () => { const on = cycleOpen[b.dataset.n] = !cycleOpen[b.dataset.n]; b.nextElementSibling.hidden = !on; b.setAttribute("aria-expanded", on); }));
