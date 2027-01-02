@@ -209,11 +209,22 @@ def load_json(p, default):
         return default
 
 
+def permalink(ch, mid):
+    """방금 올린 글의 주소. 못 읽으면 빈 값(밤 동기화 publish_sync 가 채운다). 발행은 이미 끝났으니 여기서 멈추지 않는다."""
+    try:
+        key, base = ("IG_TOKEN_JSON", "https://graph.instagram.com/v21.0/") if ch == "instagram" else ("TH_TOKEN_JSON", "https://graph.threads.net/v1.0/")
+        return meta_api("%s%s?fields=permalink&access_token=%s" % (base, mid, json.loads(os.environ[key])["access_token"])).get("permalink")
+    except Exception as e:
+        print("  주소 읽기 실패:", type(e).__name__)
+        return None
+
+
 def record(slot_id, ch, status, **kw):
     """cloud_log.json(노트북이 읽음) + publish.json(앱이 읽음) 을 같이 고친다."""
     L = load_json(LOG, {"entries": []})
     e = {"slot_id": slot_id, "channel": ch, "status": status, "at": now().strftime("%Y-%m-%dT%H:%M:%S+09:00")}
     e.update({k: v for k, v in kw.items() if v})
+    url = permalink(ch, kw["media_id"]) if status == "published" and kw.get("media_id") else None
     L["entries"].append(e)
     L["entries"] = L["entries"][-300:]
     json.dump(L, open(LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -222,7 +233,7 @@ def record(slot_id, ch, status, **kw):
         if P:
             for s in P.get("slots", []):
                 if s.get("id") == slot_id and ch in s.get("channels", {}):
-                    s["channels"][ch].update({"status": "published", "at": e["at"]})
+                    s["channels"][ch].update(dict({"status": "published", "at": e["at"]}, **({"url": url} if url else {})))
             json.dump(P, open("publish.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     commit_push([LOG, "publish.json"], "cloud: %s %s %s" % (slot_id, ch, status))
 

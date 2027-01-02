@@ -146,6 +146,11 @@
   .tt-memo .tt-add input { padding: 8px 12px; font-size: 14px; }
   .tt-empty { color: var(--muted); font-size: 13px; padding: 4px 4px 2px; }
   .tt-memo { margin-top: 8px; }
+  .tt-md { flex: none; align-self: center; font-size: 12px; color: var(--muted); }
+  .cd-memo { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+  .cd-memo b { grid-row: span 99; color: var(--muted); font-weight: 500; }
+  .cd-memo button { grid-column: 2; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .cd-memo button.done { color: var(--muted); text-decoration: line-through; }
   .cal-tasks { margin-top: 10px; }
   /* 할 일 접기 (11-02 찬진: 지저분하다 — 한 줄 요약, 누르면 펼침, 펼쳐도 한 줄짜리) */
   .tt-fold { margin: 2px 0 8px; }
@@ -256,30 +261,19 @@
   .dt-nav { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; }
   .dt-nav button { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; width: 26px; height: 26px; cursor: pointer; color: var(--muted); }
   .season-chip.on { border-style: solid; border-color: var(--ink); color: var(--ink); background: var(--paper-card); }
-  .cy { padding: 14px 17px; }
-  .cy-h, .cy-r { display: grid; grid-template-columns: minmax(0, 1fr) 58px 48px 52px; align-items: baseline; width: 100%; text-align: right; }
-  .cy-h { font-size: 11.5px; color: var(--muted); padding-bottom: 6px; }
-  .cy-h b { font-family: 'Gaegu', sans-serif; font-size: 16px; color: var(--ink); text-align: left; }
-  .cy-r { background: none; border: 0; border-top: 1px solid var(--line); padding: 9px 0; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .cy-r { display: grid; grid-template-columns: minmax(0, 1fr) 74px 58px; align-items: baseline; width: 100%; text-align: right; background: none; border: 0; border-top: 1px solid var(--line); padding: 8px 0; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .cy-s + .cy-r { border-top: 0; }
   .cy-r b { font-weight: 500; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cy-r span:nth-of-type(1) { font-weight: 700; }
-  .cy-r span:nth-of-type(2) { color: var(--muted); }
-  .cy-r em { font-style: normal; }
+  .cy-r span { color: var(--muted); }
+  .cy-r em { font-style: normal; white-space: nowrap; }
   .cy-r.soon em { color: var(--coral); font-weight: 700; }
-  .cy-r.rest { color: var(--muted); }
+  .cy-r.rest em { color: var(--muted); }
   .cy-d { font-size: 12px; line-height: 1.6; color: var(--muted); padding: 0 0 9px; }
-  .cy-s { font-size: 12px; color: var(--muted); margin: 16px 0 6px; display: flex; justify-content: space-between; }
+  .cy-s { font-size: 12px; color: var(--muted); margin: 14px 0 2px; display: flex; justify-content: space-between; }
   .cy-s small { font-size: 11px; }
-  .cy-m { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; }
-  .cy-x { margin-top: 10px; }
-  @media (min-width: 700px) { .cy { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; } .cy-s { margin-top: 5px; min-height: 19px; } }
-  .diet summary { list-style: none; cursor: pointer; }
-  .diet summary::-webkit-details-marker { display: none; }
-  .diet ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; line-height: 1.45; }
-  @media (max-width: 430px) { .diet ul { grid-template-columns: 1fr; gap: 4px; } }
-  .diet dl { display: grid; grid-template-columns: 40px 1fr; gap: 5px 10px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; }
-  .diet dt { color: var(--muted); } .diet dd { margin: 0; }
-  .diet a { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--coral); }
+  .cy-m { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 9px 0 0; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .cy-x { margin-top: 9px; }
+  @media (min-width: 700px) { .cy-g { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; } }
   .life-card { padding: 12px 17px; }
   .life-sum { font-family: 'Gaegu', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
   .life-sum::-webkit-details-marker { display: none; }
@@ -675,6 +669,12 @@
   .pb-ch.s-ready i { background: transparent; box-shadow: inset 0 0 0 2px var(--sage); }
   .pb-ch.s-todo { color: var(--muted); }
   a.pb-ch:hover { text-decoration: underline; }
+  .pb-ch em { font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pb-head .nm a { color: inherit; text-decoration: none; }
+  .pb-head .nm a:hover { text-decoration: underline; }
+  .pb-seg { display: flex; gap: 6px; margin: 18px 0 0; }
+  .pb-seg button { border: 1.5px solid var(--line); background: var(--paper-card); color: var(--muted); border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .pb-seg button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
   button.pb-ch { appearance: none; border: 1.5px solid var(--coral); background: #FFF6F3; color: var(--coral); border-radius: 999px;
     padding: 3px 10px 3px 8px; font-family: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer; }
   button.pb-ch i { background: var(--coral); }
@@ -2083,7 +2083,7 @@ async function renderDiary() {
   /* 매출 목표는 날씨 아래(12-27 찬진: "돈 관련은 들어가자 마자 보이게 하지말고 좀 아래쪽에"). 이번 주 방향은 루틴표로 옮김 */
   if (isToday) {
     const slot = document.createElement("div"); list.appendChild(slot);
-    const paintGoal = () => { try { slot.replaceChildren(...[dietEl(), yearGoalEl(), bizEl()].filter(Boolean)); } catch (e) { console.warn("매출 목표", e); } };
+    const paintGoal = () => { try { slot.replaceChildren(...[yearGoalEl(), bizEl()].filter(Boolean)); } catch (e) { console.warn("매출 목표", e); } };
     if (lifeLoaded) paintGoal(); else loadLifeLog().then(paintGoal).catch(() => {});
   }
   const draft = diaryDrafts()[editDate];
@@ -3111,38 +3111,31 @@ function cycleRows() {
     .map(x => ({ ...x, rest: !x.note && addDays(x.nx, x.g) < today })).sort((a, b) => a.nx.localeCompare(b.nx));
   return { doing, buy, at: cy.at || "" };
 }
+/* 2027-01-02 찬진 "좀더 간결하고 깔끔하게, 접을 수도 있게": 접힌 한 줄에는 사흘 안에 할 것만. 펼치면 이름, 간격, 다음 날짜 세 칸.
+   마지막 날짜와 지난 간격은 줄을 누르면 나온다. 운동과 배달은 달력 위 칩과 겹쳐서 뺐다 */
 function cycleCard() {
-  const { doing, buy, at } = cycleRows(); if (!doing.length && !buy.length && !((growthCoach && growthCoach.cycle && growthCoach.cycle.more) || []).length) return null;
+  const r0 = cycleRows(), doing = r0.doing.filter(x => x.n !== "운동" && x.n !== "배달·외식"), buy = r0.buy, more = (growthCoach && growthCoach.cycle && growthCoach.cycle.more) || [];
+  if (!doing.length && !buy.length && !more.length) return null;
   const today = todayStr(), soon = addDays(today, 3), md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`, e = escapeHtml;
-  const row = x => { const g = gapsOf(x.d).slice(-6);
-    const next = x.rest ? "뜸함" : !x.nx ? "" : x.nx <= today ? "지금쯤" : md(x.nx);
-    return `<button type="button" class="cy-r${x.nx && !x.rest && x.nx <= soon ? " soon" : ""}${x.rest ? " rest" : ""}" data-n="${e(x.n)}" aria-expanded="${!!cycleOpen[x.n]}"><b>${e(x.n)}</b><span>${x.g ? `${x.g}일` : "쌓는 중"}</span><span>${md(x.d[x.d.length - 1])}</span><em>${next}</em></button>
-      <div class="cy-d"${cycleOpen[x.n] ? "" : " hidden"}>${[x.note ? e(x.note) : "", x.c > 1 ? `지난 간격 ${g.join(", ")}일` : "간격은 한 번 더 기록하면 나와요", x.c === 2 ? "두 번뿐이라 어림이에요" : ""].filter(Boolean).join("<br>")}</div>`; };
-  /* 바로 보이는 것 = 찬진이 고른 물건(top)과 사흘 안에 살 것. 나머지는 접어 둔다 */
-  const top = buy.filter(x => x.top || (x.c > 2 && !x.rest && x.nx <= soon)), rest = buy.filter(x => !top.includes(x));
-  const more = ((growthCoach && growthCoach.cycle && growthCoach.cycle.more) || []).map(s => `<div class="cy-s">${e(s.h)}<small>${e(s.s || "")}</small></div>` + s.rows.map(x =>
-    `<button type="button" class="cy-r" data-n="${e(x.n)}" aria-expanded="${!!cycleOpen[x.n]}"><b>${e(x.n)}</b><span>${e(x.a)}</span><span>${md(x.d)}</span><em>${e(x.z)}</em></button>
-      <div class="cy-d"${cycleOpen[x.n] ? "" : " hidden"}>${x.lines.map(e).join("<br>")}</div>`).join("")).join("");
-  const el = document.createElement("section"); el.className = "cal-card cy";
-  el.innerHTML = `<div><div class="cy-h"><b>생활 주기</b><span>며칠마다</span><span>마지막</span><span>다음</span></div>
-    ${doing.map(row).join("")}</div>
-    <div>${buy.length ? `<div class="cy-s">쿠팡에서 사는 것${at ? `<small>${md(at)} 읽음</small>` : ""}</div>${top.map(row).join("")}` : ""}
-    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}${more}</div>`;
+  const ago = d => { const n = daysSince(d); return n ? `${n}일 전` : "오늘"; }, when = x => x.nx <= today ? "지금쯤" : md(x.nx);
+  const line = (n, mid, end, cls, lines) => `<button type="button" class="cy-r${cls}" data-n="${e(n)}" aria-expanded="${!!cycleOpen[n]}"><b>${e(n)}</b><span>${e(mid)}</span><em>${e(end)}</em></button>
+      <div class="cy-d"${cycleOpen[n] ? "" : " hidden"}>${lines.filter(Boolean).map(e).join("<br>")}</div>`;
+  const row = x => { const g = gapsOf(x.d).slice(-6), last = x.d[x.d.length - 1];
+    return line(x.n, x.g ? `${x.g}일마다` : "", x.rest ? "뜸함" : x.nx ? when(x) : ago(last), x.rest || !x.nx ? " rest" : x.nx <= soon ? " soon" : "",
+      [x.note, `마지막 ${md(last)}`, x.c > 1 ? `지난 간격 ${g.join(", ")}일${x.c === 2 ? " (두 번뿐이라 어림)" : ""}` : "간격은 한 번 더 기록하면 나와요"]); };
+  /* 바로 보이는 것 = 두 주 안에 살 것. 나머지는 접어 둔다 */
+  const near = addDays(today, 14), top = buy.filter(x => !x.rest && x.nx <= near), rest = buy.filter(x => !top.includes(x));
+  const due = [...doing, ...buy].filter(x => x.nx && !x.rest && x.nx <= soon).sort((a, b) => a.nx.localeCompare(b.nx));
+  const el = document.createElement("details"); el.className = "cal-card life-card cy";
+  try { el.open = localStorage.getItem("fold_cycle") === "1"; } catch {}
+  el.innerHTML = `<summary class="life-sum">생활 주기 <small>${due.length ? `곧 할 것 ${due.slice(0, 3).map(x => e(x.n)).join(", ")}${due.length > 3 ? ` 말고 ${due.length - 3}개 더` : ""}` : "사흘 안에 할 것 없음"}</small></summary>
+    <div class="cy-g"><div>${doing.length ? `<div class="cy-s">하는 일</div>${doing.map(row).join("")}` : ""}
+    ${more.map(s => `<div class="cy-s">${e(s.h)}<small>${e(s.s || "")}</small></div>` + s.rows.map(x => line(x.n, x.a, x.z, "", [`마지막 ${md(x.d)}`, ...(x.lines || [])])).join("")).join("")}</div>
+    <div>${buy.length ? `<div class="cy-s">살 것</div>${top.map(row).join("") || '<div class="cy-d">두 주 안에 살 것 없음</div>'}` : ""}
+    ${rest.length ? `<button type="button" class="cy-m">${cycleMore ? "접기" : `나머지 ${rest.length}개`}</button><div class="cy-x"${cycleMore ? "" : " hidden"}>${rest.map(row).join("")}</div>` : ""}</div></div>`;
+  el.addEventListener("toggle", () => { try { localStorage.setItem("fold_cycle", el.open ? "1" : "0"); } catch {} });
   el.querySelectorAll(".cy-r").forEach(b => b.addEventListener("click", () => { const on = cycleOpen[b.dataset.n] = !cycleOpen[b.dataset.n]; b.nextElementSibling.hidden = !on; b.setAttribute("aria-expanded", on); }));
   const m = el.querySelector(".cy-m"); if (m) m.addEventListener("click", () => { cycleMore = !cycleMore; el.querySelector(".cy-x").hidden = !cycleMore; m.textContent = cycleMore ? "접기" : `나머지 ${rest.length}개`; });
-  return el;
-}
-
-/* ---------- 식단 (2026-12-29): 매일 볼 네 가지만. 체크, 입력, 알림 없음(10-16 "귀찮아서 안 하게 됨"). 내용은 coach 표 diet ---------- */
-let dietOpen = false;
-function dietEl() {
-  const d = growthCoach && growthCoach.diet; if (!d || !(d.four || []).length) return null;
-  const e = escapeHtml, r = (k, v) => v ? `<dt>${k}</dt><dd>${e(v)}</dd>` : "", el = document.createElement("details");
-  el.className = "yg diet"; el.open = dietOpen;
-  el.innerHTML = `<summary><b>매일 볼 네 가지</b><ul>${d.four.map(t => `<li>${e(t)}</li>`).join("")}</ul></summary>
-    <dl>${r("목표", d.goal)}${r("내 몸", d.body)}${r("지금", d.base)}${r("충분", d.ok)}${r("부족", d.low)}${r("넘침", d.high)}${r("빼기", d.no)}</dl>
-    ${/^https:\/\/claude\.ai\//.test(d.url || "") ? `<a href="${e(d.url)}" target="_blank" rel="noopener">한 주 식단 보기</a>` : ""}`;
-  el.addEventListener("toggle", () => { dietOpen = el.open; });
   return el;
 }
 
@@ -3277,6 +3270,21 @@ async function loadLifeLog() {
   const { data, error } = await sb.from("life_log").select("id,on_date,kind,label,amount,meta,created_at").order("on_date", { ascending: false });
   lifeLog = error ? null : (data || []);   // null = 표가 아직 없음
   lifeLoaded = true;
+  await takeFood();
+}
+/* 클로드에게 말한 배달, 외식(coach.food = {"날짜": ["떡볶이·분식", ...]})을 그날 기록으로 한 번만 옮긴다. 이미 적힌 날은 건드리지 않는다.
+   지난 7일 것만, 이 기기에서 옮긴 날은 다시 안 옮겨서 찬진이 지우면 지운 대로 남는다 (2027-01-02 "먹었잖아. 왜 반영이 안되어있지?") */
+async function takeFood() {
+  const f = growthCoach && growthCoach.food; if (!f || !lifeLog) return;
+  let took = []; try { took = JSON.parse(localStorage.getItem("food_took") || "[]"); } catch {}
+  const from = addDays(todayStr(), -7), days = Object.keys(f).filter(d => d >= from && d <= todayStr() && took.indexOf(d) < 0);
+  if (!days.length) return;
+  const rows = days.filter(d => !foodRec(d) && (f[d] || []).length).map(d => ({ on_date: d, kind: "season", label: FOOD_LABEL, meta: { items: f[d], by: "claude" } }));
+  try { localStorage.setItem("food_took", JSON.stringify(took.concat(days).slice(-30))); } catch {}   // 먼저 적어 두어 겹쳐 불려도 두 번 넣지 않는다
+  if (!rows.length) return;
+  const { data, error } = await sb.from("life_log").insert(rows).select("id,on_date,kind,label,amount,meta,created_at");
+  if (error) { try { localStorage.setItem("food_took", JSON.stringify(took)); } catch {} return; }
+  lifeLog = lifeLog.concat(data || []).sort((a, b) => b.on_date.localeCompare(a.on_date));
 }
 const seasonOn = date => (lifeLog || []).filter(r => r.kind === "season" && r.on_date === date);
 async function toggleSeason(date, label) {
@@ -3724,7 +3732,7 @@ async function loadCalendarData() {
   if (error) { toast("달력 로드 실패: " + error.message); calMap = {}; return; }
   calMap = {};
   (data || []).forEach(e => { calMap[e.on_date] = e; });
-  await Promise.all([loadLifeLog(), growthCoach && growthCoach.cycle ? 0 : loadGrowth()]);   // 달력을 먼저 열어도 생활 주기가 보이게
+  if (!(growthCoach && growthCoach.cycle)) await loadGrowth(); await loadLifeLog();   // 달력을 먼저 열어도 생활 주기가 보이게
 }
 
 function renderCalendarView() {
@@ -3792,7 +3800,7 @@ function renderCalendarView() {
       cell.className = "cal-day" + (c.other ? " other" : "") + (c.dateStr === today ? " today" : "") + (c.dateStr === calSel ? " selected" : "");
       cell.style.gridColumn = String(i + 1);
       const entry = calMap[c.dateStr];
-      const hasText = dayLog(c.dateStr) || (entry && (entry.content || entry.exercised || (entry.city_notes && entry.city_notes.length)));
+      const hasText = dayLog(c.dateStr) || memosOn(c.dateStr).length || (entry && (entry.content || entry.exercised || (entry.city_notes && entry.city_notes.length)));
       const thumb = entry && entry.photos && entry.photos[0];
       const dueN = tasks.filter(t => !t.done_at && !(t.repeat_days && t.repeat_days.length) && t.due === c.dateStr).length;
       const marks = (dueN ? `<span class="day-mark" title="할 일 ${dueN}개">📌</span>` : "") + (isExerciseDay(c.dateStr) ? '<span class="day-mark ex" title="운동한 날">🏃</span>' : "")
@@ -3898,6 +3906,13 @@ function renderCalendarView() {
     const tw = document.createElement("div"); tw.className = "cal-tasks";
     tw.appendChild(taskFold(selTasks.map(t => ({ t, el: taskRow(t, undefined, calSel) })), "cal"));
     detail.appendChild(tw);
+  }
+  const selMemos = memosOn(calSel);
+  if (selMemos.length) {
+    const ce = detail.querySelector(".cd-empty"); if (ce) ce.remove();
+    const mw = document.createElement("div"); mw.className = "cd-memo"; mw.innerHTML = "<b>메모</b>";
+    selMemos.forEach(t => { const p = document.createElement("button"); p.type = "button"; p.textContent = t.title; if (t.done_at) p.className = "done"; p.addEventListener("click", () => openSheet(t)); mw.appendChild(p); });
+    detail.appendChild(mw);
   }
   if (calSel <= today) {
     /* 기록 도구는 한 줄 작은 칩으로 — 이발 · 술 · 안 좋은 음식 · 냉난방(1년에 몇 번이라 눌러야 펼쳐짐) */
@@ -4098,13 +4113,17 @@ function renderBook() {
   list.appendChild(el);
 }
 
+/* 메모 = 날짜 없는 할 일. 적은 날(created_at)이 그 메모의 날짜라 달력 그 날짜에도 보인다. 끝낸 메모도 남는다 (2027-01-02 찬진 "당일 날짜로는 기록되게") */
+const isMemo = t => !t.due && !(t.repeat_days && t.repeat_days.length);
+const memoDay = t => t.created_at ? dateStr(new Date(t.created_at)) : todayStr();
+const memosOn = d => tasks.filter(t => isMemo(t) && memoDay(t) === d);
 function todayTasksEl() {
   const today = todayStr(), dow = new Date(today + "T00:00:00").getDay();
   const isDaily = t => t.repeat_days && t.repeat_days.length === 7 && !(t.sub_total > 0);
   const box = document.createElement("div");
   box.id = "todayTasks"; box.className = "today-tasks";
   const add = (inbox) => { const f = document.createElement("form"); f.className = "tt-add";
-    f.innerHTML = `<input type="text" placeholder="${inbox ? "메모 추가 — 날짜 없이 쌓아 두기" : "오늘 할 일 추가"}" autocomplete="off"><button type="submit">추가</button>`;
+    f.innerHTML = `<input type="text" placeholder="${inbox ? "메모 추가" : "오늘 할 일 추가"}" autocomplete="off"><button type="submit">추가</button>`;
     f.addEventListener("submit", e => { e.preventDefault(); const inp = f.querySelector("input"), v = inp.value.trim(); if (!v) return; inp.value = "";
       const keep = taskTab; taskTab = inbox ? "inbox" : "today"; addTask(v); taskTab = keep; });
     return f; };
@@ -4146,7 +4165,8 @@ function todayTasksEl() {
   const memo = document.createElement("div"); memo.className = "tt-memo";
   try { memo.hidden = localStorage.getItem("tt_memo_open") !== "1"; } catch { memo.hidden = true; }
   memo.appendChild(add(true));
-  inbox.forEach(t => memo.appendChild(taskRow(t)));
+  inbox.slice().sort((a, b) => memoDay(b).localeCompare(memoDay(a))).forEach(t => { const r = taskRow(t), m = document.createElement("span"), d = memoDay(t);
+    m.className = "tt-md"; m.textContent = d === today ? "오늘" : `${+d.slice(5, 7)}/${+d.slice(8, 10)}`; r.querySelector(".body").after(m); memo.appendChild(r); });
   const stats = document.createElement("div"); stats.className = "cal-stats-row";
   try { stats.appendChild(lottoStatsEl()); } catch (e) {}
   const mb = document.createElement("button"); mb.type = "button"; mb.className = "ex-stats lotto-pick";
@@ -5416,7 +5436,7 @@ function pubFmtAt(iso) {
 function pubChipState(slot, ch, conf) {
   // 세션 채널은 JSON 값, 찬진 채널은 Supabase 값이 우선
   const own = publishStatus[slot.id + "|" + ch];
-  if (conf.who === "chanjin" && own) return { status: own.status, at: own.at, url: null };
+  if (conf.who === "chanjin" && own) return { status: own.status, at: own.at, url: conf.url || null };
   return { status: conf.status || "todo", at: conf.publishAt || conf.at || null, url: conf.url || null };
 }
 
@@ -5654,15 +5674,16 @@ function renderPublish() {
       const nSet = chans.filter(function (c) { return c.stat === "published" || c.stat === "scheduled"; }).length;
       const allDone = chans.length > 0 && nDone === chans.length;
       const card = document.createElement("div");
-      card.className = "pb-card" + (isPast || allDone ? " done" : "");
+      card.className = "pb-card" + (!isPast && allDone ? " done" : "");
       card.style.setProperty("--bc", colorOf[pubBrandOf(slot)]);
       const kind = slot.kind && slot.kind !== pubBrandOf(slot) ? slot.kind : "";
       const prog = !chans.length ? "" : allDone ? '<span class="pb-prog all">✓ 다 올라감</span>'
         : nSet === chans.length ? '<span class="pb-prog all">예약 끝</span>'
         : '<span class="pb-prog">' + nSet + "/" + chans.length + "</span>";
       const isLong = chans.some(function (c) { return c.ch === "youtube"; });   // 롱폼은 한눈에 보이게 (12-15 찬진)
+      const main = chans.find(function (c) { return c.stat === "published" && /^https:/.test(c.st.url || ""); });   // 제목을 눌러도 올라간 글이 열린다
       const kd = (isLong ? '<b class="lf">롱폼</b>' : "") + (kind ? esc(kind.replace(/\s*롱폼$/, "")) : "");
-      card.innerHTML = '<div class="pb-head"><div class="nm">' + (kd ? '<span class="kd">' + kd + "</span>" : "") + esc(pubShort(slot)) + "</div>" + prog + "</div>";
+      card.innerHTML = '<div class="pb-head"><div class="nm">' + (kd ? '<span class="kd">' + kd + "</span>" : "") + (main ? '<a href="' + esc(main.st.url) + '" target="_blank" rel="noopener">' + esc(pubShort(slot)) + "</a>" : esc(pubShort(slot))) + "</div>" + prog + "</div>";
       const byHM = {};
       chans.forEach(function (c) { const hm = pubHM(c.conf.due, slot, c.ch); (byHM[hm] = byHM[hm] || []).push(c); });
       const lines = document.createElement("div"); lines.className = "pb-lines";
@@ -5673,15 +5694,16 @@ function renderPublish() {
         byHM[hm].forEach(function (c) {
           const name = PUB_CH[c.ch] || c.ch, mine = c.conf.who === "chanjin";
           let el;
-          if (mine && !isPast) {
+          const seen = c.stat === "published" && c.conf.v != null ? " <em>" + Number(c.conf.v).toLocaleString() + "</em>" : "";
+          if (mine && !isPast && !(c.stat === "published" && c.st.url)) {
             el = document.createElement("button"); el.type = "button";
             el.addEventListener("click", function () { pubCycle(slot, c.ch, c.conf, el); });
             el.innerHTML = "<i></i>" + esc(name) + (c.stat === "todo" ? " 예약" : c.stat === "scheduled" ? " 예약됨" : " ✓");
           } else if (c.st.url) {
             el = document.createElement("a"); el.href = c.st.url; el.target = "_blank"; el.rel = "noopener";
-            el.innerHTML = "<i></i>" + esc(name) + " ↗";
+            el.innerHTML = "<i></i>" + esc(name) + seen + " ↗";
           } else {
-            el = document.createElement("span"); el.innerHTML = "<i></i>" + esc(name);
+            el = document.createElement("span"); el.innerHTML = "<i></i>" + esc(name) + seen;
           }
           el.className = "pb-ch s-" + c.stat;
           el.title = name + " · " + (WORD[c.stat] || c.stat) + (mine ? " (내가 올림)" : " (자동)");
@@ -5694,29 +5716,32 @@ function renderPublish() {
     });
   };
 
-  /* 4) 앞으로 7일 먼저, 나머지는 더 보기 */
+  /* 4) 올릴 것 / 올린 것. 올린 것은 최근부터, 채널을 누르면 그 글이 열리고 숫자는 조회수(밤마다 새로) (2027-01-02 찬진) */
   const upcoming = slots.filter(function (x) { return x.date >= today; });
   const near = upcoming.filter(function (x) { return x.date <= cwAdd(today, 6); });
   const far = upcoming.filter(function (x) { return x.date > cwAdd(today, 6); });
-  if (!upcoming.length) {
-    const e0 = document.createElement("div"); e0.className = "pb-empty";
-    e0.textContent = publishBrand === "전체" ? "예정된 발행이 없어요." : publishBrand + "은 아직 예정된 발행이 없어요.";
-    list.appendChild(e0);
-  }
-  drawDays(publishShowFar ? upcoming : near, false);
-  if (far.length) {
-    const mf = document.createElement("button"); mf.className = "pub-more";
-    mf.textContent = publishShowFar ? "다음 주 이후 접기" : "다음 주 이후 " + far.length + "편 더 보기";
-    mf.addEventListener("click", function () { publishShowFar = !publishShowFar; renderPublish(); });
-    list.appendChild(mf);
-  }
-  const past = slots.filter(function (x) { return x.date < today; }).reverse();
-  if (past.length) {
-    const more = document.createElement("button"); more.className = "pub-more";
-    more.textContent = publishShowPast ? "지난 발행 접기" : "지난 발행 " + past.length + "편 보기";
-    more.addEventListener("click", function () { publishShowPast = !publishShowPast; renderPublish(); });
-    list.appendChild(more);
-    if (publishShowPast) drawDays(past, true);
+  const past = slots.filter(function (x) { return x.date < today || Object.entries(x.channels || {}).some(function (e) { return x.date === today && pubChipState(x, e[0], e[1]).status === "published"; }); }).reverse();
+  const seg = document.createElement("div"); seg.className = "pb-seg";
+  [[false, "올릴 것"], [true, "올린 것"]].forEach(function (x) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; if (publishShowPast === x[0]) b.className = "on";
+    b.setAttribute("aria-pressed", String(publishShowPast === x[0]));
+    b.addEventListener("click", function () { const y = window.scrollY; publishShowPast = x[0]; publishShowFar = false; renderPublish(); window.scrollTo(0, y); }); seg.appendChild(b);
+  });
+  list.appendChild(seg);
+  const moreBtn = function (txt) {
+    const b = document.createElement("button"); b.className = "pub-more"; b.textContent = txt;
+    b.addEventListener("click", function () { publishShowFar = !publishShowFar; renderPublish(); }); list.appendChild(b);
+  };
+  const none = function (txt) { const e0 = document.createElement("div"); e0.className = "pb-empty"; e0.textContent = txt; list.appendChild(e0); };
+  if (publishShowPast) {
+    const late = past.filter(function (x) { return x.date >= cwAdd(today, -7); }), old = past.length - late.length;
+    if (!past.length) none("아직 올린 것이 없어요.");
+    drawDays(publishShowFar || !late.length ? past : late, true);
+    if (old && late.length) moreBtn(publishShowFar ? "지난 7일만 보기" : "더 전에 올린 것 " + old + "편 보기");
+  } else {
+    if (!upcoming.length) none(publishBrand === "전체" ? "예정된 발행이 없어요." : publishBrand + "은 아직 예정된 발행이 없어요.");
+    drawDays(publishShowFar ? upcoming : near, false);
+    if (far.length) moreBtn(publishShowFar ? "다음 주 이후 접기" : "다음 주 이후 " + far.length + "편 더 보기");
   }
 
   if (upcoming.length || past.length) {
