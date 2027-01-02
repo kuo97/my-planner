@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:01+09:00",
+ "updated": "2027-01-02T15:02+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -3686,7 +3686,7 @@
      "publishAt": "2026-11-06T19:00:00+09:00",
      "due": "2026-11-06T19:00:00+09:00",
      "ready": false,
-     "v": 9176
+     "v": 9178
     },
     "shorts": {
      "who": "session",
@@ -6308,7 +6308,7 @@
      "publishAt": "2026-11-30T10:00:00Z",
      "due": "2026-11-30T19:00:00+09:00",
      "ready": false,
-     "v": 884
+     "v": 883
     },
     "shorts": {
      "who": "session",
@@ -7567,7 +7567,7 @@
      "publishAt": "2026-12-10T19:00:00+09:00",
      "due": "2026-12-10T19:00:00+09:00",
      "ready": false,
-     "v": 111
+     "v": 110
     },
     "clip": {
      "who": "chanjin",
@@ -10458,7 +10458,7 @@
      "due": "2027-01-01T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dho2I-0yci0/",
-     "v": 2737
+     "v": 2738
     },
     "threads": {
      "who": "session",
@@ -10529,7 +10529,7 @@
      "due": "2027-01-02T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhra_sRhLM8/",
-     "v": 141
+     "v": 142
     },
     "threads": {
      "who": "session",
@@ -11034,7 +11034,8 @@
     },
     "clip": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
+     "at": "2027-01-09T21:00:00+09:00",
      "due": "2027-01-09T17:00:00+09:00",
      "ready": false
     },
