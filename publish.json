@@ -10571,9 +10571,11 @@
     },
     "instagram": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "due": "2027-01-02T17:00:00+09:00",
-     "ready": true
+     "ready": true,
+     "at": "2027-01-02T17:01:50+09:00",
+     "url": "https://www.instagram.com/reel/Dhr5i3zN1S3/"
     },
     "threads": {
      "who": "session",
