@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:05+09:00",
+ "updated": "2027-01-02T22:30+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -236,7 +236,7 @@
      "publishAt": "2026-09-22T10:00:00Z",
      "due": "2026-09-22T19:00:00+09:00",
      "ready": false,
-     "v": 1179
+     "v": 1182
     },
     "instagram": {
      "who": "chanjin",
@@ -488,7 +488,7 @@
      "publishAt": "2026-09-27T10:00:00Z",
      "due": "2026-09-27T19:00:00+09:00",
      "ready": false,
-     "v": 1905
+     "v": 1914
     },
     "instagram": {
      "who": "session",
@@ -627,7 +627,7 @@
      "publishAt": "2026-09-30T10:00:00Z",
      "due": "2026-09-30T19:00:00+09:00",
      "ready": false,
-     "v": 168
+     "v": 169
     },
     "instagram": {
      "who": "session",
@@ -864,7 +864,7 @@
      "publishAt": "2026-10-06T19:00:00+09:00",
      "due": "2026-10-06T19:00:00+09:00",
      "ready": false,
-     "v": 1643
+     "v": 1644
     },
     "instagram": {
      "who": "session",
@@ -1180,7 +1180,7 @@
      "publishAt": "2026-10-10T10:00:00Z",
      "due": "2026-10-10T19:00:00+09:00",
      "ready": false,
-     "v": 168
+     "v": 170
     },
     "shorts": {
      "who": "session",
@@ -2065,7 +2065,7 @@
      "publishAt": "2026-10-21T19:00:00+09:00",
      "due": "2026-10-21T19:00:00+09:00",
      "ready": false,
-     "v": 103
+     "v": 104
     },
     "shorts": {
      "who": "session",
@@ -2747,7 +2747,7 @@
      "publishAt": "2026-10-28T10:00:00Z",
      "due": "2026-10-28T19:00:00+09:00",
      "ready": false,
-     "v": 321
+     "v": 322
     },
     "instagram": {
      "who": "session",
@@ -2848,7 +2848,7 @@
      "publishAt": "2026-10-29T10:00:00Z",
      "due": "2026-10-29T19:00:00+09:00",
      "ready": false,
-     "v": 78
+     "v": 79
     },
     "shorts": {
      "who": "session",
@@ -2917,7 +2917,7 @@
      "publishAt": "2026-10-30T03:30:00Z",
      "due": "2026-10-30T19:00:00+09:00",
      "ready": false,
-     "v": 1090
+     "v": 1091
     },
     "threads": {
      "who": "session",
@@ -3247,7 +3247,7 @@
      "publishAt": "2026-11-02T10:00:00Z",
      "due": "2026-11-02T19:00:00+09:00",
      "ready": false,
-     "v": 94
+     "v": 95
     },
     "instagram": {
      "who": "session",
@@ -3349,7 +3349,7 @@
      "publishAt": "2026-11-03T19:00:00+09:00",
      "due": "2026-11-03T19:00:00+09:00",
      "ready": false,
-     "v": 539
+     "v": 543
     },
     "blog": {
      "who": "chanjin",
@@ -3664,7 +3664,7 @@
      "publishAt": "2026-11-06T12:30:00+09:00",
      "due": "2026-11-06T19:00:00+09:00",
      "ready": false,
-     "v": 1253
+     "v": 1256
     }
    }
   },
@@ -3686,7 +3686,7 @@
      "publishAt": "2026-11-06T19:00:00+09:00",
      "due": "2026-11-06T19:00:00+09:00",
      "ready": false,
-     "v": 9178
+     "v": 9190
     },
     "shorts": {
      "who": "session",
@@ -3799,7 +3799,7 @@
      "publishAt": "2026-11-07T19:00:00+09:00",
      "due": "2026-11-07T19:00:00+09:00",
      "ready": false,
-     "v": 50
+     "v": 55
     }
    }
   },
@@ -4293,7 +4293,7 @@
      "publishAt": "2026-11-12T19:00:00+09:00",
      "due": "2026-11-12T19:00:00+09:00",
      "ready": false,
-     "v": 1184
+     "v": 1185
     },
     "shorts": {
      "who": "session",
@@ -5079,7 +5079,7 @@
      "publishAt": "2026-11-19T19:00:00+09:00",
      "due": "2026-11-19T19:00:00+09:00",
      "ready": false,
-     "v": 1222
+     "v": 1226
     },
     "instagram": {
      "who": "session",
@@ -5499,7 +5499,7 @@
      "publishAt": "2026-11-23T19:00:00+09:00",
      "due": "2026-11-23T19:00:00+09:00",
      "ready": false,
-     "v": 273
+     "v": 276
     },
     "instagram": {
      "who": "session",
@@ -5575,7 +5575,7 @@
      "publishAt": "2026-11-24T19:00:00+09:00",
      "due": "2026-11-24T19:00:00+09:00",
      "ready": false,
-     "v": 115
+     "v": 116
     },
     "shorts": {
      "who": "session",
@@ -5688,7 +5688,7 @@
      "publishAt": "2026-11-25T19:00:00+09:00",
      "due": "2026-11-25T19:00:00+09:00",
      "ready": false,
-     "v": 23
+     "v": 24
     },
     "shorts": {
      "who": "session",
@@ -5830,7 +5830,7 @@
      "publishAt": "2026-11-26T19:00:00+09:00",
      "due": "2026-11-26T19:00:00+09:00",
      "ready": false,
-     "v": 749
+     "v": 751
     },
     "instagram": {
      "who": "session",
@@ -5943,7 +5943,7 @@
      "publishAt": "2026-11-27T19:00:00+09:00",
      "due": "2026-11-27T19:00:00+09:00",
      "ready": false,
-     "v": 9
+     "v": 10
     }
    }
   },
@@ -6308,7 +6308,7 @@
      "publishAt": "2026-11-30T10:00:00Z",
      "due": "2026-11-30T19:00:00+09:00",
      "ready": false,
-     "v": 884
+     "v": 887
     },
     "shorts": {
      "who": "session",
@@ -6749,7 +6749,7 @@
      "due": "2026-12-04T12:30:00+09:00",
      "ready": true,
      "url": "https://www.threads.com/@chanjak_studio/post/Dggv8Pmt_ma",
-     "v": 36
+     "v": 37
     },
     "shorts": {
      "who": "session",
@@ -6809,7 +6809,7 @@
      "publishAt": "2026-12-04T19:00:00+09:00",
      "due": "2026-12-04T19:00:00+09:00",
      "ready": false,
-     "v": 3004
+     "v": 3012
     },
     "instagram": {
      "who": "session",
@@ -6818,7 +6818,7 @@
      "due": "2026-12-04T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dghp_kfiHhY/",
-     "v": 1745
+     "v": 1746
     },
     "threads": {
      "who": "session",
@@ -7173,7 +7173,7 @@
      "publishAt": "2026-12-07T19:00:00+09:00",
      "due": "2026-12-07T19:00:00+09:00",
      "ready": false,
-     "v": 341
+     "v": 350
     },
     "shorts": {
      "who": "session",
@@ -7182,7 +7182,7 @@
      "publishAt": "2026-12-07T19:00:00+09:00",
      "due": "2026-12-07T19:00:00+09:00",
      "ready": false,
-     "v": 319
+     "v": 323
     }
    }
   },
@@ -7334,7 +7334,7 @@
      "due": "2026-12-08T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dgr9M6qs5l2/",
-     "v": 1387
+     "v": 1390
     },
     "threads": {
      "who": "session",
@@ -7487,7 +7487,7 @@
      "due": "2026-12-10T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DgwMoBbhM02/",
-     "v": 1315
+     "v": 1316
     },
     "threads": {
      "who": "session",
@@ -7715,7 +7715,7 @@
      "due": "2026-12-11T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DgzrmGbP61o/",
-     "v": 430
+     "v": 431
     },
     "threads": {
      "who": "session",
@@ -7856,7 +7856,7 @@
      "due": "2026-12-12T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dg2QZvxvWX5/",
-     "v": 1497
+     "v": 1498
     },
     "threads": {
      "who": "session",
@@ -7887,7 +7887,7 @@
      "due": "2026-12-13T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dg36vyUu6wK/",
-     "v": 3852
+     "v": 3869
     },
     "threads": {
      "who": "session",
@@ -7957,7 +7957,7 @@
      "publishAt": "2026-12-13T19:00:00+09:00",
      "due": "2026-12-13T19:00:00+09:00",
      "ready": false,
-     "v": 1200
+     "v": 1203
     },
     "instagram": {
      "who": "session",
@@ -8081,7 +8081,7 @@
      "due": "2026-12-14T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dg7Z7JCvm1C/",
-     "v": 179
+     "v": 180
     },
     "threads": {
      "who": "session",
@@ -8264,7 +8264,7 @@
      "due": "2026-12-16T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dg_pgFBBHq5/",
-     "v": 2441
+     "v": 2442
     },
     "threads": {
      "who": "session",
@@ -8347,7 +8347,7 @@
      "due": "2026-12-16T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhAjiJCh4Mj/",
-     "v": 210
+     "v": 211
     },
     "threads": {
      "who": "session",
@@ -8408,7 +8408,7 @@
      "due": "2026-12-17T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhCOMUixDM8/",
-     "v": 244
+     "v": 247
     },
     "threads": {
      "who": "session",
@@ -8426,7 +8426,7 @@
      "publishAt": "2026-12-17T03:30:00Z",
      "due": "2026-12-17T19:00:00+09:00",
      "ready": false,
-     "v": 137
+     "v": 144
     }
    }
   },
@@ -8750,7 +8750,7 @@
      "publishAt": "2026-12-19T10:00:00Z",
      "due": "2026-12-19T19:00:00+09:00",
      "ready": false,
-     "v": 98
+     "v": 100
     }
    }
   },
@@ -8833,7 +8833,7 @@
      "due": "2026-12-20T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhJ8nH1gj2b/",
-     "v": 6765
+     "v": 6766
     },
     "threads": {
      "who": "session",
@@ -8935,7 +8935,7 @@
      "due": "2026-12-21T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhMhgatATDB/",
-     "v": 2825
+     "v": 2847
     },
     "threads": {
      "who": "session",
@@ -8975,7 +8975,7 @@
      "publishAt": "2026-12-21T10:00:00Z",
      "due": "2026-12-21T19:00:00+09:00",
      "ready": false,
-     "v": 20
+     "v": 21
     }
    }
   },
@@ -9027,7 +9027,7 @@
      "due": "2026-12-21T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhNbgubzPWH/",
-     "v": 1264
+     "v": 1265
     },
     "threads": {
      "who": "session",
@@ -9286,7 +9286,7 @@
      "due": "2026-12-23T21:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhSomkfzkHB/",
-     "v": 4066
+     "v": 4074
     },
     "threads": {
      "who": "session",
@@ -9304,7 +9304,7 @@
      "publishAt": "2026-12-23T08:00:00Z",
      "due": "2026-12-23T19:00:00+09:00",
      "ready": false,
-     "v": 435
+     "v": 438
     }
    }
   },
@@ -9387,7 +9387,7 @@
      "publishAt": "2026-12-24T10:00:00Z",
      "due": "2026-12-24T19:00:00+09:00",
      "ready": false,
-     "v": 18
+     "v": 19
     }
    }
   },
@@ -9538,7 +9538,7 @@
      "due": "2026-12-25T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhXutd7t4a2/",
-     "v": 189
+     "v": 190
     },
     "threads": {
      "who": "session",
@@ -9556,7 +9556,7 @@
      "publishAt": "2026-12-25T10:00:00Z",
      "due": "2026-12-25T19:00:00+09:00",
      "ready": false,
-     "v": 14
+     "v": 15
     }
    }
   },
@@ -9578,7 +9578,7 @@
      "due": "2026-12-26T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhZZXJWBW08/",
-     "v": 1401
+     "v": 1403
     },
     "threads": {
      "who": "session",
@@ -9627,7 +9627,7 @@
      "due": "2026-12-26T17:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhZ4GTBhUWb/",
-     "v": 379
+     "v": 388
     },
     "threads": {
      "who": "session",
@@ -9658,7 +9658,7 @@
      "publishAt": "2026-12-26T10:00:00Z",
      "due": "2026-12-26T19:00:00+09:00",
      "ready": false,
-     "v": 65
+     "v": 74
     }
    }
   },
@@ -9701,7 +9701,7 @@
      "due": "2026-12-26T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhaTjW3qi2n/",
-     "v": 211
+     "v": 213
     },
     "threads": {
      "who": "session",
@@ -9762,7 +9762,7 @@
      "due": "2026-12-27T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhb-MEBsdRB/",
-     "v": 222
+     "v": 224
     },
     "threads": {
      "who": "session",
@@ -9802,7 +9802,7 @@
      "publishAt": "2026-12-27T08:00:00Z",
      "due": "2026-12-27T19:00:00+09:00",
      "ready": false,
-     "v": 59
+     "v": 60
     },
     "instagram": {
      "who": "session",
@@ -9871,7 +9871,7 @@
      "due": "2026-12-27T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhc4RgnBwrJ/",
-     "v": 659
+     "v": 660
     },
     "threads": {
      "who": "session",
@@ -9911,7 +9911,7 @@
      "due": "2026-12-28T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhei_dOp7Ib/",
-     "v": 183
+     "v": 185
     },
     "threads": {
      "who": "session",
@@ -10041,7 +10041,7 @@
      "due": "2026-12-29T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhhHxHyv3__/",
-     "v": 197
+     "v": 200
     },
     "threads": {
      "who": "session",
@@ -10081,7 +10081,7 @@
      "publishAt": "2026-12-29T10:00:00Z",
      "due": "2026-12-29T19:00:00+09:00",
      "ready": false,
-     "v": 1076
+     "v": 1077
     },
     "instagram": {
      "who": "session",
@@ -10090,7 +10090,7 @@
      "due": "2026-12-29T17:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhhmbXZBwH9/",
-     "v": 194
+     "v": 199
     },
     "threads": {
      "who": "session",
@@ -10185,7 +10185,7 @@
      "due": "2026-12-30T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhjsl8POe8-/",
-     "v": 269
+     "v": 272
     },
     "threads": {
      "who": "session",
@@ -10203,7 +10203,7 @@
      "publishAt": "2026-12-30T03:30:00Z",
      "due": "2026-12-30T19:00:00+09:00",
      "ready": false,
-     "v": 1048
+     "v": 1049
     }
    }
   },
@@ -10283,7 +10283,7 @@
      "due": "2026-12-30T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhkmr_7zVWx/",
-     "v": 228
+     "v": 231
     },
     "threads": {
      "who": "session",
@@ -10314,7 +10314,7 @@
      "due": "2026-12-31T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhmRXKsBnKH/",
-     "v": 170
+     "v": 173
     },
     "threads": {
      "who": "session",
@@ -10375,7 +10375,7 @@
      "publishAt": "2026-12-31T10:00:00Z",
      "due": "2026-12-31T19:00:00+09:00",
      "ready": false,
-     "v": 46
+     "v": 49
     },
     "instagram": {
      "who": "session",
@@ -10384,7 +10384,7 @@
      "due": "2026-12-31T17:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhmv_PbCD2O/",
-     "v": 183
+     "v": 189
     },
     "threads": {
      "who": "session",
@@ -10458,7 +10458,7 @@
      "due": "2027-01-01T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dho2I-0yci0/",
-     "v": 2739
+     "v": 2772
     },
     "threads": {
      "who": "session",
@@ -10467,7 +10467,7 @@
      "due": "2027-01-01T12:30:00+09:00",
      "ready": true,
      "url": "https://www.threads.com/@chanjak_studio/post/Dho2NuHR4Kl",
-     "v": 87
+     "v": 89
     },
     "shorts": {
      "who": "session",
@@ -10476,7 +10476,7 @@
      "publishAt": "2027-01-01T03:30:00Z",
      "due": "2027-01-01T19:00:00+09:00",
      "ready": false,
-     "v": 943
+     "v": 1004
     }
    }
   },
@@ -10498,7 +10498,7 @@
      "due": "2027-01-01T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhpwP2zB8NY/",
-     "v": 1253
+     "v": 1265
     },
     "shorts": {
      "who": "session",
@@ -10507,7 +10507,7 @@
      "publishAt": "2027-01-01T12:00:00Z",
      "due": "2027-01-01T19:00:00+09:00",
      "ready": false,
-     "v": 15
+     "v": 16
     }
    }
   },
@@ -10529,7 +10529,7 @@
      "due": "2027-01-02T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhra_sRhLM8/",
-     "v": 142
+     "v": 221
     },
     "threads": {
      "who": "session",
@@ -10542,11 +10542,12 @@
     },
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/nVmhZi1q6r0",
      "publishAt": "2027-01-02T03:30:00Z",
      "due": "2027-01-02T19:00:00+09:00",
-     "ready": false
+     "ready": false,
+     "v": 352
     }
    }
   },
@@ -10563,27 +10564,30 @@
    "channels": {
     "shorts": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "url": "https://youtu.be/PzM0INbGBcg",
      "publishAt": "2027-01-02T08:00:00Z",
      "due": "2027-01-02T17:00:00+09:00",
-     "ready": false
+     "ready": false,
+     "v": 24
     },
     "instagram": {
      "who": "session",
      "status": "published",
+     "at": "2027-01-02T17:01:50+09:00",
      "due": "2027-01-02T17:00:00+09:00",
      "ready": true,
-     "at": "2027-01-02T17:01:50+09:00",
-     "url": "https://www.instagram.com/reel/Dhr5i3zN1S3/"
+     "url": "https://www.instagram.com/reel/Dhr5i3zN1S3/",
+     "v": 1260
     },
     "threads": {
      "who": "session",
      "status": "published",
+     "at": "2027-01-02T17:02:57+09:00",
      "due": "2027-01-02T17:00:00+09:00",
      "ready": true,
-     "at": "2027-01-02T17:02:57+09:00",
-     "url": "https://www.threads.com/@chanjak_studio/post/Dhr5qofqYAk"
+     "url": "https://www.threads.com/@chanjak_studio/post/Dhr5qofqYAk",
+     "v": 10
     },
     "clip": {
      "who": "chanjin",
@@ -10607,8 +10611,9 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "scheduled",
-     "at": "2027-01-02T21:00:00+09:00",
+     "status": "published",
+     "at": "2027-01-02T20:50:00+09:00",
+     "url": "https://blog.naver.com/chanjakstudio/224535113603",
      "due": "2027-01-02T21:00:00+09:00",
      "ready": false
     }
@@ -10826,7 +10831,7 @@
      "who": "session",
      "status": "scheduled",
      "url": "https://youtu.be/52nHuM8XCUM",
-     "publishAt": "2027-01-05T12:30:00+09:00",
+     "publishAt": "2027-01-05T03:30:00Z",
      "due": "2027-01-05T19:00:00+09:00",
      "ready": false
     }
@@ -10846,7 +10851,7 @@
     "clip": {
      "who": "chanjin",
      "status": "scheduled",
-     "at": "2027-01-05T21:00:00+09:00",
+     "at": "2027-01-05T12:30:00+09:00",
      "due": "2027-01-05T12:30:00+09:00",
      "ready": false
     }
@@ -10886,7 +10891,7 @@
     "clip": {
      "who": "chanjin",
      "status": "scheduled",
-     "at": "2027-01-06T21:00:00+09:00",
+     "at": "2027-01-06T17:00:00+09:00",
      "due": "2027-01-06T17:00:00+09:00",
      "ready": false
     }
@@ -10946,7 +10951,7 @@
     "clip": {
      "who": "chanjin",
      "status": "scheduled",
-     "at": "2027-01-07T21:00:00+09:00",
+     "at": "2027-01-07T12:30:00+09:00",
      "due": "2027-01-07T12:30:00+09:00",
      "ready": false
     }
@@ -11039,7 +11044,7 @@
     "clip": {
      "who": "chanjin",
      "status": "scheduled",
-     "at": "2027-01-09T21:00:00+09:00",
+     "at": "2027-01-09T17:00:00+09:00",
      "due": "2027-01-09T17:00:00+09:00",
      "ready": false
     },
@@ -11086,7 +11091,7 @@
     "clip": {
      "who": "chanjin",
      "status": "scheduled",
-     "at": "2027-01-10T21:00:00+09:00",
+     "at": "2027-01-10T12:30:00+09:00",
      "due": "2027-01-10T12:30:00+09:00",
      "ready": false
     }
@@ -11838,7 +11843,7 @@
      "status": "published",
      "publishAt": "2026-12-31T09:00:00+09:00",
      "url": "https://youtu.be/9_PgFcPAZ3E",
-     "v": 1289
+     "v": 1294
     },
     "instagram": {
      "who": "session",
@@ -11873,7 +11878,7 @@
      "status": "published",
      "publishAt": "2027-01-01T09:00:00+09:00",
      "url": "https://youtu.be/u_xm05a-obE",
-     "v": 1466
+     "v": 1471
     },
     "instagram": {
      "who": "session",
@@ -12205,7 +12210,7 @@
      "status": "published",
      "publishAt": "2026-12-31T21:00:00+09:00",
      "url": "https://youtu.be/usl8jElFAGw",
-     "v": 923
+     "v": 928
     },
     "instagram": {
      "who": "session",
@@ -12237,18 +12242,22 @@
      "who": "session",
      "due": "2027-01-02T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2027-01-02T21:00:00+09:00",
-     "url": "https://youtu.be/jv62N8m2aMA"
+     "url": "https://youtu.be/jv62N8m2aMA",
+     "v": 50
     },
     "instagram": {
      "who": "session",
      "due": "2027-01-02T21:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "log": "kuo97/saebyeok-bar-media",
      "name": "16_삼 년째 새해 계획_아우구스티누스",
-     "logch": "인스타"
+     "logch": "인스타",
+     "at": "2027-01-02T21:00:58+09:00",
+     "url": "https://www.instagram.com/reel/DhsU72AptCW/",
+     "v": 157
     }
    }
   },
@@ -12371,7 +12380,7 @@
      "status": "published",
      "publishAt": "2026-12-31T17:00:00+09:00",
      "url": "https://youtu.be/kdj8yBMTdqg",
-     "v": 57
+     "v": 62
     }
    }
   },
@@ -12437,9 +12446,10 @@
      "who": "session",
      "due": "2027-01-02T17:00:00+09:00",
      "ready": true,
-     "status": "scheduled",
+     "status": "published",
      "publishAt": "2027-01-02T17:00:00+09:00",
-     "url": "https://youtu.be/UCrATR1-B_E"
+     "url": "https://youtu.be/UCrATR1-B_E",
+     "v": 0
     }
    }
   },
@@ -12462,7 +12472,7 @@
      "status": "published",
      "publishAt": "2027-01-01T17:00:00+09:00",
      "url": "https://youtu.be/3dcycbkz0sA",
-     "v": 1182
+     "v": 1184
     }
    }
   },
