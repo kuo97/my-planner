@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:31+09:00",
+ "updated": "2027-01-02T14:38+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7173,7 +7173,7 @@
      "publishAt": "2026-12-07T19:00:00+09:00",
      "due": "2026-12-07T19:00:00+09:00",
      "ready": false,
-     "v": 340
+     "v": 341
     },
     "shorts": {
      "who": "session",
@@ -9627,7 +9627,7 @@
      "due": "2026-12-26T17:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhZ4GTBhUWb/",
-     "v": 378
+     "v": 379
     },
     "threads": {
      "who": "session",
@@ -10458,7 +10458,7 @@
      "due": "2027-01-01T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dho2I-0yci0/",
-     "v": 2732
+     "v": 2735
     },
     "threads": {
      "who": "session",
@@ -10529,7 +10529,7 @@
      "due": "2027-01-02T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhra_sRhLM8/",
-     "v": 139
+     "v": 140
     },
     "threads": {
      "who": "session",
@@ -11038,7 +11038,8 @@
    "channels": {
     "blog": {
      "who": "chanjin",
-     "status": "todo",
+     "status": "scheduled",
+     "at": "2027-01-10T21:00:00+09:00",
      "due": "2027-01-10T21:00:00+09:00",
      "ready": false
     }
