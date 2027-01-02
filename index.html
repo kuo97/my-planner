@@ -147,9 +147,9 @@
   .tt-empty { color: var(--muted); font-size: 13px; padding: 4px 4px 2px; }
   .tt-memo { margin-top: 8px; }
   .tt-md { flex: none; align-self: center; font-size: 12px; color: var(--muted); }
-  .cd-memo { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
-  .cd-memo b { grid-row: span 99; color: var(--muted); font-weight: 500; }
-  .cd-memo button { grid-column: 2; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .cd-memo { display: flex; gap: 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+  .cd-memo b { flex: none; color: var(--muted); font-weight: 500; }
+  .cd-memo button { display: block; margin-bottom: 4px; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
   .cd-memo button.done { color: var(--muted); text-decoration: line-through; }
   .cal-tasks { margin-top: 10px; }
   /* 할 일 접기 (11-02 찬진: 지저분하다 — 한 줄 요약, 누르면 펼침, 펼쳐도 한 줄짜리) */
@@ -3910,8 +3910,8 @@ function renderCalendarView() {
   const selMemos = memosOn(calSel);
   if (selMemos.length) {
     const ce = detail.querySelector(".cd-empty"); if (ce) ce.remove();
-    const mw = document.createElement("div"); mw.className = "cd-memo"; mw.innerHTML = "<b>메모</b>";
-    selMemos.forEach(t => { const p = document.createElement("button"); p.type = "button"; p.textContent = t.title; if (t.done_at) p.className = "done"; p.addEventListener("click", () => openSheet(t)); mw.appendChild(p); });
+    const mw = document.createElement("div"); mw.className = "cd-memo"; mw.innerHTML = "<b>메모</b><div></div>";
+    selMemos.forEach(t => { const p = document.createElement("button"); p.type = "button"; p.textContent = t.title; if (t.done_at) p.className = "done"; p.addEventListener("click", () => openSheet(t)); mw.lastChild.appendChild(p); });
     detail.appendChild(mw);
   }
   if (calSel <= today) {
