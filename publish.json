@@ -10579,9 +10579,11 @@
     },
     "threads": {
      "who": "session",
-     "status": "scheduled",
+     "status": "published",
      "due": "2027-01-02T17:00:00+09:00",
-     "ready": true
+     "ready": true,
+     "at": "2027-01-02T17:02:57+09:00",
+     "url": "https://www.threads.com/@chanjak_studio/post/Dhr5qofqYAk"
     },
     "clip": {
      "who": "chanjin",
