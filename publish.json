@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:55+09:00",
+ "updated": "2027-01-02T13:24+09:00",
  "slots": [
   {
    "id": "2026-09-17_19",
@@ -7887,7 +7887,7 @@
      "due": "2026-12-13T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dg36vyUu6wK/",
-     "v": 3850
+     "v": 3851
     },
     "threads": {
      "who": "session",
@@ -8935,7 +8935,7 @@
      "due": "2026-12-21T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhMhgatATDB/",
-     "v": 2819
+     "v": 2820
     },
     "threads": {
      "who": "session",
@@ -9286,7 +9286,7 @@
      "due": "2026-12-23T21:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhSomkfzkHB/",
-     "v": 4064
+     "v": 4066
     },
     "threads": {
      "who": "session",
@@ -9578,7 +9578,7 @@
      "due": "2026-12-26T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhZZXJWBW08/",
-     "v": 1400
+     "v": 1401
     },
     "threads": {
      "who": "session",
@@ -9627,7 +9627,7 @@
      "due": "2026-12-26T17:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhZ4GTBhUWb/",
-     "v": 375
+     "v": 376
     },
     "threads": {
      "who": "session",
@@ -10458,7 +10458,7 @@
      "due": "2027-01-01T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dho2I-0yci0/",
-     "v": 2686
+     "v": 2712
     },
     "threads": {
      "who": "session",
@@ -10498,7 +10498,7 @@
      "due": "2027-01-01T21:00:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/DhpwP2zB8NY/",
-     "v": 1251
+     "v": 1252
     },
     "shorts": {
      "who": "session",
@@ -10529,7 +10529,7 @@
      "due": "2027-01-02T12:30:00+09:00",
      "ready": true,
      "url": "https://www.instagram.com/reel/Dhra_sRhLM8/",
-     "v": 5
+     "v": 116
     },
     "threads": {
      "who": "session",
@@ -10796,6 +10796,33 @@
      "who": "chanjin",
      "status": "todo",
      "due": "2027-01-05T12:00:00+09:00",
+     "ready": false
+    }
+   }
+  },
+  {
+   "id": "2027-01-05_1230",
+   "date": "2027-01-05",
+   "time": "12:30",
+   "kind": "영상",
+   "work": null,
+   "title": "[12:30] 결혼식에 안 온 사람 밥값은 누가 낼까",
+   "memo": "새 틀(못 온다는 문자가 올 때마다 밥값이 오름). 감독관 통과 1.6등 7.0점. 쓰레드는 글 감독관 안 거쳐 인스타와 쇼츠만",
+   "short": "결혼식에 안 온 사람 밥값은 누가 낼까",
+   "prep": [],
+   "channels": {
+    "instagram": {
+     "who": "session",
+     "status": "todo",
+     "due": "2027-01-05T12:30:00+09:00",
+     "ready": true
+    },
+    "shorts": {
+     "who": "session",
+     "status": "scheduled",
+     "url": "https://youtu.be/52nHuM8XCUM",
+     "publishAt": "2027-01-05T12:30:00+09:00",
+     "due": "2027-01-05T19:00:00+09:00",
      "ready": false
     }
    }
